@@ -167,6 +167,98 @@ class TransportTests(unittest.TestCase):
             fetch.parse_atom(b'<feed xmlns="http://www.w3.org/2005/Atom"><entry><id>http://arxiv.org/api/errors#x</id><summary>Invalid query</summary></entry></feed>')
 
 
+def oai_record(pid, v1, cats="cs.AI", authors="A. One (Lab), B. Two and C. Thr\\\"ee",
+               title="Paper", extra_versions=(), deleted=False):
+    if deleted:
+        return f'<record><header status="deleted"><identifier>oai:arXiv.org:{pid}</identifier></header></record>'
+    versions = "".join(f'<version version="v{i + 1}"><date>{d}</date></version>'
+                       for i, d in enumerate((v1,) + tuple(extra_versions)))
+    return (f"<record><header><identifier>oai:arXiv.org:{pid}</identifier></header><metadata>"
+            f'<arXivRaw xmlns="http://arxiv.org/OAI/arXivRaw/"><id>{pid}</id>{versions}'
+            f"<title>{title}</title><authors>{authors}</authors><categories>{cats}</categories>"
+            f"<comments>9 pages</comments><abstract>  We study $\\rho$ \n and more. </abstract>"
+            f"</arXivRaw></metadata></record>")
+
+
+def oai_page(records, token=""):
+    tok = f"<resumptionToken>{token}</resumptionToken>" if token else "<resumptionToken/>"
+    return ('<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><ListRecords>'
+            + "".join(records) + tok + "</ListRecords></OAI-PMH>").encode()
+
+
+class OaiFallbackTests(unittest.TestCase):
+    CATS = ["cs.CL", "cs.LG", "cs.AI", "cs.RO"]
+    PRIMARY = ["cs.CL", "cs.LG", "cs.AI", "cs.RO"]
+
+    def setUp(self):
+        patch.object(fetch, "warn").start()
+        patch.dict(fetch._oai_cache, clear=True).start()
+        self.addCleanup(patch.stopall)
+
+    def query(self, day="2026-12-01", now="2026-12-03T12:00:00+00:00"):
+        return fetch.fetch_arxiv_oai(day, self.CATS, 50, self.PRIMARY, datetime.fromisoformat(now))
+
+    def test_record_fields_match_the_api_shape(self):
+        records, token = fetch.parse_oai_page(oai_page([oai_record("2612.00001", "Tue, 1 Dec 2026 18:23:11 GMT",
+                                                                   cats="cs.CL cs.AI", title="Schr\\\"odinger  Paper")]))
+        self.assertEqual(token, "")
+        paper, cats = records[0]
+        self.assertEqual(cats, ["cs.CL", "cs.AI"])
+        self.assertEqual(paper["published"], "2026-12-01T18:23:11Z")
+        self.assertEqual(paper["primaryCategory"], "cs.CL")
+        self.assertEqual(paper["title"], "Schrödinger Paper")
+        self.assertEqual(paper["authors"], ["A. One", "B. Two", "C. Thrëe"])
+        self.assertEqual(paper["authorsTotal"], 3)
+        self.assertEqual(paper["abstract"], "We study $ρ$ and more.")
+        self.assertEqual(paper["comment"], "9 pages")
+        self.assertEqual(paper["urls"]["abs"], "https://arxiv.org/abs/2612.00001")
+
+    def test_deleted_records_are_skipped_and_no_match_is_empty(self):
+        records, _ = fetch.parse_oai_page(oai_page([oai_record("x", "", deleted=True)]))
+        self.assertEqual(records, [])
+        empty = b'<OAI-PMH xmlns="http://www.openarchives.org/OAI/2.0/"><error code="noRecordsMatch">none</error></OAI-PMH>'
+        self.assertEqual(fetch.parse_oai_page(empty), ([], ""))
+        with self.assertRaises(fetch.FetchError):
+            fetch.parse_oai_page(b"<html>blocked</html>")
+
+    def test_gathers_day_from_following_datestamps_by_exact_v1_time(self):
+        pages = {
+            "2026-12-02": [
+                oai_page([oai_record("2612.00001", "Tue, 1 Dec 2026 10:00:00 GMT"),
+                          oai_record("2611.99999", "Mon, 30 Nov 2026 23:59:59 GMT")], token="t1"),
+                oai_page([oai_record("2612.00002", "Tue, 1 Dec 2026 12:00:00 GMT", cats="cs.CV cs.AI"),  # primary 不在白名单
+                          oai_record("2612.00003", "Tue, 1 Dec 2026 13:00:00 GMT", cats="cs.IR"),  # 没列在查询分类里
+                          oai_record("2510.00001", "Wed, 1 Oct 2025 13:00:00 GMT",
+                                     extra_versions=("Tue, 1 Dec 2026 09:00:00 GMT",))]),  # 旧论文的新版本
+            ],
+            "2026-12-03": [oai_page([oai_record("2612.00009", "Tue, 1 Dec 2026 22:00:00 GMT")])],
+        }
+        requested = []
+
+        def get(url):
+            q = parse_qs(urlsplit(url).query)
+            if "resumptionToken" in q:
+                return pages["2026-12-02"][1]
+            requested.append(q["from"][0])
+            return pages[q["from"][0]][0]
+
+        with patch.object(fetch, "http_get", side_effect=get) as http:
+            result = self.query()
+            self.query()  # 同一轮里再查,走缓存
+        self.assertEqual([p["id"] for p in result], ["2612.00009", "2612.00001"])
+        self.assertEqual(requested, ["2026-12-02", "2026-12-03"])
+        self.assertEqual(http.call_count, 3)
+
+    def test_nothing_announced_yet_is_pending(self):
+        with patch.object(fetch, "http_get", return_value=oai_page([])), self.assertRaises(fetch.ArxivPending):
+            self.query(now="2026-12-02T03:00:00+00:00")
+
+    def test_tex_accents_and_greek(self):
+        self.assertEqual(fetch.tex_to_unicode(r"Campod\'{o}nico Pawe{\l} na\"{\i}ve Dvo\v r\'ak $\Phi$ {\S}3"),
+                         "Campodónico Paweł naïve Dvořák $Φ$ §3")
+        self.assertEqual(fetch.tex_to_unicode(r"\cite{x} \mathcal{O} 50\%"), r"\cite{x} \mathcal{O} 50\%")
+
+
 class AnnouncementTests(unittest.TestCase):
     def test_regular_weekday(self):
         self.assertEqual(fetch.arxiv_not_before(date(2026, 10, 1)).isoformat(), "2026-10-02T06:00:00+00:00")
@@ -240,7 +332,7 @@ class RecoveryTests(unittest.TestCase):
         old = self.save(arxiv=[paper("old")], status="complete")
         with patch.object(fetch, "fetch_hf", return_value=[paper("hf"), paper("new-hf")]), patch.object(
             fetch, "fetch_arxiv", side_effect=fetch.FetchError("HTTP 503")
-        ):
+        ), patch.object(fetch, "fetch_arxiv_oai", side_effect=fetch.FetchError("OAI down")):
             changed, errors = self.refresh()
         self.assertTrue(changed)
         self.assertEqual(len(errors), 1)
@@ -248,7 +340,31 @@ class RecoveryTests(unittest.TestCase):
         self.assertEqual(current["arxiv"], old["arxiv"])
         self.assertEqual(current["hf"][0], self.hf_paper)
         self.assertEqual(len(current["hf"]), 2)
-        self.assertEqual(current["arxivStatus"], "error")
+        # 已完成的日子重查失败:内容完整,不改成 error(页面不再提示「未完成」)
+        self.assertEqual(current["arxivStatus"], "complete")
+
+    def test_arxiv_failure_on_unfinished_day_is_an_error(self):
+        self.save(status="pending")
+        with patch.object(fetch, "fetch_arxiv", side_effect=fetch.FetchError("HTTP 503")), patch.object(
+            fetch, "fetch_arxiv_oai", side_effect=fetch.FetchError("OAI down")
+        ):
+            changed, errors = self.refresh(reuse_hf=True)
+        self.assertTrue(changed)
+        self.assertEqual(len(errors), 1)
+        self.assertEqual(self.read()["arxivStatus"], "error")
+
+    def test_api_refusal_falls_back_to_oai(self):
+        self.save()
+        with patch.object(fetch, "fetch_arxiv", side_effect=fetch.FetchError("HTTP 403 Forbidden")), patch.object(
+            fetch, "fetch_arxiv_oai", return_value=[paper("oai")]
+        ) as oai:
+            changed, errors = self.refresh(reuse_hf=True)
+        self.assertTrue(changed)
+        self.assertEqual(errors, [])
+        oai.assert_called_once()
+        current = self.read()
+        self.assertEqual(current["arxivStatus"], "complete")
+        self.assertEqual(current["arxiv"][0]["id"], "oai")
 
     def test_hf_failure_does_not_prevent_arxiv_recovery(self):
         self.save()

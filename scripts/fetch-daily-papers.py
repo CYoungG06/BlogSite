@@ -8,6 +8,9 @@ summarize-digest.py has judged them; until then the newest ones are shown
 provisionally and the rest wait in the digest's `candidates` field.
 
 No Python dependencies. Uses curl as a fallback for arXiv HTTP 406 responses.
+When the arXiv search API refuses the runner outright (HTTP 403, as it did to
+GitHub Actions from 2026-12-02), the same candidates are rebuilt from arXiv's
+OAI-PMH feed, which carries the exact v1 submission time of every paper.
 Designed for CI (GitHub Actions) but works locally too; HF falls back to
 hf-mirror.com when huggingface.co is unreachable.
 
@@ -24,17 +27,20 @@ import shutil
 import subprocess
 import sys
 import time
+import unicodedata
 import urllib.error
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
 from datetime import date as date_type
 from datetime import datetime, timedelta, timezone
+from email.utils import parsedate_to_datetime
 from zoneinfo import ZoneInfo
 
 import digest_select
 
 ARXIV_API = os.environ.get("ARXIV_API", "https://export.arxiv.org/api/query")
+ARXIV_OAI = os.environ.get("ARXIV_OAI", "https://oaipmh.arxiv.org/oai")
 _env_hf = os.environ.get("HF_BASE")
 HF_BASES = (
     [u.strip().rstrip("/") for u in _env_hf.split(",") if u.strip()]
@@ -53,6 +59,12 @@ _last_arxiv_request = 0.0
 
 ATOM = "{http://www.w3.org/2005/Atom}"
 ARXIV_NS = "{http://arxiv.org/schemas/atom}"
+OAI_NS = "{http://www.openarchives.org/OAI/2.0/}"
+RAW_NS = "{http://arxiv.org/OAI/arXivRaw/}"
+OAI_SET = "cs"
+OAI_MAX_PAGES = 40
+OAI_ANNOUNCE_DAYS = 5  # 一个 UTC 提交日的论文在其后 1–5 天内公布(含周末与晚于截止时间的)
+_oai_cache: dict = {}
 
 
 class FetchError(RuntimeError):
@@ -123,7 +135,7 @@ def http_get(url: str) -> bytes:
                     warn(last_err)
                     continue
             if e.code in (429, 500, 502, 503, 504):
-                if e.code == 429:
+                if e.code in (429, 503):
                     ra = e.headers.get("Retry-After") if e.headers else None
                     if ra and ra.isdigit():
                         retry_after = min(int(ra), 120)
@@ -324,6 +336,146 @@ def fetch_arxiv(day: str, categories: list, limit: int, primary_cats: list,
     return list(matched.values())[:limit]
 
 
+# arXivRaw 是作者原始的 TeX;搜索 API 会把重音和希腊字母转成 Unicode,这里做同样的转换,
+# 两个来源写出的标题、作者、摘要一致(其余 TeX 原样保留)
+_TEX_ACCENTS = {"'": "\u0301", "`": "\u0300", "^": "\u0302", '"': "\u0308", "~": "\u0303",
+                "=": "\u0304", ".": "\u0307", "u": "\u0306", "v": "\u030c", "H": "\u030b",
+                "c": "\u0327", "k": "\u0328", "r": "\u030a"}
+_TEX_SYMBOLS = {"ss": "ß", "o": "ø", "O": "Ø", "aa": "å", "AA": "Å", "ae": "æ", "AE": "Æ",
+                "oe": "œ", "OE": "Œ", "l": "ł", "L": "Ł", "i": "ı", "j": "ȷ", "S": "§", "P": "¶"}
+_GREEK = ("alpha beta gamma delta epsilon zeta eta theta iota kappa lambda mu nu xi omicron pi rho "
+          "sigma tau upsilon phi chi psi omega").split()
+# U+03C2 是词尾 ς,小写 sigma 之后的字母要跳过它;大写区 U+03A2 是空位,同样跳过
+_TEX_GREEK = {name: chr(0x3B1 + i + (i > 16)) for i, name in enumerate(_GREEK)}
+_TEX_GREEK.update({name.capitalize(): chr(0x391 + i + (i > 16)) for i, name in enumerate(_GREEK)})
+_TEX_GREEK.update({"varepsilon": "ε", "vartheta": "ϑ", "varphi": "φ", "varrho": "ϱ", "varsigma": "ς"})
+
+
+def tex_to_unicode(text: str) -> str:
+    def accent(m):
+        base = m.group(2) or m.group(3)
+        if base.startswith("\\"):  # 带重音的 \i \j 写回普通 i j(ï 而不是 ı̈)
+            base = base[1:] if base[1:] in ("i", "j") else _TEX_SYMBOLS.get(base[1:], base[1:])
+        return unicodedata.normalize("NFC", base + _TEX_ACCENTS[m.group(1)])
+
+    # 符号类重音:\'{o} \'o \"{\i};字母类重音(\c \v ...)后面必须跟 { 或空格,免得吃掉 \cite 之类
+    text = re.sub(r"\\(['`^\"~=.])\s*(?:\{(\\?[A-Za-z]{1,2})\}|(\\i|[A-Za-z]))", accent, text)
+    text = re.sub(r"\\([uvHckr])(?:\{(\\?[A-Za-z]{1,2})\}|\s+([A-Za-z]))", accent, text)
+    text = re.sub(r"\{\\(ss|aa|AA|ae|AE|oe|OE|o|O|l|L|i|S|P)\}", lambda m: _TEX_SYMBOLS[m.group(1)], text)
+    text = re.sub(r"\\(ss|aa|AA|ae|AE|oe|OE|S|P)(?![A-Za-z])", lambda m: _TEX_SYMBOLS[m.group(1)], text)
+    text = re.sub(r"\\([A-Za-z]+)(?![A-Za-z])", lambda m: _TEX_GREEK.get(m.group(1), m.group(0)), text)
+    # 转换后只剩一层花括号包一个非 ASCII 字符的({ö}),去掉括号
+    return re.sub(r"\{([^\x00-\x7f])\}", r"\1", text)
+
+
+def split_authors(raw: str) -> list:
+    """arXivRaw authors: "A (Univ X), B and C" → ["A", "B", "C"]."""
+    text = tex_to_unicode(re.sub(r"\s+", " ", raw or ""))
+    while True:  # 去掉括号里的单位(可能嵌套)
+        stripped = re.sub(r"\([^()]*\)", "", text)
+        if stripped == text:
+            break
+        text = stripped
+    names = (re.sub(r"\s+", " ", n).strip() for n in re.split(r",|\s+and\s+", text))
+    return [n for n in names if n]
+
+
+def parse_oai_page(data: bytes) -> tuple:
+    """One ListRecords page → ([(paper, categories)], resumption token or "")."""
+    root = ET.fromstring(data)
+    if root.tag != f"{OAI_NS}OAI-PMH":
+        raise FetchError("arXiv OAI-PMH returned a non-OAI response")
+    err = root.find(f"{OAI_NS}error")
+    if err is not None:
+        if err.get("code") == "noRecordsMatch":
+            return [], ""
+        raise FetchError(f"arXiv OAI-PMH error {err.get('code')}: {(err.text or '').strip()}")
+    listing = root.find(f"{OAI_NS}ListRecords")
+    if listing is None:
+        raise FetchError("arXiv OAI-PMH response has no ListRecords")
+    records = []
+    for rec in listing.findall(f"{OAI_NS}record"):
+        header = rec.find(f"{OAI_NS}header")
+        raw = rec.find(f"{OAI_NS}metadata/{RAW_NS}arXivRaw")
+        if raw is None or (header is not None and header.get("status") == "deleted"):
+            continue
+        arxiv_id = (raw.findtext(f"{RAW_NS}id") or "").strip()
+        v1 = next((v for v in raw.findall(f"{RAW_NS}version") if v.get("version") == "v1"), None)
+        if not arxiv_id or v1 is None:
+            continue
+        try:
+            submitted = parsedate_to_datetime((v1.findtext(f"{RAW_NS}date") or "").strip())
+        except (TypeError, ValueError):
+            continue
+        cats = (raw.findtext(f"{RAW_NS}categories") or "").split()
+        authors, total = author_slice(split_authors(raw.findtext(f"{RAW_NS}authors")))
+        item = {
+            "id": arxiv_id,
+            "title": tex_to_unicode(re.sub(r"\s+", " ", raw.findtext(f"{RAW_NS}title") or "").strip()),
+            "authors": authors,
+            "authorsTotal": total,
+            "abstract": tex_to_unicode(truncate(raw.findtext(f"{RAW_NS}abstract"))),
+            "published": submitted.astimezone(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
+            "primaryCategory": cats[0] if cats else None,
+            "urls": {
+                "abs": f"https://arxiv.org/abs/{arxiv_id}",
+                "pdf": f"https://arxiv.org/pdf/{arxiv_id}",
+            },
+        }
+        comment = re.sub(r"\s+", " ", raw.findtext(f"{RAW_NS}comments") or "").strip()
+        if comment:
+            item["comment"] = comment
+        records.append((item, cats))
+    token_el = listing.find(f"{OAI_NS}resumptionToken")
+    token = (token_el.text or "").strip() if token_el is not None else ""
+    return records, token
+
+
+def oai_records(datestamp: str) -> list:
+    """Every cs record arXiv touched on this datestamp (new + replaced), cached per run."""
+    if datestamp in _oai_cache:
+        return _oai_cache[datestamp]
+    query = {"verb": "ListRecords", "metadataPrefix": "arXivRaw", "set": OAI_SET,
+             "from": datestamp, "until": datestamp}
+    records = []
+    for page_no in range(OAI_MAX_PAGES):
+        page, token = parse_oai_page(http_get(f"{ARXIV_OAI}?{urllib.parse.urlencode(query)}"))
+        records.extend(page)
+        if not token:
+            break
+        query = {"verb": "ListRecords", "resumptionToken": token}
+    else:
+        raise FetchError(f"arXiv OAI-PMH {datestamp}: more than {OAI_MAX_PAGES} pages")
+    warn(f"arXiv OAI-PMH {datestamp}: {len(records)} cs records in {page_no + 1} page(s)")
+    _oai_cache[datestamp] = records
+    return records
+
+
+def fetch_arxiv_oai(day: str, categories: list, limit: int, primary_cats: list,
+                    now: datetime) -> list:
+    """Same selection as fetch_arxiv, rebuilt from OAI-PMH.
+
+    OAI-PMH is organised by announcement datestamp, not submission date, so a
+    UTC submission day is gathered from the datestamps of the following days
+    and filtered by each paper's exact v1 timestamp.
+    """
+    if limit <= 0:
+        return []
+    target = date_type.fromisoformat(day)
+    last = min(now.date(), target + timedelta(days=OAI_ANNOUNCE_DAYS))
+    wanted, allowed = set(categories), set(primary_cats)
+    matched = {}
+    for offset in range(1, (last - target).days + 1):
+        for paper, cats in oai_records((target + timedelta(days=offset)).isoformat()):
+            if paper["published"][:10] == day and paper["primaryCategory"] in allowed and wanted & set(cats):
+                matched[paper["id"]] = paper
+    if not matched:
+        raise ArxivPending(f"arXiv OAI-PMH has no announced submissions for {day} yet")
+    papers = sorted(matched.values(), key=lambda p: p["published"], reverse=True)
+    warn(f"arXiv OAI-PMH: {len(papers)} eligible for {day}")
+    return papers[:limit]
+
+
 def recent_ids(output_dir: str, day: date_type, lookback: int = 3) -> set:
     """回看最近几天的速递文件,收集已展示过的论文 id,用于跨天去重。"""
     ids = set()
@@ -414,10 +566,14 @@ def refresh_digest(day: date_type, categories: list, primary_cats: list,
         warn(f"{day_s}: arXiv announcement/indexing pending until at least {arxiv_not_before(day).isoformat()}")
     else:
         try:
-            fresh_arxiv = fetch_arxiv(
-                day_s, categories, arxiv_limit, primary_cats,
-                date_query=day < now.date() - timedelta(days=1),
-            )
+            try:
+                fresh_arxiv = fetch_arxiv(
+                    day_s, categories, arxiv_limit, primary_cats,
+                    date_query=day < now.date() - timedelta(days=1),
+                )
+            except FetchError as exc:
+                warn(f"{day_s}: arXiv API failed ({exc}); rebuilding from OAI-PMH")
+                fresh_arxiv = fetch_arxiv_oai(day_s, categories, arxiv_limit, primary_cats, now)
             excluded = {p["id"] for p in hf} | recent_ids(output_dir, day)
             fresh_arxiv = [p for p in fresh_arxiv if p["id"] not in excluded]
             if fresh_arxiv or not digest_select.pool_of(old):
@@ -434,7 +590,10 @@ def refresh_digest(day: date_type, categories: list, primary_cats: list,
             status = "pending"
             warn(f"{day_s}: {exc}; will retry on a later run")
         except (FetchError, ValueError, OSError, ET.ParseError, http.client.HTTPException) as exc:
-            status = "error"
+            # 已完成的日子只是重查失败:内容完整,保持 complete(下一轮照样会重查),
+            # 否则页面会对一整天完整的速递显示「本轮更新未完成」
+            if status != "complete":
+                status = "error"
             record_error("arXiv", exc)
 
     restore_annotations(hf + (arxiv if pool is None else pool), old)

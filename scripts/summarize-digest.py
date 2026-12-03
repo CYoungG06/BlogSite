@@ -36,7 +36,8 @@ import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor, as_completed
-from datetime import datetime
+from datetime import date as date_type
+from datetime import datetime, timedelta, timezone
 
 import digest_select
 
@@ -49,6 +50,27 @@ RELEVANT_MIN_SCORE = 5  # score 低于此值判 relevant:false
 # 前 50 名只有约 44 篇重合;只对这一段(约四成候选)复判就能提到约 46 篇,
 # 效果与全部判两次相同。
 RESCORE_RANGE = (6, 8)
+# 账户级错误(余额不足 402、key 无效 401):后面的每一次调用都会同样失败。
+# 碰到一次就停掉本轮全部调用,写下已有结果,退出码 2 让 workflow 报警 ——
+# 否则每篇各自重试、各自「失败」,步骤照样成功,速递悄悄没了导读(2026-11 余额耗尽时就这样停了两周)
+ACCOUNT_ERROR_CODES = (401, 402)
+ACCOUNT_EXIT = 2
+_account_error = threading.Event()
+_account_detail: list = []
+
+
+def account_failed(exc: Exception) -> bool:
+    """Record an account-level DeepSeek error; True if `exc` is one."""
+    if isinstance(exc, urllib.error.HTTPError) and exc.code in ACCOUNT_ERROR_CODES:
+        if not _account_error.is_set():
+            try:
+                body = exc.read().decode("utf-8", errors="replace")[:300]
+            except Exception:
+                body = ""
+            _account_detail.append(f"HTTP {exc.code} {exc.reason} {body}".strip())
+            _account_error.set()
+        return True
+    return False
 
 PROFILE_FILES = {
     "main": "interest-profile.md",
@@ -151,6 +173,8 @@ def call_deepseek(key: str, paper: dict, profile: str) -> dict | None:
     payload = json.dumps(body).encode("utf-8")
     last_err = None
     for attempt in range(1, RETRIES + 2):
+        if _account_error.is_set():
+            return None
         req = urllib.request.Request(
             API_URL,
             data=payload,
@@ -181,6 +205,8 @@ def call_deepseek(key: str, paper: dict, profile: str) -> dict | None:
             }
             return result
         except Exception as e:  # HTTP/JSON/timeout: retry, then give up on this paper
+            if account_failed(e):
+                return None
             last_err = e
             if attempt <= RETRIES:
                 time.sleep(3 * attempt)
@@ -218,6 +244,8 @@ def route_embodied(key: str, papers: list) -> None:
             "thinking": {"type": "disabled"},
         }
         for attempt in range(1, RETRIES + 2):
+            if _account_error.is_set():
+                return
             req = urllib.request.Request(
                 API_URL,
                 data=json.dumps(body).encode("utf-8"),
@@ -232,6 +260,8 @@ def route_embodied(key: str, papers: list) -> None:
                         chunk[index - 1]["track"] = digest_select.EMBODIED_TRACK
                 return
             except Exception as e:  # 分流失败不阻塞:留在主栏目
+                if account_failed(e):
+                    return
                 if attempt > RETRIES:
                     warn(f"  topic routing failed for {len(chunk)} papers ({e}); keeping them on the main track")
                 else:
@@ -310,6 +340,28 @@ def run_judge(key: str, jobs: list, profiles: dict, workers: int) -> None:
                     warn(f"  progress {done}/{len(jobs)}")
 
 
+def unfinished_dates(output_dir: str, days: int, today: date_type | None = None) -> list:
+    """Recent digests that a judge run would still change: unjudged candidates,
+    or shown papers without a score or Chinese summary. A failed run (e.g. the
+    DeepSeek balance ran out) is caught up on the next run this way, even for
+    dates the fetcher no longer touches."""
+    today = today or datetime.now(timezone.utc).date()
+    out = []
+    for offset in range(days, -1, -1):
+        day = (today - timedelta(days=offset)).isoformat()
+        try:
+            with open(os.path.join(output_dir, f"{day}.json")) as f:
+                digest = json.load(f)
+        except (OSError, ValueError):
+            continue
+        shown = digest.get("hf", []) + digest.get("arxiv", []) + digest.get("embodied", [])
+        if digest.get("candidates") or any(
+            p.get("score") is None or not (p.get("titleZh") and p.get("summaryZh")) for p in shown
+        ):
+            out.append(day)
+    return out
+
+
 def write_digest(path: str, digest: dict) -> None:
     tmp = path + ".tmp"
     with open(tmp, "w") as f:
@@ -325,7 +377,14 @@ def main() -> None:
     ap.add_argument("--workers", type=int, default=12)
     ap.add_argument("--force", action="store_true")
     ap.add_argument("--output-dir", default="content/papers")
+    ap.add_argument("--list-unfinished", type=int, metavar="DAYS",
+                    help="print dates within DAYS whose digest still has unjudged or unsummarized papers, then exit")
     args = ap.parse_args()
+
+    if args.list_unfinished is not None:
+        for d in unfinished_dates(args.output_dir, args.list_unfinished):
+            print(d)
+        return
 
     day = args.date or args.date_opt
     if not day or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", day):
@@ -411,6 +470,12 @@ def main() -> None:
         f"overflow={len(digest.get('overflow', []))} unjudged={len(digest.get('candidates', []))}; "
         f"{ok}/{len(papers)} shown papers have zh fields, {flagged} deepDive picks; wrote {path}"
     )
+    if _account_error.is_set():
+        message = f"{day}: DeepSeek account error, judging stopped: {_account_detail[0]}"
+        warn(message)
+        if os.environ.get("GITHUB_ACTIONS") == "true":
+            print(f"::error title=DeepSeek account::{message}", file=sys.stderr)
+        sys.exit(ACCOUNT_EXIT)
 
 
 if __name__ == "__main__":

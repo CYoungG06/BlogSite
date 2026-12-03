@@ -184,7 +184,18 @@ HF 热门不做筛选,只把 ≤4 分的折叠。所以 **`main` 上每天都有
   入选数少两成。需要新的判断就像主题分流那样单独调用。
 - 需要仓库 Secret `DEEPSEEK_API_KEY`;没配时页面临时显示最新的 50 篇、没有中文导读,不影响发布。
   成本:全量打分约每月 4–6 美元(非高峰价)。
+- **DeepSeek 余额耗尽或 key 失效**(HTTP 402 / 401)时,打分脚本第一次碰到就停掉全部调用、退出码 2;
+  抓到的数据照常发布,随后这一轮报失败并开 Issue,日志里写明是余额还是 key 的问题。
+  充值后不用手动补:每轮都会把最近 14 天里还有未打分或缺导读的日子一起补上
+  (`python3 scripts/summarize-digest.py --list-unfinished 14` 可以看是哪些天)。
+  站内 AI 助手用的也是 DeepSeek,余额耗尽时它同样不可用。
+- arXiv 有两个来源:平时用搜索 API(`export.arxiv.org/api/query`);它拒绝访问时(2026-12-02 起对
+  GitHub Actions 返回 403)自动改用 OAI-PMH(`oaipmh.arxiv.org/oai`)。OAI-PMH 按公布日期组织,
+  脚本取目标日之后几天公布的 cs 记录,再按每篇 v1 的精确提交时间归到对应的 UTC 日,
+  入选范围与 API 一致;TeX 重音和希腊字母转成 Unicode,和 API 写出的一样。
+  当天最后几小时的投稿要到下一批公布后才有,和 API 一样靠「重查前 3 天」补上。
 - 失败会开(或追加评论到)一个标题以「Daily Papers 失败」开头的 Issue,恢复后自动关闭。
+  已完成的日子只是重查失败时仍算完成(内容不缺),页面不会显示「本轮更新未完成」。
 - 准点触发用的 `GITHUB_DISPATCH_TOKEN` 过期后,速递会悄悄退回晚几小时;兜底运行检测到会开
   「Daily Papers 外部定时触发失效」Issue,换 token 的步骤见 `worker/agent-proxy/README.md`。
 - 手动补某一天:Actions → **Daily Papers** → Run workflow,填日期;或本地
