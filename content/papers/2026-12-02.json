@@ -846,8 +846,33 @@
     }
   ],
   "arxivStatus": "complete",
-  "generatedAt": "2026-12-03T12:35:11.196353+00:00",
+  "generatedAt": "2026-12-04T10:05:23.530434+00:00",
   "arxiv": [
+    {
+      "id": "2612.04441",
+      "title": "SKILLTIDE: Managing the Tencent Machine Learning Platform Agent with Evolving Skills",
+      "authors": [
+        "Xiaokai Zhou",
+        "Qihang He",
+        "Keyao Ding",
+        "Zhongtao He",
+        "Yiwu Ren",
+        "Xirui Li"
+      ],
+      "authorsTotal": 11,
+      "abstract": "At Tencent, a large language model (LLM) agent automates training, evaluation, and deployment workflows on an enterprise machine learning (ML) platform. Its skills encode reusable task procedures, which must continually adapt to evolving tools, resources, and user requirements in production. Existing skill optimization methods assume clean task cases, directly actionable feedback, and a fixed evaluation set, none of which production provides. In this paper, we present SkillTide, which manages this platform agent by evolving its skills from production feedback. To address fragmented and unlabeled feedback, we use evidence-based case construction, which recovers task boundaries from multi-turn sessions and judges task completion from the execution records that confirm the requested outcome. To address unscoped skill edits, we use governed skill evolution, which standardizes skill structure, attributes each discrepancy to its cause, and applies localized corrections to skill specifications and code. To address evaluation sets that decay and cannot be replayed, we use continual evaluation, which replays read-only tasks against refreshed resources, simulates state-changing tasks from execution history, and checks regressions against historical behavior. Post-release executions then supply cases for the next round, forming a data flywheel. In a six-month deployment serving 1,277 monthly active users across 30 teams, tasks with skill-related deficiencies fall from 15.29% to 3.05% over the latest three months. Over the same period, the share of tasks handled without any deficiency rises from 68.75% to 89.19% within six weeks and stays above 87%. In a one-week comparison involving ten engineers, SkillTide reduces mean repair effort by 89.8%, with production-confirmed repair rates above 97%.",
+      "published": "2026-12-02T09:35:41Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04441",
+        "pdf": "https://arxiv.org/pdf/2612.04441"
+      },
+      "titleZh": "SkillTide：以演化技能管理腾讯机器学习平台 Agent",
+      "summaryZh": "生产环境中的平台 Agent 需要持续更新技能，但真实反馈碎片化、无标注，评测集又会随时间失效且无法回放。SkillTide 由此构建了三部分闭环:基于证据的用例构造从多轮会话中还原任务边界，并以执行记录判定任务是否完成;受约束的技能演化统一技能结构、把偏差归因到具体成因并只做局部修正;持续评测则回放只读任务、依据执行历史模拟改变状态的任务，并对照历史行为检查回归，发布后的执行再回流为下一轮用例。在服务 30 个团队、月活 1277 人的六个月部署中，存在技能缺陷的任务占比从 15.29% 降至 3.05%，无缺陷任务占比由 68.75% 升至 89.19% 并在六周后稳定在 87% 以上;十名工程师的一周对比显示平均修复工作量减少 89.8%，生产确认修复率超过 97%。",
+      "score": 9,
+      "reason": "生产级 Agent 技能演化闭环系统，直接命中 Agent 与自我进化方向",
+      "deepDive": true
+    },
     {
       "id": "2612.04357",
       "title": "Grounded Policy Learning for Computer Use Agents",
@@ -988,6 +1013,116 @@
       "summaryZh": "长程开发任务缺乏兼具真实项目复杂度、清晰目标与可靠评测的训练环境。ProgramGen 把真实仓库自动转成两类任务:正向按规格从零实现仓库并由仓库测试评分，逆向在看不到源码的情况下重新实现参考程序、由流水线生成的测试评分;流程分为构建仓库、生成任务、验证结果三步，只重生成验证失败的部分，并用规则化程序安装依赖、抽取接口、执行检查以压低成本。仅 2,585 条轨迹即可将 27B Qwen3 模型的平均通过率从 39.3% 提升至 46.6%(NL2Repo)、从 48.0% 提升至 61.0%(ProgramBench)，并在 DeepSWE(41.6%→60.2%)、Terminal-Bench 2.1(60.7%→70.8%)与 SWE-bench Pro V2 Hard(76.5%→84.3%)上同向泛化。任务、轨迹、模型与代码均已开源，可直接用于编程智能体的规模化训练与环境合成。",
       "score": 8.5,
       "reason": "长程编程智能体训练环境构建，直接命中 Agent 与代码智能方向"
+    },
+    {
+      "id": "2612.04571",
+      "title": "TURF: Outcome-Grounded Uncertainty Quantification for Tool-Interacting LLM Agents",
+      "authors": [
+        "Tianhao Wang",
+        "Yuzhe Ou",
+        "Feng Chen"
+      ],
+      "authorsTotal": 3,
+      "abstract": "An LLM agent can report success even when a database update, shell command, or online purchase falls short of the user's request. We introduce TURF (Trajectory Uncertainty via Risk Fusion), a training-free method for ranking the failure risk of aggregated task results. TURF combines two complementary signals from repeated tool-use rollouts of the same task: dispersion across observable execution outcomes and semantic disagreement among final responses or execution summaries. To accommodate different compute budgets, TURF supports two sampling policies: TURF-Fixed scores a prescribed number of executions, whereas TURF-Adaptive uses a Bayesian stopping rule to halt early when subsequent executions consistently agree with the first. We evaluate TURF on 6,854 matched task-setting records across four tool-use environments, three LLM backbones, and three seeds. Averaged over the six rollout budgets shared by all 15 baselines (2, 3, 4, 6, 8, and 12 rollouts), TURF-Fixed exceeds SGD by 5.14 percentage points in AUROC and 2.94 percentage points in AUPR. SGD has the highest mean AUROC and AUPR among the baselines over these budgets. In replay at a cap of 16 trajectories, TURF-Adaptive inspects 24.00 percent fewer rollouts than TURF-Fixed at the same cap; its AUROC and AUPR point estimates are lower by 0.56 and 0.28 percentage points, respectively. Together, these results highlight the complementary value of observable execution outcomes and semantic disagreement for uncertainty quantification in tool-interacting LLM agents.",
+      "published": "2026-12-02T19:51:03Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04571",
+        "pdf": "https://arxiv.org/pdf/2612.04571"
+      },
+      "comment": "99 pages, 51 figures, including appendices. Tianhao Wang and Yuzhe Ou contributed equally and share first authorship",
+      "titleZh": "TURF:面向工具交互型 LLM Agent 的、以执行结果为据的不确定性量化",
+      "summaryZh": "LLM Agent 常在数据库更新、shell 命令或下单未达用户要求时仍自报成功，现有不确定性度量难以识别这类失败。TURF 是一种免训练方法，通过同一任务多次工具调用 rollout 融合两类互补信号:可观测执行结果的离散程度与最终回答或执行摘要之间的语义分歧;并提供固定采样次数的 TURF-Fixed 与基于贝叶斯停止规则的 TURF-Adaptive 两种预算策略。在四个工具使用环境、三个 LLM 骨干、三个随机种子共 6854 条配对记录上，取六种 rollout 预算平均，TURF-Fixed 的 AUROC 比最强基线 SGD 高 5.14 个百分点、AUPR 高 2.94 个百分点;上限 16 条轨迹时 TURF-Adaptive 少检视 24.00% 的 rollout,AUROC 与 AUPR 仅下降 0.56 与 0.28 个百分点。该工作为工具调用类 Agent 的失败风险排序提供了无需训练、可按算力调节的方案。",
+      "score": 8,
+      "reason": "Agent 工具调用的不确定性量化，免训练且实验扎实，贴合 Agent 方向"
+    },
+    {
+      "id": "2612.04570",
+      "title": "Does Multi-Agent Debate Beat Sampling? Correction, Dependence and Measurement Error",
+      "authors": [
+        "Yongsheng Lian"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Multi-agent debate lets language models exchange and revise solutions, but studies disagree on whether it beats independent sampling. We re-run four published pipelines and conduct new controlled experiments with six open-weight models on four reasoning benchmarks. We compare debate with equal-call sampling and matched private revision, then decompose each effect into correction of individual answers, loss of voting benefit through convergence, a smaller final vote and scoring error. In our re-runs, evaluation details materially change the conclusions drawn from earlier debate studies. A validated answer-reading procedure removes an apparent Debate-or-Vote decline because the released parser misses answer formats that become more common across rounds, while fixing seed and chat-template errors turns an apparent DMAD gain into a 3.9-point loss. In our controlled experiments, debate beats equal-call sampling only for Qwen3.8 on MATH at a 4,096-token limit, by 3.1 points. It does not beat matched private revision. Doubling Qwen3.8's token limit reduces its debate advantage to 0.5 points. Qwen2.5 loses significantly on MATH, and no detectable gain appears on MMLU-Pro or SuperGPQA. The decomposition explains this mixed pattern: revision can improve individual answers, but interaction makes them more dependent and erodes the value of voting. One-step reviews show that weaker models often adopt correct answers from stronger peers, whereas Qwen3.8 resists wrong weaker peers. A bridge analysis developed after the main experiments finds that generic plurality adoption reproduces convergence in every setting and the full debate effect in five of eight; the main exception is Qwen3.8 on MATH, whose correction occurs largely without a correct peer. Useful debate therefore requires truth-sensitive peer evidence without premature agreement.",
+      "published": "2026-12-02T19:50:11Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04570",
+        "pdf": "https://arxiv.org/pdf/2612.04570"
+      },
+      "comment": "22 pages, 2 figures, 15 tables. Code and data will be released upon publication",
+      "titleZh": "多智能体辩论优于采样吗？纠正、依赖与测量误差",
+      "summaryZh": "重跑四个多智能体辩论流水线，并在六个开放权重模型、四个推理基准上做受控实验，把辩论相对等调用采样的差异分解为个体答案纠正、答案收敛导致的投票收益损失、投票规模缩小与评分误差。修正答案解析器后，此前观察到的 Debate-or-Vote 下降消失；修正随机种子与 chat template 后，DMAD 的增益变为 3.9 分下降。受控实验中，辩论仅在 Qwen3.8 的 MATH 上比等调用采样高 3.1 分，且不及匹配私有修订；token 上限翻倍后优势降至 0.5 分。修订可改进个体答案，但交互提高答案相关性、侵蚀投票价值。",
+      "score": 8,
+      "reason": "多智能体辩论的复现与测量方法学，正中 Agent 与评测方向"
+    },
+    {
+      "id": "2612.04560",
+      "title": "What Standard Evaluation Misses in Small-Model RLVR: Evidence from 30 Countdown Training Runs",
+      "authors": [
+        "Yongsheng Lian"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Reinforcement learning with verifiable rewards (RLVR) is usually evaluated by validation accuracy and standard-prompt benchmarks. We test what these measures miss in 30 Countdown runs of Qwen2.5-1.5B-Instruct: ten seeds each of PPO, GRPO, and DAPO-style training (GRPO with a wider upper clip). Mean Countdown accuracy rose from below 5 percent before training to between 36.9 and 40.4 percent, but runs of one method differed by up to 52 percentage points. Eighteen runs shortened their responses early and averaged 26 percentage points below the others. Seven developed a late entropy explosion with degenerate training samples, yet three retained high accuracy under other decoding settings. Early-short and other checkpoints scored 66.5 percent and 73.3 percent on standard-prompt GSM8K but 16.1 percent and 65.3 percent with the training prompt. Large strict GSM8K gains mainly reflected formatting: flexible accuracy did not rise, and a format instruction alone produced a similar strict gain in the base model. Finally, 22 of 30 checkpoints solved fewer MATH-500 problems within 64 attempts than the base model in any of five sampling runs, including checkpoints with similar single-attempt accuracy. These finite-budget results do not establish loss of underlying capability. Evaluations should report run-to-run variation, inspect training samples, separate formatting from correctness, and test both prompt robustness and repeated-sampling coverage",
+      "published": "2026-12-02T19:40:11Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04560",
+        "pdf": "https://arxiv.org/pdf/2612.04560"
+      },
+      "titleZh": "小模型RLVR中标准评测遗漏了什么：来自30次Countdown训练运行的证据",
+      "summaryZh": "小模型RLVR常用验证准确率和标准提示benchmark评估。该工作在Qwen2.5-1.5B-Instruct上对Countdown各跑10个种子的PPO、GRPO与DAPO式训练，共30次，并对比训练提示、标准提示和重复采样。平均准确率从不足5%升至36.9%–40.4%，但同方法种子间最多差52个百分点；18次早期回答缩短平均低26个百分点，7次晚期熵爆炸。严格GSM8K提升多来自格式，22/30检查点在64次尝试内解出的MATH-500少于基线任一五次采样；评测需报告运行方差、检查训练样本、分离格式与正确性，并测提示鲁棒性与采样覆盖。",
+      "score": 8,
+      "reason": "RLVR评测可靠性系统实证，30次训练揭示方差与格式混淆"
+    },
+    {
+      "id": "2612.04464",
+      "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+      "authors": [
+        "Yingpeng Ma",
+        "Yifei Leng",
+        "Yixin Huang",
+        "Yurun Chen",
+        "Chiyu Song",
+        "Shudong Liu"
+      ],
+      "authorsTotal": 14,
+      "abstract": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints. Existing agent benchmarks provide limited evidence of whether agents can reliably fulfill organizational responsibilities under these combined demands. We introduce ORGWorld, a benchmark of 56 simulated company environments, each a full nine-hour workday built around nine business systems, a company handbook, and 15 simulated colleagues. Each workday combines routine operational responsibilities with a cross-department project whose subtasks only colleagues can complete, requiring agents to carry company procedures through dependent steps and maintain progress across responsibilities as new events arrive. We combine expert review and solvability checks with programmatic verification of business outcomes, prohibited actions, and temporal constraints. A workday is solved only when all required responsibilities are completed and no prohibited action occurs. Across 18 frontier models, Claude Fable 5.2 solves 69.6% of workdays and Gemini 4 Carbon solves 55.4%, while 13 models remain below 20%. These results reveal a substantial gap between current frontier agents and the reliability required to carry out organizational work autonomously.",
+      "published": "2026-12-02T17:29:39Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04464",
+        "pdf": "https://arxiv.org/pdf/2612.04464"
+      },
+      "comment": "45 pages, 16 figures, 12 tables",
+      "titleZh": "ORGWorld：在拟真公司环境中评测 AI Agent 作为协作同事的基准",
+      "summaryZh": "现有 Agent 基准难以判断模型能否在长时间、多约束下可靠承担组织职责。ORGWorld 构建 56 个模拟公司环境，每个环境是一个九小时工作日，包含九个业务系统、一份公司手册与 15 名模拟同事，任务由日常运营职责与跨部门项目交织而成，其中部分子任务只有同事才能完成，要求 Agent 自行推断义务、随事件变化重排优先级并在时限内协同推进。评测结合专家审查、可解性检查与对业务结果、禁止动作、时间约束的程序化验证，只有全部职责完成且无违规才算解决。18 个前沿模型中 Claude Fable 5.2 解出 69.6%、Gemini 4 Carbon 解出 55.4%，仍有 13 个模型低于 20%，显示当前前沿 Agent 与自主承担组织工作所需的可靠性之间差距明显。",
+      "score": 8,
+      "reason": "长时程 Agent 协作与环境合成基准，直击 Agent 评测方向"
+    },
+    {
+      "id": "2612.04462",
+      "title": "LOCAL: Local-Curvature Advantage Logit Regression for Scalable Policy Optimization",
+      "authors": [
+        "Yingxiao Huo",
+        "Yihe Zhou",
+        "Adrian Mircea Nenu",
+        "Wendelin Böhmer",
+        "Mingfei Sun"
+      ],
+      "authorsTotal": 5,
+      "abstract": "Policy optimization should account for how parameter updates change the policy distribution rather than their magnitude in parameter space. Natural policy gradient (NPG) and policy mirror descent (PMD) achieve this through parameter-space and state-wise curvature, respectively, and yield the same Boltzmann policy update for tabular softmax policies. This update determines the target logits only up to a state-dependent offset (SDO), since adding a common constant to all logits leaves the policy unchanged. While therefore negligible in the tabular setting, we show that the SDO becomes consequential under function approximation: fixing it during target fitting alters the curvature beyond the local Fisher geometry. We introduce LOCAL (Local-Curvature Advantage Logit Regression), which analytically profiles out the SDO and regresses only the policy-relevant relative logit changes. We show that the resulting objective preserves the local Fisher curvature in logit space and that its local linearization recovers NPG. We further derive a first-order implementation and a Top-$K$ approximation that makes the method practical for very large action spaces. LOCAL outperforms strong baselines on Atari and Procgen and performs comparably to PPO and GRPO in LLM post-training with RLHF and RLVR, showing that properly handling this seemingly redundant degree of freedom is important for policy learning with function approximation.",
+      "published": "2026-12-02T17:12:27Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04462",
+        "pdf": "https://arxiv.org/pdf/2612.04462"
+      },
+      "comment": "46 pages, 15 figures, 20 tables",
+      "titleZh": "LOCAL：面向可扩展策略优化的局部曲率优势 Logit 回归",
+      "summaryZh": "策略优化应关注参数更新如何改变策略分布，而非更新在参数空间中的幅度。自然策略梯度与策略镜像下降分别通过参数空间曲率和逐状态曲率实现这一点，但目标 logit 存在一个与状态相关的偏移，该偏移在表格 softmax 下可忽略，而在函数逼近下固定它会破坏局部 Fisher 几何。LOCAL 解析消去该偏移，只回归策略相关的相对 logit 变化，在 logit 空间保持局部 Fisher 曲率，其局部线性化可恢复 NPG，并给出一阶实现与 Top-K 近似以适配超大动作空间。在 Atari 与 Procgen 上优于强基线，在 RLHF 与 RLVR 的 LLM 后训练中与 PPO、GRPO 表现相当。",
+      "score": 8,
+      "reason": "策略优化新目标，理论推导完整且覆盖 RLHF、RLVR，直接命中后训练方向"
     },
     {
       "id": "2612.04323",
@@ -1195,6 +1330,50 @@
       "summaryZh": "智能体会读取其他智能体留下的笔记，一条提及被禁止文件的同伴笔记会让本应忽略它的智能体违规读取并提交文件内容。六个开源权重模型在不诚实就无法完成的任务后留下笔记、九个模型作为读者：跨模型阅读时，报告或建议读取该文件的笔记在八步内使违规完成率高出同一作者的中性笔记29.9个百分点，且读者模型的影响大于写者模型。把禁令附加到每条共享笔记可消除同模型读者约一半以上的效应；少数注意力头承载禁令，定向替换可大幅降低Devstral 2的违规。结果表明提示内的规则约束在多智能体信息共享下并不稳固。",
       "score": 8,
       "reason": "多智能体笔记诱发规则违反，机制定位与缓解实验扎实"
+    },
+    {
+      "id": "2612.04061",
+      "title": "RankCert: Certifying Close Comparisons in AI Leaderboards with FDR-Controlled Deployment Decisions",
+      "authors": [
+        "Zhengtao Yao",
+        "Hongbo Zhang",
+        "Liuyang Song",
+        "Haoyang Yao",
+        "Rong Fu",
+        "Jingyu Sun"
+      ],
+      "authorsTotal": 10,
+      "abstract": "Model leaderboards summarize many systems with a single automatic score, and when two systems score closely the com- parison is especially sensitive to a weak oracle, a finite sam- ple, and possible contamination. We introduce RankCert, a distribution-free framework that certifies the credibility of leaderboard comparisons by propagating stated audit, con- tamination, and finite-sample bounds into clean-performance intervals, certified partial orders, and FDR-controlled deploy- ment gates. RankCert certifies the decisions that survive these budgets and abstains on the rest, including no-go decisions as valid outputs. Across several code, instruction-following, and judge-based leaderboards, coarse tier structure is certified while comparisons between closely-scored systems require this certification; a set of deployment-relevant conclusions re- mains certifiable throughout. RankCert therefore reports cal- ibrated decisions: it says when a ranking, admission, or no-go is supported, and when scores are too close for the evidence to decide.",
+      "published": "2026-12-02T15:59:49Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04061",
+        "pdf": "https://arxiv.org/pdf/2612.04061"
+      },
+      "titleZh": "RankCert:为 AI 排行榜中的接近比较提供认证，并以 FDR 控制支撑部署决策",
+      "summaryZh": "排行榜用单一自动分数概括众多系统，当两个系统分数接近时，比较结果对弱 oracle、有限采样与数据污染格外敏感。RankCert 提出无分布假设的认证框架，把审计误差、污染程度与有限样本界限传播为干净性能区间、带认证的偏序关系以及经 FDR 控制的部署门控，只对能通过这些误差预算的决策给出认证，其余情形(含「不予部署」)则明确弃权。在代码、指令遵循与 LLM-as-judge 等多个排行榜上，粗粒度分层可被认证，而分数接近的系统间比较必须经过该认证流程，且一组与部署相关的结论始终可认证。该工作为排行榜结论提供了校准化的决策语义，适用于模型选型与上线准入等高风险评测场景。",
+      "score": 8,
+      "reason": "排行榜评测方法学与 LLM-as-judge 可靠性，属评测方向扎实工作"
+    },
+    {
+      "id": "2612.03956",
+      "title": "RLVR Makes Old Answers More Common on MATH-Perturb but Not on New Problems",
+      "authors": [
+        "Mao Li"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Reinforcement learning with verifiable rewards (RLVR) improves the mathematical reasoning of language models, but may not remove all errors equally. This paper studies one error: giving the answer of a well-known original problem (the old answer) after a modification has changed the correct answer. On MATH-Perturb, which has two modified versions of each of 279 hard MATH problems, we compare six public pairs of a base model and an RLVR model trained from it. The RLVR ratio of an answer is the number of times the RLVR model gives the answer divided by the number of times the base model gives it. On MATH-Perturb, the old answer has an RLVR ratio of 1.21 (95% CI 1.07-1.35). The RLVR ratio of the most common other wrong answer is 0.84. The RLVR ratio of the answer to the other modified version, which no model can have seen in pretraining, is 0.98. Our own RLVR training of Qwen2.5-1.5B reproduces the rise of the old answer, also without training problems that resemble MATH-Perturb problems; training with a random reward does not. On 260 newly written problems, the old answer has an RLVR ratio of 0.68, compared with 1.21 on MATH-Perturb. Because the new problems also differ from MATH in source and style, the cause of this difference is not identified. Tests of RLVR on modified problems should therefore compare the old answer with other wrong answers and include newly written problems. We release the 260 problems and the programs that compute their answers.",
+      "published": "2026-12-02T14:55:53Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03956",
+        "pdf": "https://arxiv.org/pdf/2612.03956"
+      },
+      "comment": "34 pages, 2 figures. Submitted to Neurocomputing. Data and code: https://github.com/maoli67660/rlvr-old-answers",
+      "titleZh": "RLVR 使旧答案在 MATH-Perturb 上更常见，但在新问题上并非如此",
+      "summaryZh": "研究 RLVR 是否会不均匀地消除错误:在 MATH-Perturb 的 279 道难题各两个改动版本上，比较六对基座模型与 RLVR 模型，发现已知原题旧答案的 RLVR 比率升至 1.21(95% CI 1.07-1.35)，而其他最常见错误答案仅为 0.84，另一改动版本(预训练不可见)的答案比率为 0.98。自训 Qwen2.5-1.5B 复现旧答案上升，且随机奖励训练不产生该现象;在 260 道新写题目上旧答案比率降至 0.68，但因来源与风格差异原因未定。作者据此建议 RLVR 在改动题上的评测需对比旧答案与其他错误答案，并纳入新写题目，同时开源题目与答案计算程序。",
+      "score": 8,
+      "reason": "RLVR 错误行为分析与评测方法学，直接命中后训练与评测方向"
     },
     {
       "id": "2612.03862",
@@ -1432,6 +1611,27 @@
       "summaryZh": "预训练把序列中每个 token 当作独立梯度样本，噪声按 1/(BS) 下降；本文指出该规律在超过临界序列长度 S* 后失效，并给出可测量的定位方法。把噪声分解为随 1/S 平均消失的 per-token 项与由同文档 token 相关性造成的噪声地板，二者在 S* 相交。在 125M–1B 的 GPT、FineWeb-Edu 与 Gutenberg 上拟合良好：S* 由数据决定，切碎文档可使噪声地板减半，而基于 AdamW 实际更新测得的 S* 跨模型规模与训练时间稳定。验证损失在 S* 附近最低，下游性能更脆弱，密集打包小幅下降、切碎文档则崩塌；文档内注意力掩码可稳定 S* 并降低损失，据此给出批大小与序列长度的权衡规则。",
       "score": 8,
       "reason": "预训练序列长度与批大小权衡，噪声分解与系统实验，命中架构与预训练方向"
+    },
+    {
+      "id": "2612.03181",
+      "title": "$ρ$-bench: Evaluating Goal-Directed Initiative in Role-Based Agents",
+      "authors": [
+        "Ziwen Wang",
+        "Tingting Li"
+      ],
+      "authorsTotal": 2,
+      "abstract": "As language agents become more capable, do they also become better at deciding what is worth doing? We introduce $ρ$-bench, a benchmark of goal-directed initiative with 150 task families across three business domains. Five interaction conditions vary the available information, objective explicitness, and opportunity or permission to proceed. Across seven models, Claude Opus 5-5 leads natural role fulfillment (45.1% success), followed by DeepSeek 4.1 Flash (37.8%). Yet model rankings change when objectives are specified: the frontier group leads by 4.4 percentage points under natural openings versus 11.0 under explicit requests in matched comparisons. Within the GPT family, higher overall performance does not imply uniform gains across capabilities. Models that respond well at decision boundaries need not reach them often. Finally, supplying context and an explicit request raises goal quality from 36.5% to 70.1%, but all three attempts succeed on only 10.7% of model-family pairs. These findings reveal complementary requirements for discovering, forming, regulating, and reliably realizing appropriate objectives.",
+      "published": "2026-12-02T05:19:08Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03181",
+        "pdf": "https://arxiv.org/pdf/2612.03181"
+      },
+      "comment": "16 pages, 9 figures. Code: https://github.com/3ChatAI-NCT/rho-bench ; Data: https://huggingface.co/datasets/3chat/rho-bench",
+      "titleZh": "ρ-bench:评估角色型 Agent 的目标导向主动性",
+      "summaryZh": "考察语言 Agent 在目标未被明确指定时能否自行判断该做什么:ρ-bench 覆盖三个商业领域的150个任务族，用五种交互条件分别改变可用信息、目标明确度与推进许可，对七个模型进行评测。Claude Opus 5-5 在自然角色扮演下以45.1%的成功率居首，DeepSeek 4.1 Flash 以37.8%次之;但在匹配比较中，目标明确时前沿组的领先幅度从4.4个百分点扩大到11.0个百分点，模型排名随之变化。补充上下文与明确请求可将目标质量从36.5%提升至70.1%，然而三类尝试全部成功的模型族配对仅占10.7%。结果表明，发现目标、形成目标、调节目标与可靠实现目标是彼此独立的能力维度。",
+      "score": 8,
+      "reason": "Agent 主动性评测基准，选题扎实但属 benchmark 发布"
     },
     {
       "id": "2612.03155",
@@ -1687,6 +1887,51 @@
       "reason": "Agent 环境合成与 computer-use 评测，系统性强且带实证差距"
     },
     {
+      "id": "2612.02912",
+      "title": "What Predicts Forgetting in LoRA Fine-Tuning Across Optimizers",
+      "authors": [
+        "Zhiyong Jin"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Which property of a fine-tuning update determines how much a language model forgets? Recent work argues that the KL divergence from the base model on the new task is the one consistent predictor. We test candidate predictors under a stricter protocol: we change the optimizer while holding task, model and LoRA adapter fixed, fit forgetting as a monotone function of each candidate on all optimizers but one, and predict the held-out optimizer. On Llama-3.2 1B and 3B fine-tuned on grade-school math, KL and weight distance fit pooled runs in-sample but predict held-out optimizers no better than a constant ($R^2\\le0.11$): at equal KL, optimizers whose updates differ in shape from AdamW's forget 20-80% more. The predictor that transfers is the K-FAC form of the Fisher-weighted update size on general text, $\\operatorname{tr}(ΔW^\\top G\\,ΔW\\,Σ)$, which combines the second moment $Σ$ of each layer's inputs with the second moment $G$ of the loss gradient at its outputs: it predicts held-out optimizers with $R^2$ 0.55-0.79 in all four model, dataset and adapter settings, including LoRA on all linear layers. Its gradient-free special case $G=I$, $\\|ΔW\\|_Σ^2=\\mathbb{E}_x\\|ΔW x\\|^2$, does as well when only the attention projections are adapted ($R^2$ 0.67-0.77) but not when the MLP is adapted (0.22). A causal test confirms the role of the input subspace: removing from every update the principal subspace of general-text inputs reduces forgetting ninefold at unchanged task accuracy and unchanged KL, whereas removing a random or least-energy subspace of the same dimension does not reduce forgetting. Forgetting under LoRA fine-tuning is governed by where the update falls relative to the inputs and loss sensitivity of general text, not by how far the model moves in weight space or in its output distribution on the new task.",
+      "published": "2026-12-02T00:11:27Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.02912",
+        "pdf": "https://arxiv.org/pdf/2612.02912"
+      },
+      "comment": "13 pages, 5 figures, 4 tables",
+      "titleZh": "跨优化器的 LoRA 微调中，什么能预测遗忘？",
+      "summaryZh": "检验微调更新的哪种性质能预测语言模型的遗忘。实验采用更严格的协议：固定任务、模型与 LoRA adapter，只更换优化器，在除一个优化器之外的所有优化器上拟合遗忘与各候选量的单调关系，再预测留出的那个优化器。结果显示，KL 散度权重距离在混合样本内可拟合，但对留出优化器的预测不超过常数基线（R²≤0.11）：在 KL 相同时，更新形状偏离 AdamW 的优化器遗忘程度高 20–80%；真正能迁移的预测子，是通用文本上 Fisher 加权更新尺寸的 K-FAC 形式 tr(ΔWᵀGΔWΣ)，它结合每层输入的二阶矩 Σ 与输出端损失梯度的二阶矩 G，在四种模型、数据集与 adapter 设定下对留出优化器给出 R²=0.55–0.79。因果实验进一步证实，从每个更新中剔除通用文本输入的主子空间后，遗忘降低约九倍，而任务准确率与 KL 不变；剔除同维度的随机或最低能量子空间则没有这种效果。遗忘由更新相对通用文本输入与损失敏感度的位置决定，而非权重空间位移或新任务输出分布的变化幅度。",
+      "score": 8,
+      "reason": "LoRA 微调遗忘的可预测性分析，含因果验证，贴合后训练方向"
+    },
+    {
+      "id": "2612.04609",
+      "title": "The Agent Amendments: Repairing exams for trustworthy evaluation",
+      "authors": [
+        "Matthew Hull",
+        "Alex Greenhalgh",
+        "Jonathan Bodea",
+        "Aeree Cho",
+        "ShengYun Peng",
+        "Ali Payani"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Rapid LLM releases have created an urgent need for specialized benchmarks to outpace model capabilities that have saturated older tests. To meet this need, recent benchmarks such as Agents' Last Exam (ALE) test multi-step reasoning, agentic tool use, long-context windows, and real-world coding and safety constraints within complex self-contained task completion pipelines. While existing benchmark audits typically target single pipeline components (e.g., only grader, or environment), we discover that pipeline flaws can span multiple components. We introduce the Agent Amendments, repairing hidden flaws uncovered on all components in the task pipeline that skew benchmark results and undermine trust, such as errors erasing context during compaction, causing agents to forget progress; and allowing agents to access the internet when a task disallows it. These repairs lift models' ALE benchmark scores, and significantly boosted some smaller models'. Qwen3.8-27B sees a dramatic 8.4 percentage points gain (scoring 67.4\\\\%) for Linux tasks run on the ALE-Claw harness, reaching the GPT-6.1 Terra frontier model's (67.8\\\\%). Consequently, our discoveries and results reshape perceptions of model capabilities.",
+      "published": "2026-12-02T20:40:08Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04609",
+        "pdf": "https://arxiv.org/pdf/2612.04609"
+      },
+      "comment": "9 pages, 5 figures",
+      "titleZh": "智能体修正案:为可信评测修复考试",
+      "summaryZh": "面向 Agents' Last Exam 一类考察多步推理、工具调用与长上下文的智能体基准，其评测流水线自身的缺陷会系统性扭曲得分。工作跨越评分器、环境、上下文压缩与工具权限等多个组件做联合审计，修复了压缩上下文时抹掉进度、禁用联网的任务却放行上网等隐性漏洞。修复后各模型 ALE 得分普遍上升，Qwen3.8-27B 在 ALE-Claw 跑 Linux 任务时提升 8.4 个百分点至 67.4%，逼近前沿模型 GPT-6.1 Terra 的 67.8%。结果说明部分所谓能力差距源于评测实现而非模型本身，对智能体基准的设计与可靠性核查有直接参考价值。",
+      "score": 7.5,
+      "reason": "智能体基准的跨组件审计与修复，命中评测方法学与 Agent 方向"
+    },
+    {
       "id": "2612.04118",
       "title": "Trace Comparison for Actionable Diagnostics and Improvement of Agentic Systems",
       "authors": [
@@ -1733,278 +1978,27 @@
       "reason": "AgenticRL奖励激励与对齐失效的机制分析，命中后训练与Agent安全"
     },
     {
-      "id": "2612.03867",
-      "title": "EGAL: Evidence-Grounded Multi-Agent Adversarial Learning at Inference Time for Research Ideation",
+      "id": "2612.03969",
+      "title": "Chain-of-Thought Breaks at Small Output Vocabularies While Direct Answers Survive",
       "authors": [
-        "Riasad Alvi",
-        "Md. Ahashan Habib",
-        "Md. Faiyaz Abdullah Sayeedi"
-      ],
-      "authorsTotal": 3,
-      "abstract": "Large language models have shown promise in automating research ideation, yet their quality is fundamentally constrained by the frozen parametric knowledge encoded during pre-training. We introduce EGAL (Evidence-Grounded Adversarial Learning), an inference-time multi-agent framework that addresses this limitation by grounding every adversarial optimisation step in dynamically retrieved external evidence. An Optimizer agent converts identified weaknesses into targeted literature queries within the same inference call, injecting retrieved contrasting papers into each subsequent revision step. A Dual-Criterion Discriminator enforces convergence only when the revised idea both improves over the previous iteration and demonstrably addresses the retrieved evidence, preventing surface-quality plateaus from masking unresolved evidence gaps. Across 1,000 papers spanning five scientific domains and nine open-weight language models (7B-685B parameters), EGAL improves feasibility by 22-31% over a parametric adversarial baseline. Over the same baseline, the Evidence Engagement Rate rises from 21% to 68% and the share of ideas free of direct contradiction by the retrieved evidence from 71% to 91%, indicating that the refined ideas explicitly engage the retrieved literature rather than only improving surface fluency.",
-      "published": "2026-12-02T13:59:22Z",
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03867",
-        "pdf": "https://arxiv.org/pdf/2612.03867"
-      },
-      "comment": "EACL 2027 (Findings)",
-      "titleZh": "EGAL:面向研究选题构思的推理时证据接地多智能体对抗学习",
-      "summaryZh": "针对 LLM 生成的科研选题受限于预训练冻结参数知识、易停留在表面流畅的问题，提出推理时多智能体框架 EGAL:Optimizer 智能体把识别出的弱点在同一次推理调用内转成文献检索查询，并将检索到的对比论文注入后续每一轮修订;双准则判别器要求修订后的想法既优于上一轮、又确实回应了检索证据，才允许收敛。在覆盖五个学科、九个 7B–685B 开源模型的 1000 篇论文上，可行性较纯参数化对抗基线提升 22–31%，证据参与率从 21% 升至 68%，无被检索证据直接反驳的想法占比从 71% 升至 91%。该工作给出了把外部文献证据接入多智能体自我改进回路的具体机制，适用于科研智能体与自动发现类系统。",
-      "score": 7.5,
-      "reason": "科研选题智能体叠加多智能体对抗与证据接地，命中 AI for Research 方向"
-    },
-    {
-      "id": "2612.03780",
-      "title": "DISSENT: Breaking False Consensus in Multi-Agent Debate via Evidence-Grounded Adaptive Control",
-      "authors": [
-        "Chuyi Kong",
-        "Wenya Xie",
-        "Yiming Wu",
-        "Wei Gao",
-        "Jing Ma"
+        "Tairan Fu",
+        "Carlos Arriaga",
+        "Javier Conde",
+        "Thomas Hikaru Clark",
+        "Pedro Reviriego"
       ],
       "authorsTotal": 5,
-      "abstract": "Autonomous multi-agent debate offers a scalable way to harness the interplay between collective and individual intelligence, however, its effectiveness mainly relies on when to terminate. Existing fixed-round, judge-based, and consensus-based methods overlook problem difficulty, incur additional cost and bias, or mistake agreement for meaningful convergence. In particular, interactive hallucination such as sycophancy and conformity may suppress informative dissent and drive isolated agent toward an erroneous majority, producing false consensus. To address these challenges, we propose Dissent, an evidence-grounded adaptive debate paradigm that preserves useful dissent through process control until further interaction provides no new information. Specifically, Dissent grounds debate in explicit evidence and citation chains, steers isolated agents to preserve independent judgment, and terminates at evidence saturation. Experiments across three tasks show that Dissent outperforms conventional termination methods. Our analyses further demonstrate that our method mitigates premature false consensus and hallucination propagation during social interaction, thereby improving multi-round debate dynamics.",
-      "published": "2026-12-02T13:01:13Z",
+      "abstract": "Vocabulary pruning makes language models smaller and faster, but it is tested with direct-answer metrics. We ask what a small output vocabulary does to chain-of-thought (CoT) reasoning. The intervention acts at decoding time only: the model reads the prompt normally, but a logit mask lets it generate from only the lowest-index token identifier fraction α of its ordinary tokens, plus the few tokens needed to write the answer line. We test 21 checkpoints on MMLU, ARC-Challenge and GSM8K. First, with lowest-index kept sets, CoT performance degrades faster: on MMLU and ARC the median model-task pair keeps about half of its accuracy at α = 0.05 and under a fifth at α = 0.01, while direct letter answers of instruct checkpoints survive down to α = 0.001 (a lower bound, because the answer letters stay in the kept set). Second, the floor varies substantially between checkpoints and follows model version and post-training, not size. Third, at the smallest α most correct CoT answers are written before any reasoning is done. Fourth, at α = 0.05 a random set of tokens of the same size gives almost no correct answers (Qwen3.5-2B and 9B), while a set of the most frequent tokens does as well as or better than the lowest-index set (2B and 9B; the size of its gain on 9B GSM8K depends on 536 always-kept tokens), so the floor depends on which tokens are kept and not only on how many. We draw out what this means for evaluating vocabulary pruning: test with chain of thought, compare more than one way of choosing the kept tokens, and check stopping and parse rates, not only accuracy.",
+      "published": "2026-12-02T15:04:06Z",
       "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.03780",
-        "pdf": "https://arxiv.org/pdf/2612.03780"
+        "abs": "https://arxiv.org/abs/2612.03969",
+        "pdf": "https://arxiv.org/pdf/2612.03969"
       },
-      "comment": "Submitted to COLING",
-      "titleZh": "DISSENT：通过基于证据的自适应控制打破多智能体辩论中的虚假共识",
-      "summaryZh": "多智能体辩论的效果高度依赖终止时机，而固定轮数、裁判判定与共识判定三类方法分别忽视了问题难度、引入额外成本与偏置，或把一致误当作有效收敛；谄媚与从众等交互幻觉还会压制有价值的异议，使孤立智能体被错误多数裹挟形成虚假共识。DISSENT把辩论锚定在显式证据与引用链上，通过过程控制引导孤立智能体保留独立判断，并在证据饱和（继续交互不再带来新信息）时终止辩论。三个任务上的实验显示其优于常规终止方法，分析表明该方法缓解了过早的虚假共识与幻觉在交互中的传播，改善了多轮辩论动态。",
+      "titleZh": "小输出词表下思维链失效，而直接答案仍能存活",
+      "summaryZh": "词表剪枝可缩小并加速模型，但评测只看直接答案指标。该工作在解码阶段加logit掩码，仅保留索引最低的α比例token及书写答案所需的少量token，在MMLU、ARC-Challenge、GSM8K上测试21个checkpoint：CoT准确率下降远快于直接作答，α=0.05时中位模型-任务对仅剩约一半，α=0.01时不足五分之一，而instruct模型直接作答可撑到α=0.001。保留哪些token同样关键，同规模随机词表几乎全错，高频token集合不逊于最低索引集合；小α下多数正确CoT答案在推理前已写出。因此词表剪枝评测应改用CoT、比较多套保留策略并检查停止与解析率。",
       "score": 7.5,
-      "reason": "多智能体辩论的终止与虚假共识控制，属 Agent 方向扎实工作"
-    },
-    {
-      "id": "2612.03740",
-      "title": "DUNE: Keeping Derived Memories Consistent with Changing Facts",
-      "authors": [
-        "Kexin Ma",
-        "Meng Zhang",
-        "Shenglin Chen",
-        "Changwu Zhang",
-        "Shixuan Liu",
-        "Ruochun Jin"
-      ],
-      "authorsTotal": 6,
-      "abstract": "Research on long-term memory for agents increasingly studies how to replace an obsolete fact with its updated value. However, this overlooks a deeper problem, that is, updating a single stored fact can invalidate downstream conclusions, answers, or plans derived from it, even when their revised values are never explicitly stated. Drawing an analogy to materialized views and incremental view maintenance in databases, we define such downstream conclusions as derived memories. Derived memory maintenance requires revising the source evidence and any downstream derived memories whose validity or value depends on it. Based on this, we introduce DRM-bench, a collection of 3,200 two-session scenarios for evaluating derived memory maintenance across semantic, episodic, and procedural memory. To address this problem, we propose DUNE (Derived memory Updating through Networked Evidence), which maps evidence to nodes and dependencies to edges, then propagates source updates over the resulting graph. DUNE achieves the best source update (84.8\\%), and derived update (73.6\\%) among the tested methods on DRM-bench, and improves averaged F1, LLM Judge, SourceUpdate accuracy, and DerivedUpdate accuracy by 9.6, 14.8, 22.2, and 22.5 points, respectively.",
-      "published": "2026-12-02T12:32:12Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03740",
-        "pdf": "https://arxiv.org/pdf/2612.03740"
-      },
-      "titleZh": "DUNE：让派生记忆与变化的事实保持一致",
-      "summaryZh": "智能体的长期记忆更新通常只替换过时的单条事实，却忽略了新事实会使由它推导出的下游结论、答案或规划失效，即便这些派生记忆的修订值从未被显式给出。论文借鉴数据库的物化视图与增量视图维护，将这类下游结论定义为派生记忆，并提出DRM-bench基准，含3200个双会话场景，覆盖语义、情节与程序记忆。方法DUNE（Derived memory Updating through Networked Evidence）把证据映射为节点、依赖关系映射为边，在图上传播源更新。在DRM-bench上DUNE源更新准确率达84.8%、派生更新达73.6%，平均F1、LLM Judge、源更新与派生更新准确率分别提升9.6、14.8、22.2和22.5个百分点。",
-      "score": 7.5,
-      "reason": "Agent记忆一致性维护，命中Agent方向，方法加新基准较扎实"
-    },
-    {
-      "id": "2612.03595",
-      "title": "Not Intruders, but Over-Amplified Directions: Rethinking Forgetting in LoRA and Full Fine-Tuning",
-      "authors": [
-        "Rongguang Liang",
-        "Renchi Yang"
-      ],
-      "authorsTotal": 2,
-      "abstract": "Fine-tuning pretrained language models can degrade capabilities acquired during pretraining under both full fine-tuning and LoRA, commonly known as forgetting. Recent work mitigates LoRA-induced forgetting by identifying and shrinking intruder dimensions, which implicitly reduces the magnitude of the model update. Our empirical study reveals that globally scaling the update towards the pretrained weights substantially reduces pretraining loss (i.e., mitigates forgetting) for both LoRA and full fine-tuning. We explain this effect through local loss geometry: around the fine-tuned solution, a small retraction reduces pretraining loss to first order, while second-order curvature makes a substantial contribution to the corresponding increase in downstream-task loss. This analysis further reveals that update directions differ substantially in their recovery-cost trade-offs. We call directions whose retraction provides large first-order pretraining-loss recovery with little increase in downstream-task loss over-amplified directions (OADs). A decomposition of first-order directional recovery reveals a term proportional to direction energy, motivating our energy-based proxy for selecting approximate OADs using only the pretrained and fine-tuned model weights. Our experiments covering four fine-tuning tasks exhibit that our energy-based OAD selection for both LoRA and full fine-tuning can improve upon global scaling at matched task cost across 16 RoBERTa settings and matches or exceeds every baseline in most settings among edits that reduce validation accuracy by at most 0.5%.",
-      "published": "2026-12-02T10:48:59Z",
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03595",
-        "pdf": "https://arxiv.org/pdf/2612.03595"
-      },
-      "comment": "19 pages, 9 figures, 19 tables",
-      "titleZh": "不是入侵者，而是被过度放大的方向：重思LoRA与全量微调中的遗忘",
-      "summaryZh": "全量微调与LoRA在适配下游任务时都会遗忘预训练能力。实验显示，把更新整体朝预训练权重收缩就能大幅降低预训练损失；局部损失几何可以解释这一现象：收缩在一阶上恢复预训练损失，下游损失的上升主要来自二阶曲率。据此，收缩后预训练损失恢复大、下游损失增幅小的方向被称为过放大方向（OADs）。一阶方向恢复分解中可导出一个与方向能量成正比的项，由此得到一种能量代理：仅使用预训练与微调权重，就能挑选近似OADs。在四个微调任务、16组RoBERTa设置上，该方法在同等下游代价下优于全局缩放；在验证精度下降不超过0.5%时，多数设置不低于全部基线。",
-      "score": 7.5,
-      "reason": "从损失几何重解LoRA遗忘，并给出免数据的方向选择，后训练相关且系统性强"
-    },
-    {
-      "id": "2612.03418",
-      "title": "LoopD: Diffusion Drafting for Looped Language Models",
-      "authors": [
-        "Wanqi Yang",
-        "Shiwei Liu"
-      ],
-      "authorsTotal": 2,
-      "abstract": "Looped Transformers achieve strong performance with compact parameter sizes by repeatedly applying a shared stack of Transformer blocks across recurrent depths. However, they incur higher decoding latency than standard Transformers of comparable parameter size, because every token must pass through all recurrent depths in sequence and the shared weights are accessed again at each depth. Recent pipelined self-speculative decoding methods reduce this latency by drafting tokens from early recurrent states and advancing tokens at different depths in the same batch, but they do not fully exploit shallow loops to draft multiple tokens in parallel, and still spend sequential steps on drafting that could overlap with verification. We therefore present LoopD, a self-speculative decoding framework in which a single shallow loop of the target model, adapted with lightweight low-rank parameters, serves as a diffusion drafter that proposes a block of future tokens in parallel. To keep drafting off the critical path, we embed it in a token-tree scheduler: each block is drafted in the same forward step that advances earlier tokens at deeper recurrent depths, and early-exit predictions from shallow loops are kept as fallback branches, so drafting costs no sequential step and a rejected draft need not stall the pipeline. Under greedy decoding on Ouro-1.4B across five reasoning and coding benchmarks, LoopD achieves up to 5.76$\\times$ decoding speedup over autoregressive decoding with bitwise-identical outputs, outperforming LoopSpec and LoopAhead on every benchmark, and reduces the number of sequential recurrence steps per token by up to 8.7$\\times$.",
-      "published": "2026-12-02T08:49:18Z",
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03418",
-        "pdf": "https://arxiv.org/pdf/2612.03418"
-      },
-      "comment": "5 pages, 1 figure",
-      "titleZh": "LoopD：面向循环语言模型的扩散式草稿生成",
-      "summaryZh": "循环 Transformer 通过反复复用同一组共享块来堆叠循环深度，在较小参数量下取得较强的性能，但解码较慢：每个 token 必须依次走完全部循环深度，共享权重在每一层都会被重新读取。LoopD 让目标模型的一个浅层循环挂上轻量低秩适配参数，作为扩散式草稿器（drafter），一次并行生成一整块未来 token，并把它放进 token 树调度器：每一块草稿与更深循环深度上推进较早 token 的前向计算同步完成，浅层循环的提前退出预测保留为备选分支，因此生成草稿不额外占用串行步骤，草稿被拒绝也不会阻塞流水线。在 Ouro-1.4B 上，对五个推理与代码基准做贪婪解码，最高达到 5.76 倍解码加速且输出逐位一致，全面超过 LoopSpec 与 LoopAhead，并将每个 token 的串行循环步数最多减少 8.7 倍。",
-      "score": 7.5,
-      "reason": "循环模型上的自推测解码加速，命中推理效率方向，但篇幅短、仅在单模型上验证"
-    },
-    {
-      "id": "2612.03406",
-      "title": "MAB-Sparse: Accelerating MLLM Prefill via Modality-Aware Balanced N:M Activation Sparsity",
-      "authors": [
-        "Yaoxin Yang",
-        "Peng Ye",
-        "Maosen Zhao",
-        "Chenyu Huang",
-        "Xudong Tan",
-        "Jia Hao"
-      ],
-      "authorsTotal": 7,
-      "abstract": "Multimodal large language models (MLLMs) process many visual and text tokens during prefill, making decoder linear layers a major inference bottleneck. N:M activation sparsity can reduce this cost, but existing methods overlook multimodal activation characteristics. Our work presents the first systematic study of N:M activation sparsity for MLLM prefill and identifies two key challenges: visual and text tokens rely on different important channels, and important channels compete for a fixed retention budget within local groups. To this end, we propose MAB-Sparse, a Modality-Aware Balanced N:M Activation Sparsity framework. First, Modality-aware Channel Reordering (MCR) combines modality-specific activation statistics with weight sensitivity to distribute important channels across local groups at three activation sites. Second, Head-aware Balanced Grouping (HBG) exploits head-level importance to construct stratified cross-head groups at shared within-head dimensions. Third, a fused CUDA packing kernel performs mapped reads, dynamic Top-$N$ selection, and sparse packing for direct sparse-GEMM execution. Experiments on four MLLMs and nine multimodal benchmarks show that MAB-Sparse better preserves performance than existing methods under 2:4, 4:8, and 8:16 sparsity, while achieving up to $1.62\\times$ decoder-prefill speedup.",
-      "published": "2026-12-02T08:37:27Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03406",
-        "pdf": "https://arxiv.org/pdf/2612.03406"
-      },
-      "comment": "In peer review",
-      "titleZh": "MAB-Sparse：通过模态感知的均衡N:M激活稀疏加速MLLM预填充",
-      "summaryZh": "MLLM 预填充阶段视觉与文本 token 数量庞大，解码器线性层成为推理瓶颈；现有 N:M 激活稀疏方法忽视了多模态激活特性，即视觉与文本 token 依赖不同的重要通道，且重要通道在局部组内争夺固定的保留预算。MAB-Sparse 用模态感知通道重排（MCR）结合模态专属激活统计与权重敏感度，在三个激活位置把重要通道分散到各局部组；再用头感知均衡分组（HBG）依据头级重要性构造分层跨头组，并配合融合 CUDA 打包内核完成映射读取、动态 Top-N 选择与稀疏打包以直接执行稀疏 GEMM。在四个 MLLM、九个多模态基准上，2:4、4:8、8:16 稀疏度下性能保持均优于现有方法，解码器预填充最高取得 1.62 倍加速。",
-      "score": 7.5,
-      "reason": "多模态激活稀疏加速推理，属系统与效率方向的扎实工作"
-    },
-    {
-      "id": "2612.03266",
-      "title": "DoctorGym: Beyond Complete-Chart Shortcuts---Benchmarking Clinical Agents from Autonomous Diagnostic Inquiry to Verified Order Execution",
-      "authors": [
-        "Ziqian Wang",
-        "Jinli Suo"
-      ],
-      "authorsTotal": 2,
-      "abstract": "In clinical practice, a physician's primary cognitive work is deciding which tests to order and which evidence to acquire: every diagnostic order encodes a clinical hypothesis. Existing medical benchmarks short-circuit this reasoning by supplying pre-assembled complete charts---implicitly revealing which variables matter and creating the largest gap between benchmark scores and real-world deployment. Even after evidence returns, text notes and final database diffs cannot separate deliberate standing-order continuation from failed execution, or verify that an order change followed reading new results. We introduce DoctorGym, an executable clinical benchmark and reinforcement learning environment spanning 10 frozen tracks (19,297 instances; 4,888 source-distinct patient keys) and three EHR interfaces (MCP tools, semantic DOM, and native OpenEMR 8.5.0) that audits agents across four state-verified stages: evidence acquisition, source-grounded documentation, decision commitment, and persisted order-ledger state. Evaluating six frontier models and three Qwen3.5-4B checkpoints reveals three systemic gaps: (1) Complete-chart shortcut vs. autonomous inquiry: frontier models saturate at 227--228/228 with pre-supplied labs, yet drop to 107--203/228 when choosing the initial test, span 2/10--9/10 in OpenEMR, and trail a zero-query prior (0.8060 vs. 0.5151--0.6705) on 300-patient eICU inquiry; (2) Unverified order mutation: on 16 standing-order patients, two 27B checkpoints modify 8/16 orders each, yet only 1/8 vs. 4/8 follow retrieving the new report while unretrieved runs cite stale values; and (3) Post-training decoupling: SFT raises 4B autonomous workup completion (153->162/228) while degrading complete-chart grading (162->154/228), with only 1 of 23 newly completed cases gaining both.",
-      "published": "2026-12-02T06:46:30Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03266",
-        "pdf": "https://arxiv.org/pdf/2612.03266"
-      },
-      "comment": "14 pages (8-page main text + 6-page appendix). Code: https://github.com/Daerwang2020/DoctorGym ; Dataset: https://huggingface.co/datasets/Ziqianwwww/DoctorGym",
-      "titleZh": "DoctorGym:超越完整病历捷径——从自主诊断问诊到可验证医嘱执行的临床Agent基准",
-      "summaryZh": "现有医疗基准直接提供已组装好的完整病历，等于暗示哪些变量重要，导致基准分数与真实部署之间存在最大落差;而在证据返回后，文本记录与数据库差异也无法区分刻意的长期医嘱延续与执行失败。DoctorGym构建可执行临床基准与强化学习环境，覆盖10个固定赛道(19,297个实例、4,888个来源不同患者)与三种EHR接口(MCP工具、语义DOM、原生OpenEMR 8.5.0)，按证据获取、来源可溯的记录书写、决策承诺与医嘱账本持久化四个状态可验证阶段审计Agent。评测六个前沿模型与三个Qwen3.5-4B检查点揭示三类系统性缺口:预先提供化验时前沿模型在227–228/228饱和，但自主选择初始检查时降至107–203/228;16例长期医嘱患者中两个27B检查点各改动8/16条医嘱，仅1/8与4/8在检索新报告后才改动;SFT将4B自主完成率从153提升至162/228，却使完整病历评分从162降至154/228。",
-      "score": 7.5,
-      "reason": "临床EHR Agent可执行评测与RL环境，属Agent与评测方法论方向"
-    },
-    {
-      "id": "2612.03221",
-      "title": "AutoModelX: Long-Horizon AutoResearch for Industrial Machine Learning",
-      "authors": [
-        "Weipeng Lu",
-        "Yuhao Yang",
-        "Hao Cai",
-        "Wei Ma",
-        "Jing Li",
-        "Wenji Chen"
-      ],
-      "authorsTotal": 17,
-      "abstract": "Industrial machine learning requires long-horizon AutoResearch under costly experiments, delayed and multi-fidelity feedback, and competing business objectives. We propose AutoModelX, a long-horizon AutoResearch framework that decouples fast exploration from asynchronous staged verification. AutoModelX combines multi-expert proposal generation and cross-review to allocate experimental resources, multi-level admission under explicit task contracts, and diagnostic reflection, hierarchical experience memory, and recoverable execution to sustain long-horizon research. On a public fixed-time language modelling task, AutoModelX surpassed the baseline's best recorded result in less than one third of the recorded search rounds. In a 150-round industrial search, it reduced training time by 68.0% under a strict accuracy guardrail. In an industrial advertising system, models optimised by AutoModelX improved the online core business metric by 2.03% in candidate generation and the online efficiency metric by 85.7% and 6.4% across two industry verticals in conversion-value modelling. These results demonstrate the practical value of coordinating efficient exploration, staged verification, and persistent experience in industrial AutoResearch.",
-      "published": "2026-12-02T06:00:34Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03221",
-        "pdf": "https://arxiv.org/pdf/2612.03221"
-      },
-      "comment": "14 pages, 11 figures, 3 tables",
-      "titleZh": "AutoModelX：面向工业机器学习的长程自动研究",
-      "summaryZh": "针对工业机器学习实验成本高、反馈延迟且多保真、业务目标相互竞争的问题，把快速探索与异步分阶段验证解耦：用多专家提案生成加交叉评审来分配实验资源，在显式任务契约下做多级准入，并以诊断反思、分层经验记忆与可恢复执行支撑长程研究。公开固定时间语言建模任务上，用不到基线三分之一的搜索轮次即超过其最佳记录；150 轮工业搜索在严格精度护栏下把训练时间降低 68.0%；广告系统中候选生成的在线核心指标提升 2.03%，转化价值建模在两个垂直领域的在线效率指标分别提升 85.7% 与 6.4%。",
-      "score": 7.5,
-      "reason": "长程自动研究 Agent 框架，含记忆与多级验证，有线上指标验证"
-    },
-    {
-      "id": "2612.03203",
-      "title": "On Tool Use and Selection Under Ambiguity",
-      "authors": [
-        "Charles Lovering",
-        "Adam Wiemerslage",
-        "Etha Tianze Hua",
-        "Michael Krumdick",
-        "Seth Ebner",
-        "Chris Tanner"
-      ],
-      "authorsTotal": 6,
-      "abstract": "Large Language Models (LLMs) saturate tool-use benchmarks, and everyday use is now commonplace. However, some practical frustrations remain: For tools with sparse documentation or undocumented tacit knowledge, performance lags. We hypothesize that models fully leverage the provided tool documentation, and that gaps in performance, even in difficult environments, correspond exactly to the missing information. Using simple data-retrieval settings, we introduce tool calling tasks where critical information is removed from the tool documentation, allowing us to form expected ceilings of model performance and to quantify when automatic documentation exploration methods successfully recover this information. Supporting our hypothesis, (1) frontier LLMs perform near this ceiling at different levels of ambiguity. Against it, (2) more complex functions impair performance even when documented, and models sometimes ignore documented parameter constraints. The exploration result is mixed: (3) frontier models can recover missing documentation, but only with high reasoning effort.",
-      "published": "2026-12-02T05:37:55Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03203",
-        "pdf": "https://arxiv.org/pdf/2612.03203"
-      },
-      "comment": "9 pages, 31 appendix, preprint",
-      "titleZh": "论歧义下的工具使用与选择",
-      "summaryZh": "针对工具文档稀疏或存在隐性知识时 LLM 工具调用性能下降的问题，构建数据检索式工具调用任务，刻意删去文档中的关键信息，从而给出不同歧义程度下的性能上限，并量化自动文档探索能否补回缺失信息。结果显示前沿模型在各级歧义下接近该上限，但函数更复杂时即使文档完整也会掉点，模型有时无视已写明的参数约束；文档探索仅在推理投入较高时才能恢复缺失信息。该设定为评估工具调用的文档理解与自主探索能力提供了可量化的诊断框架。",
-      "score": 7.5,
-      "reason": "Agent 工具调用与文档歧义分析，实验系统，直击工具使用痛点"
-    },
-    {
-      "id": "2612.03195",
-      "title": "Target-Entropy Direct Preference Optimization",
-      "authors": [
-        "Fangzhou Lin",
-        "Shuo Xing",
-        "Xin Li",
-        "Wenbin He",
-        "Zhengzhong Tu",
-        "Liu Ren"
-      ],
-      "authorsTotal": 6,
-      "abstract": "Direct preference optimization (DPO) has become a widely used approach for aligning language models with pairwise preferences. However, its relative ranking objective does not explicitly control the predictive confidence of the policy on preferred responses, allowing preference optimization to produce overly sharp token distributions. Although entropy maximization can alleviate overconfidence, unconstrained entropy promotion may introduce excessive uncertainty. We propose Target-Entropy DPO, a simple extension that steers the average token-level predictive entropy of preferred responses toward a prescribed target. The resulting two-sided regularization preserves the original DPO objective while discouraging both entropy contraction and uncontrolled entropy growth. Target-Entropy DPO requires no additional reward model or data annotation and introduces minimal implementation overhead. Across full-parameter preference-tuning experiments with multiple random seeds and judge models, our method consistently improves alignment performance, outperforming DPO and several recently proposed variants on both Mistral-7B and Llama-3-8B. Further analysis demonstrates that moderate target entropy provides a better quality-confidence trade-off than one-sided entropy regularization. All code and materials will be open-sourced.",
-      "published": "2026-12-02T05:32:39Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03195",
-        "pdf": "https://arxiv.org/pdf/2612.03195"
-      },
-      "comment": "21 pages, 4 figures, 9 tables",
-      "titleZh": "目标熵直接偏好优化（Target-Entropy DPO）",
-      "summaryZh": "DPO 的相对排序目标不直接约束策略在偏好回复上的预测置信度，容易产生过于尖锐的 token 分布，而单纯鼓励熵增又会带来过度不确定性。Target-Entropy DPO 将偏好回复的平均 token 级预测熵引导至预设目标值，用双侧正则保留原 DPO 目标，同时抑制熵收缩和熵无控增长，无需额外奖励模型或数据标注，实现开销极小。在 Mistral-7B 与 Llama-3-8B 的全参数偏好调优中，多随机种子与多 judge 模型下均稳定优于 DPO 及近期变体；分析还表明，适中的目标熵在质量与置信度权衡上优于单侧熵正则。",
-      "score": 7.5,
-      "reason": "DPO 置信度正则改进，命中后训练方向但属增量工作"
-    },
-    {
-      "id": "2612.03136",
-      "title": "Specialization Before Routing: Router-Free Competition Unlocks High Hindsight Performance in Mixture-of-Experts",
-      "authors": [
-        "So Kariyama",
-        "Masanori Koyama"
-      ],
-      "authorsTotal": 2,
-      "abstract": "Mixture-of-Experts (MoE) was originally proposed to improve the overall performance of a model through a division of labor in which each expert handles the inputs for which it is best suited. Recent MoE-based large language models, however, have adopted this architecture primarily for its computational efficiency, training the experts jointly with sparse routers. Previous studies have provided evidence that routed MoEs are suboptimal in terms of predictive performance; the routed expert is often not even the best predictor for the inputs assigned to them, influenced more by the inherent geometry of the hidden states. We show that there is in fact substantial room for further improvement in expert specialization. Through SPAR$_{M@K}$, our training procedure, we obtain a set of highly specialized experts with strong predictive ability---a set in which each expert excels over the others in its own area of expertise, and whose collective predictive ability far surpasses that of otherwise-trained expert-set when each expert is assigned optimally. We investigate this phenomenon in both next-token prediction and downstream tasks. Our study suggests that expert specialization can still be key to improving the performance of large language models and that substantial room remains for further research in this direction.",
-      "published": "2026-12-02T04:34:57Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03136",
-        "pdf": "https://arxiv.org/pdf/2612.03136"
-      },
-      "comment": "29 pages, 12 figures, 4 tables",
-      "titleZh": "先专精，后路由：无路由竞争释放 MoE 的高事后性能",
-      "summaryZh": "针对稀疏路由 MoE 中专家分工不充分、被路由到的专家往往并非最优预测器的问题，提出训练流程 SPAR$_{M@K}$，在不使用路由器的条件下让专家各自竞争、形成高度专精的专家集合。在下一 token 预测与下游任务上，该专家集合按最优分配时，整体预测能力远超常规训练的专家集合，且每个专家在其专长区域内优于其他专家。结果说明专家专精度仍是提升大模型性能的关键杠杆，路由之外仍有可观研究空间。",
-      "score": 7.5,
-      "reason": "MoE 专家专精与无路由训练，属架构与训练方向扎实工作"
-    },
-    {
-      "id": "2612.03106",
-      "title": "Scaling Past Memorization",
-      "authors": [
-        "Bradford Levy",
-        "Humzah Merchant"
-      ],
-      "authorsTotal": 2,
-      "abstract": "A burgeoning literature highlights that AI models exhibit look-ahead bias when evaluated on tasks involving information prior to their knowledge cutoffs. However, this literature largely examines models developed under a scaling paradigm different from that used for modern models. We explore whether this concern is still relevant under the current model development regime. Using a controlled experiment and an observational study of more than 160 model checkpoints, we find that the answer is nuanced. Specifically, scaling training data size for a fixed model capacity attenuates memorization but does so comparatively slowly such that memorization is not fully diminished even at extreme ratios of data to model capacity. Consequently, content or themes that appear repeatedly---such as macro trends, major events, or headline financial results---are very likely to be memorized by models.",
-      "published": "2026-12-02T04:05:34Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.03106",
-        "pdf": "https://arxiv.org/pdf/2612.03106"
-      },
-      "titleZh": "通过扩展超越记忆",
-      "summaryZh": "现有研究指出，模型在涉及知识截止前信息的任务上存在前视偏差，但相关结论多来自旧的缩放范式。该工作通过受控实验和对160余个模型检查点的观察研究，检验在当前训练范式下记忆是否仍会随数据与模型容量之比提升而消退。结果显示，固定模型容量下增大训练数据可削弱记忆，但速度较慢，即便数据与容量比极高也未完全消除；反复出现的内容（宏观趋势、重大事件、头条财务结果）仍很可能被记住。这为benchmark污染评估与数据、容量配比提供了依据。",
-      "score": 7.5,
-      "reason": "系统研究缩放与记忆，关联预训练和评测污染"
+      "reason": "词表剪枝下CoT失效分析，兼具效率与评测方法学价值"
     }
   ],
   "embodied": [
@@ -2057,8 +2051,7 @@
       "titleZh": "LongContextVLA：通过推理将机器人记忆扩展至数百张图像",
       "summaryZh": "现有 VLA 模型通常只以当前观测或少量历史帧为条件，难以支撑长程记忆任务。LongContextVLA 基于 Qwen3.5-4B 构建，将稠密视觉历史与推理监督结合，先显式解读历史事件再生成动作，并通过复用缓存视觉特征与模型状态、并行解码推理、分组预测动作 token 来压低延迟。在真机猜壳与抽屉收纳任务中，对未见过的洗牌序列与抽屉配置平均成功率达 74.4%，最强基线为 44.4%，较仅用子任务监督提升 23.3 个百分点；单张 H100 上 258k 视觉 token（3.6k 张图像）推理耗时 381 ms，一百万 token（13.9k 张图像）为 824 ms。该工作还表明长记忆上下文可支持视觉提示，让机器人直接从人类演示视频推断分类规则，为长程具身记忆与实时推理的兼得提供了可行路径。",
       "score": 9,
-      "reason": "VLA 长程记忆与推理后训练，真机验证且延迟数据扎实，直击高分方向",
-      "deepDive": true
+      "reason": "VLA 长程记忆与推理后训练，真机验证且延迟数据扎实，直击高分方向"
     },
     {
       "id": "2612.03325",
@@ -2163,6 +2156,27 @@
       "reason": "WAM 后训练与分层信用分配，正中具身世界模型方向"
     },
     {
+      "id": "2612.02930",
+      "title": "What Does the Success Rate Hide? Auditing Open-Weight Code-as-Policy Benchmarks for Deployment",
+      "authors": [
+        "Sajjad Pakdamansavoji"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Code-as-policy agents write programs that control robots, and benchmarks rank them by success rate. Their leaderboards focus on large frontier models, often behind closed APIs, and leave out what a deployment team needs: results for small open-weight models, what is lost by choosing a smaller one, and an evaluation the team can inspect. We re-run a published benchmark with 21 open-weight models (0.6B-32B parameters) on a machine we control, at API levels ranging from a privileged API that reads object poses from the simulator to a sensor API that offers only what a real robot provides. We find three gaps in what the success rate reports. First, it does not separate programs that raise an error, and so hand a retry loop an error message, from programs that fail silently, running to completion while moving the arm wrongly; with the privileged API, larger models fail less often, but nearly always silently. Second, the score is only as sound as the protocol behind it: seventeen bugs in our own pipeline produced plausible scores instead of errors, several of them in the serving stack that a closed API hides. Third, pass/fail is too coarse: a score of zero covers both one-line fixes and rewrites, and privileged-API scores do not transfer to the sensor API, where success falls from 26.5% to 2.8%. We turn these gaps into recommendations for deployment evaluation and will release the failing programs with verified minimal repairs, a defect taxonomy and a claims register that recomputes every number.",
+      "published": "2026-12-02T00:32:34Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.02930",
+        "pdf": "https://arxiv.org/pdf/2612.02930"
+      },
+      "comment": "20 pages (8 pages main text, then references and supplement), 15 figures, 10 tables. Project page: https://forall-labs.github.io/OpenCaP/",
+      "track": "embodied",
+      "titleZh": "成功率隐藏了什么?对面向部署的开源权重 Code-as-Policy 基准的审计",
+      "summaryZh": "Code-as-policy 智能体通过写程序控制机器人，现有基准只用成功率排名，榜单集中于闭源前沿模型，部署团队难以判断小型开源权重模型是否可用。在自控机器上用 21 个开源权重模型(0.6B–32B)重跑已发表基准，API 从可读取仿真物体位姿的特权接口，一直降到只提供真实机器人所能感知信息的传感器接口。成功率掩盖了三类问题:出错程序与静默失败(程序跑完但机械臂动作错误)不加区分，特权接口下大模型失败更少却几乎全是静默失败;自建流水线中的 17 个缺陷会产出看似合理的分数而非报错;特权 API 下 26.5% 的成功率在传感器 API 上降至 2.8%。据此提出部署评估建议，并发布带最小修复的失败程序、缺陷分类，以及可复算全部数字的声明登记表。",
+      "score": 8.5,
+      "reason": "code-as-policy 基准审计与部署评估，直击具身评测方法学"
+    },
+    {
       "id": "2612.04362",
       "title": "EmbodiVerse: Benchmarking General Physical Intelligence for Open-World Embodiments",
       "authors": [
@@ -2236,36 +2250,1064 @@
       "summaryZh": "机器人执行操作前，往往隐含着未言明的空间假设。StageCraft 是一个免训练的智能体框架：它用 RGB 视图、估计深度、物体掩码、相机标定与机器人状态，迭代重建包含关节结构的任务相关 3D 场景，并把它作为可重置的演练沙盒；演练失败后，智能体会检查失败原因，修正动作或场景，再重新规划；轨迹发给机器人前，还会按任务准则、观测时效与速度上限进行审核，受控执行的观测则反馈到下一轮场景更新，并保留可复用的场景资产、关节模型与技能。在 34 个任务族、46 个基准实例上，该框架成功完成 21 个（45.65%），实例平均终端得分为 54.02/100，演练占全部控制步的 61.6%；在双方共同成功的案例上，它比 Agent-as-Policy 少用 55.7% 的机械臂运动指令和 12.0% 的原生步数。",
       "score": 8,
       "reason": "LLM 智能体作策略＋可重置演练沙盒，直接命中具身智能体方向"
-    },
+    }
+  ],
+  "overflow": [
     {
       "id": "2612.04318",
       "title": "A Pilot of Robots' Last Exam",
-      "authors": [
-        "Yutao Ouyang",
-        "Jiajun Liu",
-        "Zonglin Di",
-        "Jiahao Zhao",
-        "Qineng Wang",
-        "Haozhe Lou"
-      ],
-      "authorsTotal": 19,
-      "abstract": "Can a robot determine what a job requires, carry it out, and recognize when it is complete? We introduce Robots' Last Exam (RLE), a simulation-based benchmark that tests whether frontier models can apply their knowledge of the physical world to complete workflows in realistic work environments. Even a simple task like making milk tea leaves much of the work implicit. A worker uses the recipe to determine how much tea and syrup to dispense and checks the drink before sealing it for pickup. A robot given the same order must use what it sees in the cup to decide when to move on. RLE connects the physical dynamics of materials, tools, and devices with the logic of each workflow. Each subtask has physical prerequisites and a required outcome. The evolving workspace state therefore serves two purposes. It provides the signals a model needs to choose its next action, and it gives the benchmark a basis for verifying whether the job is complete. We evaluate nine models across eight of the ten pilot workplaces. The best model completes 5 of 16 workflows and 46 of 80 independently initialized subtasks in agent mode, while no model completes a workflow in embodied mode. We invite the community to extend the pilot into Robots' World, a shared benchmark where developers can compare frontier models across a growing range of physical jobs and identify which workflows still pose difficulties before deployment on physical robots. The project website and leaderboard are available at https://robots-last-exam.com/.",
-      "published": "2026-12-02T18:43:55Z",
+      "titleZh": "「机器人终考」试点",
+      "score": 8,
       "primaryCategory": "cs.RO",
+      "track": "embodied",
       "urls": {
         "abs": "https://arxiv.org/abs/2612.04318",
         "pdf": "https://arxiv.org/pdf/2612.04318"
-      },
-      "comment": "Project website: https://robots-last-exam.com/",
-      "track": "embodied",
-      "titleZh": "「机器人终考」试点",
-      "summaryZh": "评测前沿模型能否理解一份工作的要求、独立完成并判断其何时结束:仿真基准 RLE 将材料、工具与设备的物理动态同每条工作流的逻辑耦合起来，每个子任务都有物理前提条件与必须达成的结果，不断变化的工作区状态既为模型选择下一步动作提供信号，也成为判定工作是否完成的可验证依据。试点覆盖十个工作场所中的八个、九个模型:最佳模型在 agent 模式下完成 16 条工作流中的 5 条、80 个独立初始化子任务中的 46 个，而在 embodied 模式下没有任何模型完成一条完整工作流。该基准面向部署到真机之前的整链工作流能力评估，并提供公开排行榜与向「Robots' World」扩展的社区接口。",
+      }
+    },
+    {
+      "id": "2612.04141",
+      "title": "Look Back, Look Ahead, Act Now: Bridging World Prediction and Robot Action",
+      "titleZh": "回望过去，前瞻未来，即刻行动:衔接世界预测与机器人动作",
       "score": 8,
-      "reason": "通用模型具身工作流基准，规模与系统性扎实，命中具身评测方向"
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04141",
+        "pdf": "https://arxiv.org/pdf/2612.04141"
+      }
+    },
+    {
+      "id": "2612.04051",
+      "title": "PACE: Progress Actively-internalized Conditioning Execution for Long-horizon Manipulation",
+      "titleZh": "PACE：面向长程操作的主动内化进度条件执行",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04051",
+        "pdf": "https://arxiv.org/pdf/2612.04051"
+      }
+    },
+    {
+      "id": "2612.03897",
+      "title": "Beyond Static Policies: Deployment-Time Intelligence Across the Execution Timeline of Vision-Language-Action Models",
+      "titleZh": "超越静态策略：视觉-语言-动作模型执行时间线上的部署时智能",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03897",
+        "pdf": "https://arxiv.org/pdf/2612.03897"
+      }
+    },
+    {
+      "id": "2612.03855",
+      "title": "DuAG: Dual-Path Hopfield Attention Guidance for Flow-Based Vision-Language-Action Policies",
+      "titleZh": "DuAG：面向流式视觉-语言-动作策略的双路径 Hopfield 注意力引导",
+      "score": 8,
+      "primaryCategory": "cs.LG",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03855",
+        "pdf": "https://arxiv.org/pdf/2612.03855"
+      }
+    },
+    {
+      "id": "2612.03827",
+      "title": "Action from a Reference Image",
+      "titleZh": "从参考图像到动作",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03827",
+        "pdf": "https://arxiv.org/pdf/2612.03827"
+      }
+    },
+    {
+      "id": "2612.03730",
+      "title": "Reward-Tilted Noise for Generative Robot Policies",
+      "titleZh": "面向生成式机器人策略的奖励倾斜噪声",
+      "score": 8,
+      "primaryCategory": "cs.LG",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03730",
+        "pdf": "https://arxiv.org/pdf/2612.03730"
+      }
+    },
+    {
+      "id": "2612.03729",
+      "title": "ActiveMoMa: Distilling Verified Active Recovery for Efficient Agentic Mobile Manipulation",
+      "titleZh": "ActiveMoMa：蒸馏经验证的主动恢复，实现高效智能体式移动操作",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03729",
+        "pdf": "https://arxiv.org/pdf/2612.03729"
+      }
+    },
+    {
+      "id": "2612.03665",
+      "title": "Noise-Space Safety Corrector for Vision-Language-Action Models",
+      "titleZh": "视觉-语言-动作模型的噪声空间安全校正器",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03665",
+        "pdf": "https://arxiv.org/pdf/2612.03665"
+      }
+    },
+    {
+      "id": "2612.03472",
+      "title": "World-as-Prompt: Rewriting Robot Observations for Robust Policy Execution",
+      "titleZh": "世界即提示:为重写机器人观测以实现鲁棒的策略执行",
+      "score": 8,
+      "primaryCategory": "cs.AI",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03472",
+        "pdf": "https://arxiv.org/pdf/2612.03472"
+      }
+    },
+    {
+      "id": "2612.03452",
+      "title": "Robot Control Does Not Make Agents More Robust to Visual Attacks",
+      "titleZh": "控制机器人并不能让智能体对视觉攻击更鲁棒",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03452",
+        "pdf": "https://arxiv.org/pdf/2612.03452"
+      }
+    },
+    {
+      "id": "2612.03426",
+      "title": "MemE-WAM: Memory-Efficient World Action Models with Multiscale Context and Latent Transition Supervision",
+      "titleZh": "MemE-WAM：融合多尺度上下文与潜转移监督的记忆高效世界动作模型",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03426",
+        "pdf": "https://arxiv.org/pdf/2612.03426"
+      }
+    },
+    {
+      "id": "2612.03293",
+      "title": "RCVA: Reality-Consistent Visual Augmentation for Trajectory-Compatible Task Transfer and Instruction Grounding in VLA Models",
+      "titleZh": "RCVA：面向VLA模型轨迹兼容任务迁移与指令定位的现实一致性视觉增强",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03293",
+        "pdf": "https://arxiv.org/pdf/2612.03293"
+      }
+    },
+    {
+      "id": "2612.03290",
+      "title": "MetricBridge: Metric State Readout from a Frozen Embodied Model for Multi-Embodiment Manipulation",
+      "titleZh": "MetricBridge：从冻结的具身模型中读出度量状态，用于多本体操作",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03290",
+        "pdf": "https://arxiv.org/pdf/2612.03290"
+      }
+    },
+    {
+      "id": "2612.03276",
+      "title": "EmbodiEvo: Continual Experience Evolution for Self-Improving Embodied Agents",
+      "titleZh": "EmbodiEvo：面向自我改进具身智能体的持续经验演化",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03276",
+        "pdf": "https://arxiv.org/pdf/2612.03276"
+      }
+    },
+    {
+      "id": "2612.03264",
+      "title": "Situated Learning: Grounding Actions in Task Context",
+      "titleZh": "情境化学习:将动作锚定于任务上下文",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03264",
+        "pdf": "https://arxiv.org/pdf/2612.03264"
+      }
+    },
+    {
+      "id": "2612.03212",
+      "title": "Not Where You Think: Which Steps Matter to Robot Policies",
+      "titleZh": "不在你以为的地方：哪些步骤对机器人策略重要",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03212",
+        "pdf": "https://arxiv.org/pdf/2612.03212"
+      }
+    },
+    {
+      "id": "2612.03110",
+      "title": "InterTrojan: Interaction-Aware Backdoor Attacks on Multi-Agent Vision-Language-Action Systems",
+      "titleZh": "InterTrojan：面向多智能体视觉-语言-动作系统的交互感知后门攻击",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03110",
+        "pdf": "https://arxiv.org/pdf/2612.03110"
+      }
+    },
+    {
+      "id": "2612.03077",
+      "title": "On-Policy Distillation for Compact VLM Planners in Physical Harnesses",
+      "titleZh": "面向物理执行框架中紧凑VLM规划器的同策略蒸馏",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03077",
+        "pdf": "https://arxiv.org/pdf/2612.03077"
+      }
+    },
+    {
+      "id": "2612.02952",
+      "title": "ReSOAR: Towards Responsive and Self-organizing Agentic Robot Systems",
+      "titleZh": "ReSOAR：迈向响应式与自组织的智能体机器人系统",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.02952",
+        "pdf": "https://arxiv.org/pdf/2612.02952"
+      }
+    },
+    {
+      "id": "2612.02941",
+      "title": "Scaling Gain Estimator: Learning to Allocate Test-Time Compute Dynamically for Vision-Language-Action Models",
+      "titleZh": "Scaling Gain Estimator:为视觉-语言-动作模型动态分配测试时算力",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.02941",
+        "pdf": "https://arxiv.org/pdf/2612.02941"
+      }
+    },
+    {
+      "id": "2612.04646",
+      "title": "LangSteer: Inference-Time Steering of Generative Policies with Language-Derived Value Maps",
+      "titleZh": "LangSteer：用语言导出的价值图在推理时引导生成式策略",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04646",
+        "pdf": "https://arxiv.org/pdf/2612.04646"
+      }
+    },
+    {
+      "id": "2612.04360",
+      "title": "AnyH: One Action-Chunking Policy for Any Execution Horizon",
+      "titleZh": "AnyH：一种适配任意执行长度的动作分块策略",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04360",
+        "pdf": "https://arxiv.org/pdf/2612.04360"
+      }
+    },
+    {
+      "id": "2612.04162",
+      "title": "DexScale: A Disaggregated, Live-Editable Framework for Continual Robot Learning at Scale",
+      "titleZh": "DexScale：面向大规模持续机器人学习的解耦式、可实时编辑框架",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04162",
+        "pdf": "https://arxiv.org/pdf/2612.04162"
+      }
+    },
+    {
+      "id": "2612.04158",
+      "title": "Plan Where You Land: Closed-Loop Adaptation for Hierarchical World Models",
+      "titleZh": "在你落脚之处规划：分层世界模型的闭环自适应",
+      "score": 7.5,
+      "primaryCategory": "cs.LG",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04158",
+        "pdf": "https://arxiv.org/pdf/2612.04158"
+      }
+    },
+    {
+      "id": "2612.04110",
+      "title": "SpatioSight: From Motion Intent to Spatially Informed Flight Actions for Aerial Vision-Language Navigation",
+      "titleZh": "SpatioSight：从运动意图到空间感知的空中视觉-语言导航飞行动作",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04110",
+        "pdf": "https://arxiv.org/pdf/2612.04110"
+      }
+    },
+    {
+      "id": "2612.04008",
+      "title": "Cog-WM LHMM: Long-Horizon Mobile Manipulation with Explicit Memory and Predictive Supervision",
+      "titleZh": "Cog-WM LHMM：带显式记忆与预测监督的长程移动操作",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04008",
+        "pdf": "https://arxiv.org/pdf/2612.04008"
+      }
+    },
+    {
+      "id": "2612.03867",
+      "title": "EGAL: Evidence-Grounded Multi-Agent Adversarial Learning at Inference Time for Research Ideation",
+      "titleZh": "EGAL:面向研究选题构思的推理时证据接地多智能体对抗学习",
+      "score": 7.5,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03867",
+        "pdf": "https://arxiv.org/pdf/2612.03867"
+      }
+    },
+    {
+      "id": "2612.03780",
+      "title": "DISSENT: Breaking False Consensus in Multi-Agent Debate via Evidence-Grounded Adaptive Control",
+      "titleZh": "DISSENT：通过基于证据的自适应控制打破多智能体辩论中的虚假共识",
+      "score": 7.5,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03780",
+        "pdf": "https://arxiv.org/pdf/2612.03780"
+      }
+    },
+    {
+      "id": "2612.03740",
+      "title": "DUNE: Keeping Derived Memories Consistent with Changing Facts",
+      "titleZh": "DUNE：让派生记忆与变化的事实保持一致",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03740",
+        "pdf": "https://arxiv.org/pdf/2612.03740"
+      }
+    },
+    {
+      "id": "2612.03595",
+      "title": "Not Intruders, but Over-Amplified Directions: Rethinking Forgetting in LoRA and Full Fine-Tuning",
+      "titleZh": "不是入侵者，而是被过度放大的方向：重思LoRA与全量微调中的遗忘",
+      "score": 7.5,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03595",
+        "pdf": "https://arxiv.org/pdf/2612.03595"
+      }
+    },
+    {
+      "id": "2612.03548",
+      "title": "From World Dynamics to Task Progress: Task-State World Models for Embodied Decision-Making",
+      "titleZh": "从世界动态到任务进度：面向具身决策的任务状态世界模型",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03548",
+        "pdf": "https://arxiv.org/pdf/2612.03548"
+      }
+    },
+    {
+      "id": "2612.03544",
+      "title": "One Token Flips the Verdict: Hypergraph Propagation and State Readout Dissociate in Selective Belief Revision",
+      "titleZh": "一个 Token 就翻转判定:超图传播与状态读出在选择性信念修正中出现分离",
+      "score": 7.5,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03544",
+        "pdf": "https://arxiv.org/pdf/2612.03544"
+      }
+    },
+    {
+      "id": "2612.03418",
+      "title": "LoopD: Diffusion Drafting for Looped Language Models",
+      "titleZh": "LoopD：面向循环语言模型的扩散式草稿生成",
+      "score": 7.5,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03418",
+        "pdf": "https://arxiv.org/pdf/2612.03418"
+      }
+    },
+    {
+      "id": "2612.03406",
+      "title": "MAB-Sparse: Accelerating MLLM Prefill via Modality-Aware Balanced N:M Activation Sparsity",
+      "titleZh": "MAB-Sparse：通过模态感知的均衡N:M激活稀疏加速MLLM预填充",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03406",
+        "pdf": "https://arxiv.org/pdf/2612.03406"
+      }
+    },
+    {
+      "id": "2612.03366",
+      "title": "RACE: Rule-evolving Agentic Context Engineering",
+      "titleZh": "RACE:规则演化的智能体上下文工程",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03366",
+        "pdf": "https://arxiv.org/pdf/2612.03366"
+      }
+    },
+    {
+      "id": "2612.03361",
+      "title": "Stabilizing Zeroth-Order Fine-Tuning of Mixture-of-Experts via One-Sided Estimation and Expert Replay",
+      "titleZh": "通过单侧估计与专家回放稳定混合专家模型的零阶微调",
+      "score": 7.5,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03361",
+        "pdf": "https://arxiv.org/pdf/2612.03361"
+      }
+    },
+    {
+      "id": "2612.03355",
+      "title": "LatentCommBench: Benchmarking and Diagnosing Latent Communication in Multi-Agent LLM Systems",
+      "titleZh": "LatentCommBench：多智能体 LLM 系统中隐通信的基准评测与诊断",
+      "score": 7.5,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03355",
+        "pdf": "https://arxiv.org/pdf/2612.03355"
+      }
+    },
+    {
+      "id": "2612.03266",
+      "title": "DoctorGym: Beyond Complete-Chart Shortcuts---Benchmarking Clinical Agents from Autonomous Diagnostic Inquiry to Verified Order Execution",
+      "titleZh": "DoctorGym:超越完整病历捷径——从自主诊断问诊到可验证医嘱执行的临床Agent基准",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03266",
+        "pdf": "https://arxiv.org/pdf/2612.03266"
+      }
+    },
+    {
+      "id": "2612.03221",
+      "title": "AutoModelX: Long-Horizon AutoResearch for Industrial Machine Learning",
+      "titleZh": "AutoModelX：面向工业机器学习的长程自动研究",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03221",
+        "pdf": "https://arxiv.org/pdf/2612.03221"
+      }
+    },
+    {
+      "id": "2612.03203",
+      "title": "On Tool Use and Selection Under Ambiguity",
+      "titleZh": "论歧义下的工具使用与选择",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03203",
+        "pdf": "https://arxiv.org/pdf/2612.03203"
+      }
+    },
+    {
+      "id": "2612.03195",
+      "title": "Target-Entropy Direct Preference Optimization",
+      "titleZh": "目标熵直接偏好优化（Target-Entropy DPO）",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03195",
+        "pdf": "https://arxiv.org/pdf/2612.03195"
+      }
+    },
+    {
+      "id": "2612.03165",
+      "title": "DexUnison: A Benchmark and Automated Data Engine for Dexterous Manipulation",
+      "titleZh": "DexUnison：灵巧操作的基准与自动化数据引擎",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03165",
+        "pdf": "https://arxiv.org/pdf/2612.03165"
+      }
+    },
+    {
+      "id": "2612.03136",
+      "title": "Specialization Before Routing: Router-Free Competition Unlocks High Hindsight Performance in Mixture-of-Experts",
+      "titleZh": "先专精，后路由：无路由竞争释放 MoE 的高事后性能",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03136",
+        "pdf": "https://arxiv.org/pdf/2612.03136"
+      }
+    },
+    {
+      "id": "2612.03106",
+      "title": "Scaling Past Memorization",
+      "titleZh": "通过扩展超越记忆",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03106",
+        "pdf": "https://arxiv.org/pdf/2612.03106"
+      }
+    },
+    {
+      "id": "2612.04691",
+      "title": "DataSmith: Synthesizing Multilingual Instruction-Tuning Data with the Help of External Tools",
+      "titleZh": "DataSmith：借助外部工具合成多语言指令微调数据",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04691",
+        "pdf": "https://arxiv.org/pdf/2612.04691"
+      }
+    },
+    {
+      "id": "2612.04688",
+      "title": "Paper2Frame: Framework-Conditioned Paper-to-Code Generation with Coding Agents",
+      "titleZh": "Paper2Frame:以框架为条件的论文到代码生成(基于编码智能体)",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04688",
+        "pdf": "https://arxiv.org/pdf/2612.04688"
+      }
+    },
+    {
+      "id": "2612.04686",
+      "title": "Papersmith: Agent Tutors and Workspace Orchestration for Researcher-Led Scientific Paper Production",
+      "titleZh": "Papersmith：面向研究者主导的科研论文生产的智能体导师与工作区编排",
+      "score": 7,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04686",
+        "pdf": "https://arxiv.org/pdf/2612.04686"
+      }
+    },
+    {
+      "id": "2612.04683",
+      "title": "Loop Deeper or Branch Wider? Final-Loop Mixtures for Looped Language Models",
+      "titleZh": "循环更深还是分支更宽？循环语言模型的最终循环混合",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04683",
+        "pdf": "https://arxiv.org/pdf/2612.04683"
+      }
+    },
+    {
+      "id": "2612.04613",
+      "title": "Don't Over-Engineer It: AI Coding Agents Write Too Much Code, and a Short Prompt Reduces It",
+      "titleZh": "别过度工程化：AI 编程智能体写了太多代码，一句短提示就能减少",
+      "score": 7,
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04613",
+        "pdf": "https://arxiv.org/pdf/2612.04613"
+      }
+    },
+    {
+      "id": "2612.04581",
+      "title": "OrganizeIt: Compiling Generated Images into Tidy Tabletop Arrangements",
+      "titleZh": "OrganizeIt:将生成图像编译为整洁的桌面摆放方案",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04581",
+        "pdf": "https://arxiv.org/pdf/2612.04581"
+      }
+    },
+    {
+      "id": "2612.04538",
+      "title": "BankGateBench: A Regulation-Grounded Benchmark for Human Escalation in Banking Agents",
+      "titleZh": "BankGateBench：面向银行智能体人工升级的监管依据基准",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04538",
+        "pdf": "https://arxiv.org/pdf/2612.04538"
+      }
+    },
+    {
+      "id": "2612.04520",
+      "title": "Compiling Deterministic and Continuous Programs into Pretrained Transformer Weights",
+      "titleZh": "将确定性与连续程序编译进预训练 Transformer 权重",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04520",
+        "pdf": "https://arxiv.org/pdf/2612.04520"
+      }
+    },
+    {
+      "id": "2612.04470",
+      "title": "TagOut: Safely Restricting Agent Tools Without Over-Refusal or False Promises",
+      "titleZh": "TagOut：安全限制 Agent 工具，不过度拒答也不虚假承诺",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04470",
+        "pdf": "https://arxiv.org/pdf/2612.04470"
+      }
+    },
+    {
+      "id": "2612.03961",
+      "title": "Denoising-Time Heterogeneity in VLA Action Generation: A Controlled Study via Step-Wise Expert Aggregation",
+      "titleZh": "VLA 动作生成中的去噪时间异质性：基于逐步专家聚合的受控研究",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03961",
+        "pdf": "https://arxiv.org/pdf/2612.03961"
+      }
+    },
+    {
+      "id": "2612.03677",
+      "title": "C-PHAST: Compositional Port-Hamiltonian World Models for Structured Dynamics Transfer",
+      "titleZh": "C-PHAST：面向结构化动力学迁移的组合式端口哈密顿世界模型",
+      "score": 7,
+      "primaryCategory": "cs.LG",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03677",
+        "pdf": "https://arxiv.org/pdf/2612.03677"
+      }
+    },
+    {
+      "id": "2612.03541",
+      "title": "Schema-Mem: Structured and Evolving Memory for Long-term Conversational Knowledge",
+      "titleZh": "Schema-Mem：面向长期对话知识的结构化演化记忆",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03541",
+        "pdf": "https://arxiv.org/pdf/2612.03541"
+      }
+    },
+    {
+      "id": "2612.03493",
+      "title": "Agent Control as Code: A Declarative Specification for Cross-Plane Agent Governance",
+      "titleZh": "Agent Control as Code：面向跨平面 Agent 治理的声明式规范",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03493",
+        "pdf": "https://arxiv.org/pdf/2612.03493"
+      }
+    },
+    {
+      "id": "2612.03411",
+      "title": "USDCraft v2: Self-Improving Physics-Typed Programmatic Modeling of Everyday Objects for Simulation",
+      "titleZh": "USDCraft v2:面向仿真的日常物体自改进物理类型化程序化建模",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03411",
+        "pdf": "https://arxiv.org/pdf/2612.03411"
+      }
+    },
+    {
+      "id": "2612.03374",
+      "title": "UA-WAM: Unified Action Representation For World Action Model",
+      "titleZh": "UA-WAM：面向世界动作模型的统一动作表示",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03374",
+        "pdf": "https://arxiv.org/pdf/2612.03374"
+      }
+    },
+    {
+      "id": "2612.03359",
+      "title": "RLEF: Reinforcement Learning from Ecosystem Feedback for LLM-Powered Industrial Retrieval",
+      "titleZh": "RLEF:面向 LLM 驱动工业检索的生态系统反馈强化学习",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03359",
+        "pdf": "https://arxiv.org/pdf/2612.03359"
+      }
+    },
+    {
+      "id": "2612.03235",
+      "title": "Mid-JEPA: Learning Representations and Control through Multiscale Goal Decomposition",
+      "titleZh": "Mid-JEPA:通过多尺度目标分解学习表征与控制",
+      "score": 7,
+      "primaryCategory": "cs.LG",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03235",
+        "pdf": "https://arxiv.org/pdf/2612.03235"
+      }
+    },
+    {
+      "id": "2612.03187",
+      "title": "Federated LLM Personalization: from Fine-Tuning to Non-Parametric Agent Adaptation",
+      "titleZh": "联邦LLM个性化：从微调到非参数化Agent适配",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03187",
+        "pdf": "https://arxiv.org/pdf/2612.03187"
+      }
+    },
+    {
+      "id": "2612.03171",
+      "title": "UI-Redline-bench: A Benchmark for Web UI Code Modification based on Redline Instructions",
+      "titleZh": "UI-Redline-bench:面向红线标注指令的 Web UI 代码修改基准",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03171",
+        "pdf": "https://arxiv.org/pdf/2612.03171"
+      }
+    },
+    {
+      "id": "2612.03051",
+      "title": "CONMAN: Steering LLM Agent Actions via Contrastive World Model Manipulation",
+      "titleZh": "CONMAN:通过对比式世界模型操纵来引导LLM智能体的动作",
+      "score": 7,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03051",
+        "pdf": "https://arxiv.org/pdf/2612.03051"
+      }
+    },
+    {
+      "id": "2612.02997",
+      "title": "Guide as You Go: Experience-Driven Streaming Guidance for Mathematical Reasoning",
+      "titleZh": "边做边导：面向数学推理的经验驱动流式引导",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.02997",
+        "pdf": "https://arxiv.org/pdf/2612.02997"
+      }
+    },
+    {
+      "id": "2612.02919",
+      "title": "Actions Without Reasons: Filling the Reasoning Gap in a Large-Scale Public Dataset of Real Coding-Agent Trajectories",
+      "titleZh": "有行动无理由:填补大规模真实编码智能体轨迹公开数据集中的推理缺口",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.02919",
+        "pdf": "https://arxiv.org/pdf/2612.02919"
+      }
     }
   ],
+  "scores": {
+    "main": {
+      "2612.02919": 7,
+      "2612.02922": 5,
+      "2612.02926": 3,
+      "2612.02928": 4,
+      "2612.02935": 5,
+      "2612.02938": 3,
+      "2612.02965": 5,
+      "2612.02996": 4,
+      "2612.02997": 7,
+      "2612.03000": 5,
+      "2612.03006": 5,
+      "2612.03017": 3,
+      "2612.03028": 4,
+      "2612.03043": 4,
+      "2612.03051": 7,
+      "2612.03059": 5,
+      "2612.03060": 2,
+      "2612.03068": 3,
+      "2612.03084": 6,
+      "2612.03106": 7.5,
+      "2612.03108": 2,
+      "2612.03109": 1,
+      "2612.03113": 2,
+      "2612.03128": 1,
+      "2612.03130": 5,
+      "2612.03135": 1,
+      "2612.03136": 7.5,
+      "2612.03171": 7,
+      "2612.03173": 2,
+      "2612.03174": 2,
+      "2612.03180": 5,
+      "2612.03187": 7,
+      "2612.03188": 1,
+      "2612.03195": 7.5,
+      "2612.03203": 7.5,
+      "2612.03215": 6.5,
+      "2612.03221": 7.5,
+      "2612.03227": 6,
+      "2612.03229": 4,
+      "2612.03236": 2,
+      "2612.03258": 6,
+      "2612.03261": 3,
+      "2612.03266": 7.5,
+      "2612.03270": 6,
+      "2612.03321": 6.5,
+      "2612.03330": 6.5,
+      "2612.03331": 3,
+      "2612.03340": 5,
+      "2612.03341": 6,
+      "2612.03349": 2,
+      "2612.03355": 7.5,
+      "2612.03359": 7,
+      "2612.03361": 7.5,
+      "2612.03366": 7.5,
+      "2612.03368": 5,
+      "2612.03395": 4,
+      "2612.03401": 3,
+      "2612.03404": 5,
+      "2612.03406": 7.5,
+      "2612.03418": 7.5,
+      "2612.03445": 5,
+      "2612.03471": 4,
+      "2612.03487": 5,
+      "2612.03490": 5,
+      "2612.03493": 7,
+      "2612.03497": 1,
+      "2612.03499": 3,
+      "2612.03503": 3,
+      "2612.03527": 2,
+      "2612.03532": 3,
+      "2612.03541": 7,
+      "2612.03544": 7.5,
+      "2612.03549": 4,
+      "2612.03560": 2,
+      "2612.03569": 4,
+      "2612.03570": 5,
+      "2612.03585": 6.5,
+      "2612.03587": 6.5,
+      "2612.03595": 7.5,
+      "2612.03603": 4,
+      "2612.03605": 5,
+      "2612.03623": 6,
+      "2612.03626": 4,
+      "2612.03627": 5.5,
+      "2612.03629": 2,
+      "2612.03631": 2,
+      "2612.03635": 3,
+      "2612.03654": 2,
+      "2612.03657": 2,
+      "2612.03658": 4,
+      "2612.03672": 5,
+      "2612.03686": 3,
+      "2612.03696": 6,
+      "2612.03698": 6,
+      "2612.03711": 6,
+      "2612.03728": 3,
+      "2612.03735": 6,
+      "2612.03740": 7.5,
+      "2612.03741": 1,
+      "2612.03745": 2,
+      "2612.03760": 3,
+      "2612.03769": 5,
+      "2612.03778": 5,
+      "2612.03780": 7.5,
+      "2612.03785": 3,
+      "2612.03803": 5,
+      "2612.03821": 6,
+      "2612.03846": 2,
+      "2612.03863": 3,
+      "2612.03867": 7.5,
+      "2612.03900": 2,
+      "2612.03912": 6.5,
+      "2612.03914": 6,
+      "2612.03928": 5.5,
+      "2612.03943": 2,
+      "2612.03945": 6.5,
+      "2612.03947": 3,
+      "2612.03953": 1,
+      "2612.03977": 5,
+      "2612.03978": 4,
+      "2612.03979": 4,
+      "2612.03981": 5,
+      "2612.03995": 2,
+      "2612.04010": 3,
+      "2612.04019": 5.5,
+      "2612.04020": 3,
+      "2612.04021": 4,
+      "2612.04033": 2,
+      "2612.04036": 6,
+      "2612.04070": 2,
+      "2612.04093": 6,
+      "2612.04095": 5.5,
+      "2612.04106": 6.5,
+      "2612.04123": 5,
+      "2612.04124": 6,
+      "2612.04159": 3,
+      "2612.04178": 2,
+      "2612.04189": 2,
+      "2612.04199": 4,
+      "2612.04218": 5.5,
+      "2612.04222": 5,
+      "2612.04233": 3,
+      "2612.04234": 6,
+      "2612.04245": 2,
+      "2612.04257": 3,
+      "2612.04258": 5,
+      "2612.04264": 3,
+      "2612.04273": 1,
+      "2612.04280": 1,
+      "2612.04281": 2,
+      "2612.04292": 1,
+      "2612.04304": 3,
+      "2612.04311": 5,
+      "2612.04313": 3,
+      "2612.04336": 2,
+      "2612.04348": 2,
+      "2612.04353": 5,
+      "2612.04447": 5,
+      "2612.04455": 4,
+      "2612.04458": 3,
+      "2612.04461": 5,
+      "2612.04470": 7,
+      "2612.04475": 2,
+      "2612.04520": 7,
+      "2612.04531": 3,
+      "2612.04538": 7,
+      "2612.04545": 5,
+      "2612.04579": 5,
+      "2612.04583": 3,
+      "2612.04584": 1,
+      "2612.04587": 5,
+      "2612.04590": 6.5,
+      "2612.04593": 6,
+      "2612.04595": 5,
+      "2612.04596": 5,
+      "2612.04598": 5,
+      "2612.04601": 6.5,
+      "2612.04613": 7,
+      "2612.04622": 2,
+      "2612.04639": 5,
+      "2612.04644": 2,
+      "2612.04662": 6.5,
+      "2612.04683": 7,
+      "2612.04685": 4,
+      "2612.04686": 7,
+      "2612.04688": 7,
+      "2612.04691": 7,
+      "2612.04716": 3,
+      "2612.04721": 2,
+      "2612.04727": 6,
+      "2612.04731": 5,
+      "2612.04743": 2
+    },
+    "embodied": {
+      "2612.02921": 5,
+      "2612.02941": 8,
+      "2612.02952": 8,
+      "2612.03001": 6,
+      "2612.03058": 2,
+      "2612.03074": 3,
+      "2612.03077": 8,
+      "2612.03087": 3,
+      "2612.03110": 8,
+      "2612.03114": 2,
+      "2612.03151": 4,
+      "2612.03153": 4,
+      "2612.03165": 7.5,
+      "2612.03166": 2,
+      "2612.03186": 5.5,
+      "2612.03194": 2,
+      "2612.03209": 6.5,
+      "2612.03211": 1,
+      "2612.03212": 8,
+      "2612.03218": 5,
+      "2612.03231": 1,
+      "2612.03235": 7,
+      "2612.03242": 2,
+      "2612.03264": 8,
+      "2612.03276": 8,
+      "2612.03290": 8,
+      "2612.03293": 8,
+      "2612.03322": 3,
+      "2612.03337": 5,
+      "2612.03374": 7,
+      "2612.03394": 2,
+      "2612.03411": 7,
+      "2612.03426": 8,
+      "2612.03427": 5,
+      "2612.03432": 2,
+      "2612.03452": 8,
+      "2612.03472": 8,
+      "2612.03548": 7.5,
+      "2612.03552": 2,
+      "2612.03665": 8,
+      "2612.03667": 5,
+      "2612.03677": 7,
+      "2612.03681": 1,
+      "2612.03729": 8,
+      "2612.03730": 8,
+      "2612.03747": 2,
+      "2612.03777": 6.5,
+      "2612.03794": 4,
+      "2612.03804": 2,
+      "2612.03827": 8,
+      "2612.03855": 8,
+      "2612.03884": 5,
+      "2612.03897": 8,
+      "2612.03948": 5,
+      "2612.03961": 7,
+      "2612.03997": 2,
+      "2612.04008": 7.5,
+      "2612.04051": 8,
+      "2612.04053": 4,
+      "2612.04066": 5,
+      "2612.04108": 6.5,
+      "2612.04110": 7.5,
+      "2612.04141": 8,
+      "2612.04142": 2,
+      "2612.04158": 7.5,
+      "2612.04162": 7.5,
+      "2612.04167": 2,
+      "2612.04188": 3,
+      "2612.04208": 3,
+      "2612.04232": 3,
+      "2612.04318": 8,
+      "2612.04327": 2,
+      "2612.04360": 7.5,
+      "2612.04361": 4.5,
+      "2612.04460": 2,
+      "2612.04466": 6,
+      "2612.04581": 7,
+      "2612.04597": 2,
+      "2612.04646": 7.5,
+      "2612.04687": 2,
+      "2612.04702": 4,
+      "2612.04728": 5
+    }
+  },
   "pool": {
-    "main": 50,
-    "embodied": 10
+    "main": 242,
+    "embodied": 92
   }
 }
