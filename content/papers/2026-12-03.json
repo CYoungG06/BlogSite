@@ -832,7 +832,7 @@
     }
   ],
   "arxivStatus": "complete",
-  "generatedAt": "2026-12-04T19:01:58.642805+00:00",
+  "generatedAt": "2026-12-05T10:05:29.853894+00:00",
   "arxiv": [
     {
       "id": "2612.06276",
@@ -1195,6 +1195,28 @@
       "reason": "Agent harness 自修改与 RSI 度量，命中自进化方向"
     },
     {
+      "id": "2612.06161",
+      "title": "NetHack+: A Configurable Environment for Long-Horizon Agent Research",
+      "authors": [
+        "Jonathan Liu",
+        "Alex L. Zhang",
+        "Seth Karten"
+      ],
+      "authorsTotal": 3,
+      "abstract": "NetHack remains a challenging benchmark for long-horizon decision-making despite extensive research employing reinforcement learning, imitation learning, and language-model agents. A substantial difficulty in NetHack derives from the lack of infrastructure surrounding the game. As a result, we present NetHack+, an upgraded game engine with 17 settings for varying game difficulty, 2.1x the throughput of the NetHack Learning Environment (NLE) at 64 games per thread, and integrations into Gym and Prime Intellect's Verifiers. We accomplish this by refactoring NLE to allow saving and restoring game state, configurable game mechanics, and custom observation and action interfaces embedded in modern LLM harnesses (Prime Agent and Claude Code). We also package a new metric BAL$_{min}$ to reward balanced progression in dungeon depth and experience, motivated by successful human runs and designed to limit rewards for agents that descend without gaining experience. Experimentally, interface improvements and continual harness optimization yield modest gains in BAL$_{min}$, reaching approximately 1.5x baseline performance. To demonstrate the utility of checkpointing, we introduce Prime-Agent-Explore (PAE), an orchestrator-based search algorithm that selects saved checkpoints and guides subsequent exploration. Using 30 attempts with full vision, PAE reaches 11.4% BAL$_{min}$ and 34.7% BAL$_{max}$, improving over the single-life baseline by 8.6x and 3.5x, respectively, and exceeding the best of k independent lives with the same number of attempts by 1.6-2.8x. With fog-of-war, PAE reaches 6.0% BAL$_{min}$ and 30.9% BAL$_{max}$, against 4.0% and 13.2% for the strongest single-life entry on the BALROG leaderboard (GPT-6 Astra). We also evaluate PAE on MiniHack, Crafter, and TextWorld, where it improves over a single attempt on all three and reaches the highest reported score on TextWorld.",
+      "published": "2026-12-03T17:48:01Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06161",
+        "pdf": "https://arxiv.org/pdf/2612.06161"
+      },
+      "comment": "23 pages. Code: https://github.com/liujonathan24/NetHack-hub",
+      "titleZh": "NetHack+：面向长程智能体研究的可配置环境",
+      "summaryZh": "针对长程决策研究中 NetHack 基础设施不足的问题，重构 NLE 使游戏状态可保存与恢复，提供 17 种难度设置与可配置机制，接入 Gym、Prime Intellect Verifiers 及 Prime Agent、Claude Code 等 LLM harness，64 局每线程吞吐为原 NLE 的 2.1 倍；并提出 BAL_min 指标，奖励地牢深度与经验等级的均衡推进。基于检查点的编排式搜索算法 PAE 反复选取存档并引导后续探索，30 次尝试下 BAL_min 达 11.4%、BAL_max 达 34.7%，分别为单命基线的 8.6 倍与 3.5 倍；在战争迷雾下为 6.0% 与 30.9%，高于 BALROG 榜首 GPT-6 Astra 的 4.0% 与 13.2%，并在 TextWorld 上取得已报告最高分。",
+      "score": 8,
+      "reason": "Agent 环境与 harness 基建扎实，含新指标与检查点搜索算法"
+    },
+    {
       "id": "2612.06134",
       "title": "StageGate-RSI: Stage-Decoupled Attribution and Statistically Gated Recursive Self-Improvement for Agentic Vulnerability Discovery",
       "authors": [
@@ -1217,6 +1239,26 @@
       "summaryZh": "针对LLM漏洞挖掘智能体从自身轨迹递归自我改进(RSI)的三重障碍，即基准污染、修复后特异性崩塌(修复前召回约75%，修复后特异性仅39%–43%)与高方差优化，构建PairVuln-Multi(203对提交)和PairVuln-Single(1,241对提交)两个零泄漏配对基准，并用Teacher-Forced Hypothesis Cards将假设生成与智能体验证解耦，外循环含四象限对比反思与预注册多门统计防御。阶段解耦归因显示56.9%的修复后误报源于阶段1话题漂移，修复前假设强制使特异性提升32.36个百分点至75.48%、配对准确率提升14.25点;门控RSI消除赢家诅咒，确认2.26点搜索增益与1.83点留出验证增益。",
       "score": 8,
       "reason": "Agent自我改进加零泄漏基准，方法扎实、数据充分"
+    },
+    {
+      "id": "2612.06122",
+      "title": "Drift Monitor: Calling a Smarter Model Only When a Cheaper Agent Drifts",
+      "authors": [
+        "William Bird"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Cheaper language-model agents are capable but drift more: they wander from what the user asked while still producing plausible work. Asking a smarter model to review every step costs more than the agent, so the cheap agent usually runs unwatched. We fine-tune a 3.35B open model, tiny-aya-global, to read an agent session from outside and emit one digit for how far the work has drifted from the request. Its digit probabilities give a 0-100 score; above a threshold, a stronger advisor model is called. Training data pairs each of 16 drift patterns with a near-identical on-course twin that differs only in what the user authorised, rendered at six levels of visibility, plus 1,902 recorded real sessions, 90,365 rows in all. On 770 held-out real sessions, AUROC rises from 0.552 to 0.960 and false alarms on clean steps fall from 100% to 5.4%. Given the same prompt, two frontier models raise 5-6 times more false alarms at equal recall. On a live agent (256 sessions, 6 of 16 tasks unseen), the monitor-gated advisor removes every unrequested file the agent left behind (2.48 per session to 0) and raises task checks passing from 84% to 99%, using 29% of the advisor calls of per-turn review on drifting sessions and 2% on clean ones. We report where it fails: deletions, agents that refuse correction, and drift inside a requested file.",
+      "published": "2026-12-03T17:29:21Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06122",
+        "pdf": "https://arxiv.org/pdf/2612.06122"
+      },
+      "comment": "9 pages, 1 figure, 5 tables. Artifacts: github.com/wb1936/drift-monitor",
+      "titleZh": "Drift Monitor：只在廉价 Agent 漂移时才调用更聪明的模型",
+      "summaryZh": "廉价的小模型 Agent 能完成任务，但容易漂移：它偏离用户请求，却仍产出看似合理的结果；若每一步都请强模型审查，成本高于 Agent 本身。作者将 3.35B 的 tiny-aya-global 微调为外部监视器，让它读整段 session 并输出漂移等级数字，再把该数字的概率映射为 0–100 分，只有超过阈值才调用更强的 advisor。训练数据中，16 类漂移模式各配一个仅在用户授权上不同的对照样本，并采用 6 种可见度，再加上 1902 条真实 session，共 90365 行；在 770 条留出真实 session 上，AUROC 从 0.552 升至 0.960，干净步骤误报从 100% 降至 5.4%。在线 Agent 测试中，未授权残留文件从 2.48 降到 0，任务检查通过率从 84% 升至 99%，advisor 调用量仅为逐轮审查的 29%（漂移会话）与 2%（干净会话）。",
+      "score": 8,
+      "reason": "Agent 漂移监控与按需升级强模型，属 Agent 方向的扎实系统工作"
     },
     {
       "id": "2612.06114",
@@ -1499,6 +1541,30 @@
       "reason": "测试时推理的验证预算分配，命中test-time scaling方向，token效率有实证"
     },
     {
+      "id": "2612.05351",
+      "title": "PTMO: Enable Neural Network for Elastic Matryoshka Inference at Low-Cost",
+      "authors": [
+        "Tianyi Chen",
+        "Christina Huang",
+        "Jiachen Sun",
+        "Anil Ramakrishna",
+        "Daqi Sun",
+        "Kevin Huang"
+      ],
+      "authorsTotal": 21,
+      "abstract": "Elastic Matryoshka inference allows a single deep neural network to activate subnetworks of different widths in a nested manner to accommodate varying serving budgets. However, constructing such nested networks typically requires costly specialized training. We introduce Post-Training Matryoshka Optimization (PTMO), a framework that reparameterizes pretrained neural networks into Matryoshka-friendly representations without additional training. PTMO comprises three dedicated algorithmic components: (i) identifying and partitioning the network variables into groups that admit function-preserving permutations or orthogonal transformations (MPIGs); (ii) applying composed importance-based transformation to MPIGs; and (iii) allocating heterogeneous widths across MPIGs via budget orchestration to construct nested subnetworks for multiple serving budgets. PTMO supports two complementary use cases. When the resulting subnetworks have meet the desired quality targets, they can be used directly for nested-width inference. When further adaptation is needed, PTMO provides a favorable initialization to accelerate the convergence of Matryoshka-aware training (MAT). Evaluations of convolutional networks, vision-language models, large language models, and diffusion language models across diverse applications, including generative recommendation, image classification, and common-sense reasoning, demonstrate the generality and efficacy of PTMO.",
+      "published": "2026-12-03T09:40:43Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05351",
+        "pdf": "https://arxiv.org/pdf/2612.05351"
+      },
+      "titleZh": "PTMO:低成本实现神经网络的弹性Matryoshka推理",
+      "summaryZh": "弹性Matryoshka推理希望用单个网络以嵌套方式激活不同宽度子网络来适配不同服务预算，但构造这类嵌套网络通常依赖昂贵的专门训练。PTMO无需额外训练即可把预训练网络重参数化为Matryoshka友好表示:先将变量划分为支持函数保持置换或正交变换的组(MPIG)，再施加基于重要性的复合变换，并按预算编排在组间分配异构宽度，生成覆盖多档预算的嵌套子网络。所得子网络可直接用于嵌套宽度推理，也可作为Matryoshka感知训练的初始化以加速收敛;在卷积网络、视觉语言模型、大语言模型与扩散语言模型上，针对生成式推荐、图像分类与常识推理等任务的实验验证了其通用性与有效性。",
+      "score": 8,
+      "reason": "免训练重参数化实现弹性宽度推理，直接命中高效推理方向"
+    },
+    {
       "id": "2612.05322",
       "title": "Look Again, Then Trust: Question-Conditioned Zooming for Low-Resolution VLM Inference",
       "authors": [
@@ -1544,6 +1610,30 @@
       "summaryZh": "针对 Agent harness 该承担多少职责这一问题，提出模型负责决策、harness 负责任务状态的职责划分:在 CodeAct 设定下动作即代码，动作产生的状态就是运行中程序的状态，由运行时保存并向模型展示该状态的投影，而非维护流水账式 transcript。在八个「模型×基准」组合中，Perdura 有七个落在分数—成本 Pareto 前沿;移除状态机制后，强模型需多花 11–38% 成本才能把分数维持在随机波动范围内，且运行时在任务中途被终止后可从持久化状态恢复。",
       "score": 8,
       "reason": "Agent harness 与运行时状态设计，直接命中 Agent 方向且实验扎实"
+    },
+    {
+      "id": "2612.05286",
+      "title": "KACoBench: Kernel-Algorithm Co-Optimization for Neural Network Inference",
+      "authors": [
+        "Heshen Zhan",
+        "Ziwei Zhu",
+        "Jiahao Li",
+        "Size Zheng",
+        "Jialun Cao",
+        "Haorui Guo"
+      ],
+      "authorsTotal": 10,
+      "abstract": "Neural network inference can be accelerated through kernel--algorithm co-optimization. Algorithms determine what to compute, while kernel implementations determine how efficiently the computation runs. Evaluating LLM agents on this task requires specifying what they can optimize, what information they can use, and what quality their implementations must achieve. We introduce \\textbf{KACoBench}, a benchmark for evaluating kernel--algorithm co-optimization under these conditions. KACoBench comprises 203 cases at three levels: models, modules, and local operations. Each case provides a problem definition and inputs that preserve numerical and structural properties. Agents can inspect these properties to guide algorithm and kernel design. Model-level cases primarily require comparable downstream task performance, while module and local-operation cases limit numerical error relative to reference outputs. We evaluate agents powered by five frontier LLMs, obtaining overall benchmark scores ranging from $2.42$ to $5.43$. Our case studies illustrate the benefits of kernel--algorithm co-optimization. In a Stable Diffusion submission from Seed-Evolving, co-optimization achieves greater speedup than changing either the algorithm or the kernel implementation alone. Project Page: https://kacobench.github.io/",
+      "published": "2026-12-03T09:05:08Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05286",
+        "pdf": "https://arxiv.org/pdf/2612.05286"
+      },
+      "titleZh": "KACoBench:面向神经网络推理的 Kernel-算法协同优化",
+      "summaryZh": "用 LLM agent 做 kernel 与算法协同优化时，缺少统一规格来界定可优化对象、可用信息与实现质量门槛。KACoBench 收录 203 个用例，分模型、模块、局部算子三层，每例给出问题定义与保持数值及结构性质的输入，供 agent 检查以指导算法与 kernel 设计;模型层主要考核下游任务性能，模块与算子层则以相对参考输出的数值误差为约束。五个前沿 LLM 驱动的 agent 总体得分仅 2.42–5.43;Stable Diffusion 案例显示，协同优化比单独改算法或单独改 kernel 提速更明显。",
+      "score": 8,
+      "reason": "Kernel 优化 Agent 基准，命中代码智能与系统效率方向"
     },
     {
       "id": "2612.05252",
@@ -1910,95 +2000,6 @@
       "summaryZh": "同策略自蒸馏(OPSD)用于长思维链思考模型时会出现性能退化、参考幻觉与反思被抑制。研究发现受训学生模型相对原始基座存在激活偏移:在一小组共享前缀上运行时，二者固定 token 区间的平均残差流每层仅相差一个与问题无关的常向量。据此提出 recentering——推理时直接减掉该偏移向量的免训练校正。在 Qwen3(1.7B/4B/8B)与 OLMo 3(7B)上，它挽回了完整生成预算下损失的准确率，短预算下保留 OPSD 增益的 58%–95%，并将参考幻觉降低 56%–75%、恢复 35%–63% 被抑制的反思行为。",
       "score": 8,
       "reason": "后训练中的 on-policy 自蒸馏加激活偏移分析，方法新颖且多模型验证"
-    },
-    {
-      "id": "2612.04869",
-      "title": "The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding",
-      "authors": [
-        "Taiheng Pan"
-      ],
-      "authorsTotal": 1,
-      "abstract": "Speculative decoding lets a small drafter propose tokens that a large target model verifies without changing its output distribution. Serving systems run one drafter at budgets from three-token chains to trees of hundreds of nodes, yet drafters are trained and compared with a single number. We show that the right number depends on the budget. A single draft token is accepted with a probability set by total variation, whereas a tree of $B$ draft nodes holding the drafter's most likely prefixes accepts about $\\log B/C_T(q)$ tokens, with $C_T(q)$ the drafter's cross-entropy on the target's text. We prove this rate for dependent text. The budget also picks the protocol, with sampled chains at small budgets and trees at large ones, and the protocol sets how sharp the drafter should be. We set a drafter's sharpness by raising its probabilities to a power. Across thirteen drafters in three families, the best sharpness is higher for eight-token chains than for 256-node trees. With every choice fixed before testing, a sharpness calibrated for a 256-node tree costs under 1% more target calls on an eight-node tree than recalibrating, but 3% to 7% more on an eight-token sampled chain. On three larger Qwen3 and Gemma drafters, sharpness chosen from ten calibration responses cuts the tree's target calls on held-out responses by 10% to 14% over the untempered drafter. In vLLM with a Llama-3.2-1B draft model at temperature 1.5, sampled drafting runs 1.94 times faster than autoregressive decoding and default greedy drafting runs slower. Drafters should therefore be evaluated at their serving budget and tuned for its protocol.",
-      "published": "2026-12-03T02:55:16Z",
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.04869",
-        "pdf": "https://arxiv.org/pdf/2612.04869"
-      },
-      "comment": "67 pages, 10 figures",
-      "titleZh": "预算决定起草器:投机解码的交叉熵速率",
-      "summaryZh": "投机解码的 drafter 通常用单一指标训练与比较，却要在三 token 链到数百节点树的不同服务预算下工作。论文给出预算依赖的接受率刻画:单 token 接受概率由全变差决定，含B个节点的树约接受 logB/C_T(q) 个 token(C_T(q) 为 drafter 在目标文本上的交叉熵)，并对相关文本证明该速率;预算同时决定协议(小预算用采样链、大预算用树)与 drafter 应有的锐度(对概率取幂调节)。十三个 drafter 上最优锐度随预算变化，256 节点树校准的锐度用于 8 token 链多耗 3%–7% 目标调用;大模型 drafter 上由十个校准响应选定锐度，使树的目标调用降低 10%–14%;vLLM 中 Llama-3.2-1B 在温度 1.5 下采样起草比自回归快 1.94 倍，而默认贪心起草反而更慢。",
-      "score": 8,
-      "reason": "投机解码的预算依赖速率分析与锐度校准，直击推理效率方向"
-    },
-    {
-      "id": "2612.04866",
-      "title": "When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools",
-      "authors": [
-        "Yuze Gao",
-        "Yu Yuan"
-      ],
-      "authorsTotal": 2,
-      "abstract": "Small ($\\leq$8B) language-model agents are cheap enough to run as the execution layer of data pipelines, calling SQL engines, table readers, and calculators. What happens when a tool lies to them? We study one specific failure: the agent \\emph{says} the result is corrupted, then uses it anyway. A corrupted-tool-result harness injects three corruption types (\\textsc{fabricated\\_success}, \\textsc{wrong\\_cell}, \\textsc{plausible\\_stale}) into otherwise faithful tool outputs; a paired design elicits, on the same item, a verbalized trust judgment and a task continuation, and measures the conditioned acceptance $A_{\\mathrm{cond}}=P(\\text{act}\\mid\\text{correct flag})$. The primary test is a one-sample exact binomial against a pre-registered margin $δ{=}0.10$, Holm-corrected over $12$ model$\\times$dataset cells. Eleven of twelve cells reject (four models, three task families, pool $n{=}6073$). The gap is largest on table-QA (databench), present on text-to-SQL after judge correction, and absent on arithmetic (gsm8k)---a contrast that an independent LLM judge confirms is not a parsing artifact. It is separable from sycophancy and from miscalibration, shrinks but does not vanish with scale, and the corruption signal the model ignores stays linearly decodable from its residual stream under item-grouped cross-validation (gap-subset AUROC $0.939$--$0.957$, $+0.096$ over a difficulty-matched control). The models know. They act anyway.",
-      "published": "2026-12-03T02:53:56Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.04866",
-        "pdf": "https://arxiv.org/pdf/2612.04866"
-      },
-      "comment": "8pages, 3 figures",
-      "titleZh": "当小型工具调用 Agent 标记出被污染的结果却仍据此行动：表格与 SQL 工具上的知—行差距",
-      "summaryZh": "小型（≤8B）语言模型 Agent 已被用作数据管线的执行层去调用 SQL 引擎、表格读取器与计算器，当工具返回被污染的结果时，它们会不会照用不误？工作构建污染注入 harness，向忠实工具输出注入 fabricated_success、wrong_cell、plausible_stale 三类错误，并用配对设计对同一条目同时取得口头信任判断与任务续做，测量条件接受率 A_cond=P(act|correct flag)；以预注册 margin δ=0.10 做单样本精确二项检验并对 12 个模型×数据集单元 Holm 校正，12 个单元中 11 个拒绝原假设（4 个模型、3 类任务、合并 n=6073）。差距在表格问答上最大，经 judge 校正后仍存在于 text-to-SQL，在算术任务上消失，且与谄媚、校准误差可分离，随规模增大而收窄但不消失；模型所忽略的污染信号在其残差流中仍线性可解码（差距子集 AUROC 0.939–0.957，较难度匹配对照高 0.096）。这表明小型 Agent 在工具使用中存在\"知道却照做\"的执行层风险。",
-      "score": 8,
-      "reason": "工具调用 Agent 可靠性评估，配对设计加探针证据，贴合 Agent 方向"
-    },
-    {
-      "id": "2612.04850",
-      "title": "CHALICE: Hardware-Legal Code and Scale Optimization for FP4 Quantization",
-      "authors": [
-        "Hongyaoxing Gu",
-        "Keke Li",
-        "Zhuoyuan Wu",
-        "Hengrui Ma",
-        "Ruilin Hu",
-        "Jun Zhang"
-      ],
-      "authorsTotal": 11,
-      "abstract": "Post-training quantization (PTQ) compresses large language model weights to 4 bits, sharing one low-precision scale across a small block in MXFP4 and NVFP4: E8M0 for MXFP4, E4M3 plus an FP32 multiplier for NVFP4. That scale cannot be optimized continuously and rounded afterwards, because a new scale moves the boundary that decides the codes and new codes move the best scale. We present \\textbf{CHALICE}, which optimizes the deployable configuration---codes, stored scales, and global multiplier---under one frozen quadratic objective on the layer output, for symmetric and asymmetric calibration alike. Existing PTQ algorithms generate candidates; one criterion accepts them. The global multiplier is solved in closed form per candidate, an incremental verifier scores candidates exactly at a cost quadratic in the move support rather than in the layer, and a coupled sweep over codes and scales returns an $\\varepsilon$-locally optimal configuration on a declared neighborhood. Across ten model--format blocks (three Qwen, two Llama-3.1), perplexity stays within 0.09 of the strongest baseline in eight, and CHALICE leads the average in four blocks and AIME25 in three, by up to 2.6 points on Qwen3.5-9B at NVFP4; an ablation there lowers calibration layer loss from 3.82 to 3.13 and WikiText-2 perplexity from 9.28 to 8.81.",
-      "published": "2026-12-03T02:33:36Z",
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.04850",
-        "pdf": "https://arxiv.org/pdf/2612.04850"
-      },
-      "titleZh": "CHALICE：面向 FP4 量化的硬件合法码字与 scale 联合优化",
-      "summaryZh": "FP4 后训练量化中，MXFP4/NVFP4 的块级低精度 scale 无法先连续优化再取整：scale 移动会改变决定码字的边界，码字变化又反过来改变最优 scale。CHALICE 把码字、存储 scale 与全局乘子放在层输出的同一冻结二次目标下联合优化，逐候选闭式求解全局乘子，用代价仅随移动支撑平方增长的增量验证器精确打分，并以码字-scale 耦合扫描收敛到声明邻域内的 ε-局部最优。在十个模型-格式组合中，八个的困惑度与最强基线相差不超过 0.09，四个组合平均领先，AIME25 三个组合领先，Qwen3.5-9B NVFP4 上最多高 2.6 分。",
-      "score": 8,
-      "reason": "FP4 量化算法，带闭式求解与局部最优保证，命中高效推理方向"
-    },
-    {
-      "id": "2612.06258",
-      "title": "PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers",
-      "authors": [
-        "Sara Rosenthal",
-        "Siva Sankalp Patel",
-        "Kshitij Fadnis",
-        "Sadhana Kumaravel",
-        "Danish Contractor"
-      ],
-      "authorsTotal": 5,
-      "abstract": "Instruction-following (IF) is a popular task for evaluating Large Language Models (LLMs). IF benchmarks use different constraint vocabularies (e.g. answer in under 100 words) and scorers, making their scores difficult to compare. We analyze 11 IF benchmarks to identify gaps in what they test and instantiate a shared suite of 78 constraint types from the instructions for comparison on a common scale. Reasoning directives and in-context examples are rare, while unsolvable instructions are nearly absent. To address these gaps, we introduce PLAIDEval, a benchmark of 1,450 items in five splits: Base, Reason, ICL, Agentic, and Unsolvable. A synthetic pipeline generates each instruction together with its verifiers and a hardening filter selects the final items. On the 1,300 items outside Unsolvable, the best frontier model scores .37 and the best local model scores .25 STRICT (items passing all verifiers), compared with .70-.95 on existing benchmarks, and models fail most on the gap splits. We release the benchmark and verifiers under the Apache 2.0 license at https://github.com/IBM/PLAIDEval.",
-      "published": "2026-12-03T18:46:05Z",
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.06258",
-        "pdf": "https://arxiv.org/pdf/2612.06258"
-      },
-      "comment": "28 pages",
-      "titleZh": "PLAIDEval:一个提示级、轴向可控的指令遵循数据集，配套统一评测验证器",
-      "summaryZh": "现有指令遵循基准各自使用不同的约束词表与打分器，分数难以横向比较。该工作分析 11 个基准，归纳出 78 种共享约束类型，并指出推理指令、上下文示例稀缺、不可解指令几乎缺失等空白;据此构建含 Base、Reason、ICL、Agentic、Unsolvable 五个切分、共 1,450 条样本的基准，用合成流水线为每条指令生成验证器并经加固过滤筛选。在非 Unsolvable 的 1,300 条上，最强前沿模型 STRICT 通过率仅 0.37、最强本地模型 0.25，远低于现有基准的 0.70–0.95，且失败集中在空白切分。该基准与验证器以 Apache 2.0 开源，可用于统一尺度下的指令遵循评测与可验证奖励构造。",
-      "score": 7.5,
-      "reason": "指令遵循基准与统一验证器设计，属评测方法学扎实工作"
     }
   ],
   "embodied": [
@@ -2082,6 +2083,32 @@
       "reason": "统一自回归 VLA 基础模型，零样本泛化扎实，属旗舰级技术报告"
     },
     {
+      "id": "2612.06043",
+      "title": "DemoPrior: Learning a One-Shot Demo-to-Action Policy for Unseen Robot Tasks",
+      "authors": [
+        "Minghao Liu",
+        "Xueyi Zhang",
+        "Hrishika Bista",
+        "Kai Wang",
+        "Tianyi Wang",
+        "Jielong Cheng"
+      ],
+      "authorsTotal": 8,
+      "abstract": "We propose DemoPrior, a one-shot video-to-action approach that learns a vision-language-action (VLA) policy to imitate unseen manipulation tasks from a single demonstration video. Existing approaches either learn adaptation mechanisms whose generalization remains tied to the tasks and variations covered during training, or use a test-time demonstration mainly as a weak conditioning signal or trajectory initialization. We instead learn a transferable demo-to-action policy that generalizes to unseen tasks from a single demonstration. Our key insight is that a demonstration provides two complementary forms of task information: semantic structure specifying what entities and interactions matter, and task-relative spatial structure specifying how the behavior should unfold in space. DemoPrior extracts these semantic and spatial cues from the video, transfers them to the current scene, and maps them into an action-space prior. A flow-based VLA is trained to refine this prior using closed-loop observations, learning to imitate the demonstrated behavior rather than generating actions from scratch for an unseen task. At test time, a single demonstration can therefore guide an unseen manipulation task without any task-specific policy update. Across our unseen-task evaluations, DemoPrior substantially improves demonstration-based task execution. In real-world experiments, DemoPrior achieves at least 40% average success on unseen tasks using demonstration videos from real robots, humans, AI generation, and simulation.",
+      "published": "2026-12-03T16:43:12Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06043",
+        "pdf": "https://arxiv.org/pdf/2612.06043"
+      },
+      "comment": "Project page: https://demoprior2026.github.io/ Video: https://youtu.be/xkARWWog6E4",
+      "track": "embodied",
+      "titleZh": "DemoPrior:学习面向未见过机器人任务的一次性演示到动作策略",
+      "summaryZh": "从未见过的单条演示视频中直接执行新操作任务，是 VLA 泛化到开放世界的关键瓶颈。DemoPrior 的核心观察是演示同时提供语义结构与任务相对的空间结构两类信息，于是先从视频中抽取这两类线索并迁移到当前场景，映射成动作空间中的先验，再由基于 flow 的 VLA 结合闭环观测迭代精化该先验，使策略只需模仿演示行为而非从零生成动作。测试时单条演示即可驱动新任务，无需任何任务特定的策略更新;真实世界实验中，使用来自真机、人类、AI 生成与仿真的演示视频，在未见过任务上平均成功率至少达 40%。该工作把演示从弱条件信号提升为可迁移的动作先验，适用于少样本、开放任务的具身操作。",
+      "score": 9,
+      "reason": "一次演示泛化到新任务的 VLA，演示先验机制新颖且真机验证扎实"
+    },
+    {
       "id": "2612.06021",
       "title": "Fast-RUA: Post-Training a Real-Time Robot-Use Agent",
       "authors": [
@@ -2105,6 +2132,32 @@
       "summaryZh": "机器人使用智能体(RUA)常依赖闭源前沿模型，且推理延迟高，单任务耗时可达数十分钟。Fast-RUA基于开源Qwen模型，让模型直接调用专用3D感知工具以替代相机内外参与几何关系的繁杂空间推算，并用简洁推理专家轨迹做SFT、再在仿真环境中RL，缩短rollout以加速训练并使工具调用低于1秒。在LIBERO上30次RL更新约10小时即达88.76%，超过GPT-6 Astra的80.6%参考值;在RoboLab上零样本成功率由SFT后的42.1%提升至50.8%，并可在真实长程任务上实时零样本运行。",
       "score": 9,
       "reason": "开源模型后训练实时机器人使用智能体，直接命中具身智能体方向"
+    },
+    {
+      "id": "2612.05648",
+      "title": "Evidence-Grounded Trajectory Diagnosis for Robot Harness Improvement",
+      "authors": [
+        "Sida He",
+        "Lingxi Xie",
+        "Yunning Cao",
+        "Pengfei Chen",
+        "Kaiwen Duan",
+        "Jiannan Ge"
+      ],
+      "authorsTotal": 9,
+      "abstract": "Improving a robot harness requires understanding not just whether an execution failed, but exactly what happened and why. We introduce a four-stage trajectory diagnosis workflow that (1) describes the full execution chronologically, (2) organizes physical events alongside task progress and planner decisions, (3) evaluates candidate causes against observable facts, and (4) verifies the report against the original evidence to fix errors and omissions. Its central rule is to preserve visible physical events while checking their causes and claims about the planner's knowledge separately. Evaluated on 193 newly collected RoboCasa365 failure trajectories across 44 tasks (with all methods given identical fixed images and execution records), our workflow achieves 94.52% main-process (MAIN) coverage and 88.05% local-change (LOCAL) coverage under AI review with method names hidden. These scores outperform Direct analysis by 4.00 and 8.18 percentage points, and a REFLECT-adapted baseline by 22.17 and 13.77 percentage points, with consistent gains on both familiar and unseen tasks. Adding the final verification stage (L4) cuts trajectories containing unsupported definite claims from eight to three while maintaining MAIN coverage and recovering missed local events. Case studies illustrate how this process recovers overlooked object movements and corrects overstatements about what the planner actually understood. Developed through human-guided, agent-assisted iteration and frozen after validation on held-out tasks, our workflow supplies structured diagnostic feedback for harness-level recursive self-improvement (RSI).",
+      "published": "2026-12-03T13:09:29Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05648",
+        "pdf": "https://arxiv.org/pdf/2612.05648"
+      },
+      "comment": "15 pages, 4 figures, 14 tables. Supplementary data and prompts included as ancillary files. Project repository: https://github.com/hesd10/trajectory-diagnosis",
+      "track": "embodied",
+      "titleZh": "面向机器人 harness 改进的、以证据为依据的轨迹诊断",
+      "summaryZh": "机器人执行失败后，现有诊断往往只判断成败，说不清发生了什么、为何发生。为此提出四阶段轨迹诊断流程：按时间顺序描述完整执行过程，把物理事件与任务进度、规划器决策并列组织，用可观测事实核验候选原因，再对照原始证据校正报告中的错误与遗漏；核心规则是保留可见物理事件，并将事件原因与关于规划器知识的断言分开核查。在 RoboCasa365 的 44 个任务、193 条新采集失败轨迹上，匿名评审下主过程覆盖率达 94.52%、局部变化覆盖率达 88.05%，分别比直接分析基线高 4.00 与 8.18 个百分点，比 REFLECT 适配基线高 22.17 与 13.77 个百分点；加入最终验证阶段后，含无依据确定性断言的轨迹由 8 条降至 3 条。该流程为 harness 层面的递归自我改进提供结构化诊断反馈，适用于具身智能体的失败归因与自我改进。",
+      "score": 9,
+      "reason": "机器人 harness 诊断与递归自我改进，直接命中具身智能体方向"
     },
     {
       "id": "2612.05579",
@@ -2201,61 +2254,1137 @@
       "summaryZh": "多任务机器人后训练中简单混合各任务数据常导致精密技能退化、正迁移无法兑现。分析发现跨任务梯度迁移会随动作去噪噪声水平变号，且在视觉、语言、动作模块间表现不一致。SuGA在前向用约束控制器联合调度任务采样概率与每任务噪声分布，反向用模块级梯度门控与任务路由LoRA抑制冲突的主干更新，零推理开销、零新增参数。在π0.5、ABC-DiT与5B XR-1上缩小51%–95%的仿真专家差距，视觉随机化下比联合微调最高提升12.8分；真机双臂任务成功率从20.0%升至55.0%，XR-1上每项任务均超过单任务专家。",
       "score": 8,
       "reason": "VLA后训练方法，梯度对齐机制新颖，真机验证扎实"
-    },
+    }
+  ],
+  "overflow": [
     {
       "id": "2612.06185",
       "title": "WAX: Grounding World-Action Representation for Cross-Embodiment Robot Learning",
-      "authors": [
-        "Zhihao Sun",
-        "Xinjiang Wang",
-        "Yujian Hu",
-        "Liu Liu",
-        "Yuhan Guo",
-        "Haoyi Jiang"
-      ],
-      "authorsTotal": 11,
-      "abstract": "Cross-embodiment learning enables robot models to benefit from a broader range of manipulation experience from humans and diverse robots. However, differences in action spaces and motion patterns make it challenging to learn shared representations across embodiments. Grounding shared world-action representations therefore requires establishing comparable motion semantics while accounting for embodiment-related differences in visual dynamics. We present WAX, a world-action model that grounds shared action representations in task-space motion and dynamics learning in visual context. For action grounding, a staged training procedure first learns shared end-effector motion from human and robot data, then introduces embodiment-specific joint supervision during adaptation while retaining task-space supervision. For dynamics grounding, a compact visual context representation conditions future video prediction on motion trends and embodiment-related motion patterns. Directed video-to-action attention further makes predicted future features available for action generation. We train WAX on about 10,000 hours of human data and only 250 hours of robot data. Evaluations on diverse benchmarks demonstrate its effectiveness across gripper and dexterous-hand manipulation. Comprehensive ablations demonstrate the benefits of grounding dynamics learning in visual context and action representations in shared task-space motion, and validate the staged training design.",
-      "published": "2026-12-03T18:10:25Z",
+      "titleZh": "WAX：锚定世界-动作表示用于跨本体机器人学习",
+      "score": 8,
       "primaryCategory": "cs.RO",
+      "track": "embodied",
       "urls": {
         "abs": "https://arxiv.org/abs/2612.06185",
         "pdf": "https://arxiv.org/pdf/2612.06185"
-      },
-      "track": "embodied",
-      "titleZh": "WAX：锚定世界-动作表示用于跨本体机器人学习",
-      "summaryZh": "跨本体学习受限于各本体的动作空间与运动模式差异，难以学到共享表示。WAX将共享动作表示锚定在任务空间运动上，并将动力学学习置于视觉上下文中：分阶段训练先从人类与机器人数据学习共享末端执行器运动，再在适配阶段引入本体特定关节监督并保留任务空间监督；紧凑视觉上下文表示让未来视频预测以运动趋势与本体相关运动模式为条件，视频到动作注意力把预测出的未来特征用于动作生成。仅用约1万小时人类数据与250小时机器人数据训练，在夹爪与灵巧手操作基准上验证有效，消融实验表明任务空间共享运动与视觉上下文动力学学习各自带来收益。",
-      "score": 8,
-      "reason": "世界-动作模型加跨本体任务空间锚定，命中WAM与VLA后训练方向"
+      }
     },
     {
       "id": "2612.06153",
       "title": "Aligning Imagination to Action: Self-Imagination Post-Training for World Action Models",
-      "authors": [
-        "Bofang Jia",
-        "Xinyang Song",
-        "Runxu He",
-        "Wei Xiao",
-        "Fengyin Ke",
-        "Haichao Liu"
-      ],
-      "authorsTotal": 18,
-      "abstract": "World Action Models (WAMs) scale well because their world model learns future prediction from large video corpora and an inverse dynamics action expert turns the imagined future into actions. Every action is decoded from the imagined future, so the world model must imagine futures that the action expert can execute. We refer to this as aligning imagination to action. However, offline training and most existing post-training supervise the world model with recorded observations and thereby align imagination to observation. Such supervision makes the imagined future similar to the recorded observation but does not tell the world model whether the action expert can execute this future. To address this supervision mismatch, we propose Self-Imagination Post-Training (SIP), which aligns imagination to action by supervising the world model with the futures it imagined in successful rollouts. The action expert has already decoded these futures into actions that completed the task, so they give the world model direct feedback on its own imagination. SIP selects them with one binary success label per rollout, fits the world model to them with its native flow-matching objective, and keeps the action expert frozen. We evaluate SIP on both simulation benchmarks and real-world scenarios, where it achieves high task success, generalizes across diverse perturbations, and supports reliable deployment on real robots.",
-      "published": "2026-12-03T17:43:30Z",
+      "titleZh": "将想象对齐到动作:面向世界动作模型的自想象后训练",
+      "score": 8,
       "primaryCategory": "cs.RO",
+      "track": "embodied",
       "urls": {
         "abs": "https://arxiv.org/abs/2612.06153",
         "pdf": "https://arxiv.org/pdf/2612.06153"
-      },
-      "comment": "21 pages, 8 figures, 8 tables. Project page: https://bofangjia.github.io/SIP/ Code: https://github.com/BofangJia/SIP",
-      "track": "embodied",
-      "titleZh": "将想象对齐到动作:面向世界动作模型的自想象后训练",
-      "summaryZh": "世界动作模型(WAM)由世界模型预测未来、再由逆动力学动作专家把想象解码为动作，因此动作是否可执行取决于想象出的未来;但离线训练与多数后训练都用记录观测来监督世界模型，只做到「想象对齐观测」，并未告诉世界模型动作专家能否执行该未来。SIP 改用模型自身成功 rollout 中想象出的未来来监督世界模型:每条轨迹只需一个二元成功标签即可筛选，以世界模型原生的 flow-matching 目标拟合，动作专家全程冻结。在仿真基准与真机场景中均取得高任务成功率，能泛化到多种扰动并支持真实机器人可靠部署，为 WAM 的后训练提供了无需额外标注、可直接在线自改进的监督信号。",
+      }
+    },
+    {
+      "id": "2612.06076",
+      "title": "Exploration through Splicing",
+      "titleZh": "通过拼接实现探索",
       "score": 8,
-      "reason": "世界-动作模型的自想象后训练，直击 WAM 后训练方向"
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06076",
+        "pdf": "https://arxiv.org/pdf/2612.06076"
+      }
+    },
+    {
+      "id": "2612.05971",
+      "title": "Next-WAM: Any-to-any World Action Model for Robotic Manipulation",
+      "titleZh": "Next-WAM：面向机器人操作的任意到任意世界动作模型",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05971",
+        "pdf": "https://arxiv.org/pdf/2612.05971"
+      }
+    },
+    {
+      "id": "2612.05836",
+      "title": "Beyond Motion Execution: Benchmarking Embodied Agents on Wet-Lab Operations and Procedures",
+      "titleZh": "超越动作执行：在湿实验室操作与流程上评测具身智能体",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05836",
+        "pdf": "https://arxiv.org/pdf/2612.05836"
+      }
+    },
+    {
+      "id": "2612.05833",
+      "title": "ADLIB: Agentic Motion Adaptation on Demand for Humanoid Loco-Manipulation with Improvised Behaviors",
+      "titleZh": "ADLIB：面向人形移动操作、按需进行智能体式动作适配以产生即兴行为",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05833",
+        "pdf": "https://arxiv.org/pdf/2612.05833"
+      }
+    },
+    {
+      "id": "2612.05733",
+      "title": "Think Less, Act Better: Adaptive Reasoning for Vision-Language-Action Models",
+      "titleZh": "少想多做:面向视觉-语言-动作模型的自适应推理",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05733",
+        "pdf": "https://arxiv.org/pdf/2612.05733"
+      }
+    },
+    {
+      "id": "2612.05720",
+      "title": "ARISE: Understanding Failure Modes and Improving the Performance of RLT in Practice",
+      "titleZh": "ARISE:理解失败模式并提升 RLT 在实际应用中的性能",
+      "score": 8,
+      "primaryCategory": "cs.CL",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05720",
+        "pdf": "https://arxiv.org/pdf/2612.05720"
+      }
+    },
+    {
+      "id": "2612.05701",
+      "title": "Levels of Embodied Intelligence: A Vision and Roadmap toward Self-Evolving Robots",
+      "titleZh": "具身智能的层级：迈向自进化机器人的愿景与路线图",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05701",
+        "pdf": "https://arxiv.org/pdf/2612.05701"
+      }
+    },
+    {
+      "id": "2612.05699",
+      "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
+      "titleZh": "什么能迁移到动作：将 VLM 能力与 VLA 性能联系起来",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05699",
+        "pdf": "https://arxiv.org/pdf/2612.05699"
+      }
+    },
+    {
+      "id": "2612.05553",
+      "title": "World as Interface: Unlocking Frontier Agents for Embodied Navigation through Interactive 3D Worlds",
+      "titleZh": "世界即接口：通过交互式 3D 世界释放前沿智能体的具身导航能力",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05553",
+        "pdf": "https://arxiv.org/pdf/2612.05553"
+      }
+    },
+    {
+      "id": "2612.05284",
+      "title": "Robots Should Not Start Over",
+      "titleZh": "机器人不应从头开始",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05284",
+        "pdf": "https://arxiv.org/pdf/2612.05284"
+      }
+    },
+    {
+      "id": "2612.05268",
+      "title": "CrossWAM: Imagine, Execute, Refine for Zero-Shot Cross-Embodiment Manipulation",
+      "titleZh": "CrossWAM：以「想象、执行、修正」实现跨本体零样本操作",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05268",
+        "pdf": "https://arxiv.org/pdf/2612.05268"
+      }
+    },
+    {
+      "id": "2612.05210",
+      "title": "SpecWAM: Unlocking Real-Time World Action Models in One GPU-Hour with Draft-and-Correct Decoding",
+      "titleZh": "SpecWAM：用一 GPU 小时训练解锁实时世界动作模型：Draft-and-Correct 解码",
+      "score": 8,
+      "primaryCategory": "cs.LG",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05210",
+        "pdf": "https://arxiv.org/pdf/2612.05210"
+      }
+    },
+    {
+      "id": "2612.05206",
+      "title": "Dual-Channel Human Intervention Learning and Variable Residual Authority for Frozen-VLA Residual RL",
+      "titleZh": "冻结VLA残差强化学习中的双通道人类干预学习与可变残差权限",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05206",
+        "pdf": "https://arxiv.org/pdf/2612.05206"
+      }
+    },
+    {
+      "id": "2612.05163",
+      "title": "From Visual Questions to Execution: Learning Embodied Agents via Evidence-Grounded Agentic Post-Training",
+      "titleZh": "从视觉问题到执行：通过证据锚定的智能体式后训练学习具身智能体",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05163",
+        "pdf": "https://arxiv.org/pdf/2612.05163"
+      }
+    },
+    {
+      "id": "2612.05151",
+      "title": "What Should an Embodied Policy Model Remember? Learning Policy-Sufficient Memory for Non-Markovian Robotic Control",
+      "titleZh": "具身策略模型应该记住什么？学习面向非马尔可夫机器人控制的策略充分记忆",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05151",
+        "pdf": "https://arxiv.org/pdf/2612.05151"
+      }
+    },
+    {
+      "id": "2612.05148",
+      "title": "CARE-VLA: Context-Aware Retrieval of Execution Experience for Agentic VLA Planning",
+      "titleZh": "CARE-VLA：面向智能体式VLA规划的上下文感知执行经验检索",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05148",
+        "pdf": "https://arxiv.org/pdf/2612.05148"
+      }
+    },
+    {
+      "id": "2612.05133",
+      "title": "RoboIntervene: A Dataset for Learning When to Step In and How to Recover Robot Policy Execution",
+      "titleZh": "RoboIntervene：一个用于学习何时介入以及如何从机器人策略执行失败中恢复的数据集",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05133",
+        "pdf": "https://arxiv.org/pdf/2612.05133"
+      }
+    },
+    {
+      "id": "2612.05117",
+      "title": "FWC-WAM: Learning Action-Relevant Perception from Future World Changes",
+      "titleZh": "FWC-WAM:从未来世界变化中学习与动作相关的感知",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05117",
+        "pdf": "https://arxiv.org/pdf/2612.05117"
+      }
+    },
+    {
+      "id": "2612.05002",
+      "title": "Lower Cost, Better Actions: ManipISA for Open-Weight Robot Agents",
+      "titleZh": "更低成本，更好动作：面向开放权重机器人智能体的ManipISA",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05002",
+        "pdf": "https://arxiv.org/pdf/2612.05002"
+      }
+    },
+    {
+      "id": "2612.04911",
+      "title": "SimWorld as Policy: Reconstructed Worlds for Execution-Time Action Evaluation",
+      "titleZh": "SimWorld即策略:面向执行时动作评估的重建世界",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04911",
+        "pdf": "https://arxiv.org/pdf/2612.04911"
+      }
+    },
+    {
+      "id": "2612.04896",
+      "title": "PAT: A Local Physical Agent That Teaches Its Own VLA",
+      "titleZh": "PAT：一个能自我教导其 VLA 的本地物理智能体",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04896",
+        "pdf": "https://arxiv.org/pdf/2612.04896"
+      }
+    },
+    {
+      "id": "2612.04886",
+      "title": "Continual Imitation Learning in World Action Models: Understanding Forgetting Across Modules",
+      "titleZh": "世界动作模型中的持续模仿学习：理解跨模块的遗忘",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04886",
+        "pdf": "https://arxiv.org/pdf/2612.04886"
+      }
+    },
+    {
+      "id": "2612.04869",
+      "title": "The Budget Decides the Drafter: Cross-Entropy Rates for Speculative Decoding",
+      "titleZh": "预算决定起草器:投机解码的交叉熵速率",
+      "score": 8,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04869",
+        "pdf": "https://arxiv.org/pdf/2612.04869"
+      }
+    },
+    {
+      "id": "2612.04866",
+      "title": "When Small Tool-Using Agents Flag a Corrupted Result Yet Act On It:A Knowledge--Action Gap on Tabular and SQL Tools",
+      "titleZh": "当小型工具调用 Agent 标记出被污染的结果却仍据此行动：表格与 SQL 工具上的知—行差距",
+      "score": 8,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04866",
+        "pdf": "https://arxiv.org/pdf/2612.04866"
+      }
+    },
+    {
+      "id": "2612.04850",
+      "title": "CHALICE: Hardware-Legal Code and Scale Optimization for FP4 Quantization",
+      "titleZh": "CHALICE：面向 FP4 量化的硬件合法码字与 scale 联合优化",
+      "score": 8,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04850",
+        "pdf": "https://arxiv.org/pdf/2612.04850"
+      }
+    },
+    {
+      "id": "2612.06258",
+      "title": "PLAIDEval: A Prompt-Level Axis-controlled Instruction Dataset for Instruction Following with Uniform Evaluation Verifiers",
+      "titleZh": "PLAIDEval:一个提示级、轴向可控的指令遵循数据集，配套统一评测验证器",
+      "score": 7.5,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06258",
+        "pdf": "https://arxiv.org/pdf/2612.06258"
+      }
+    },
+    {
+      "id": "2612.06199",
+      "title": "Toccata: Scaling Dexterous Hand-Object Tracking with Physics Simulation Gradients",
+      "titleZh": "Toccata:用物理仿真梯度扩展灵巧手-物跟踪",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06199",
+        "pdf": "https://arxiv.org/pdf/2612.06199"
+      }
+    },
+    {
+      "id": "2612.06015",
+      "title": "CADAgentBench: Benchmarking LLM Agents on End-to-End Mechanical Engineering Workflows",
+      "titleZh": "CADAgentBench:在端到端机械工程工作流上评测 LLM Agent",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06015",
+        "pdf": "https://arxiv.org/pdf/2612.06015"
+      }
+    },
+    {
+      "id": "2612.05870",
+      "title": "The Erasure Index: Your Model Still Remembers What It Unlearned",
+      "titleZh": "擦除指数：你的模型仍然记得它已遗忘的内容",
+      "score": 7.5,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05870",
+        "pdf": "https://arxiv.org/pdf/2612.05870"
+      }
+    },
+    {
+      "id": "2612.05625",
+      "title": "Act with Sight, Verify by Touch: Adapting VLAs to Object Insertion via Tactile Memory Retrieval",
+      "titleZh": "视以行动，触以校验：通过触觉记忆检索将 VLA 适配到物体插入任务",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05625",
+        "pdf": "https://arxiv.org/pdf/2612.05625"
+      }
+    },
+    {
+      "id": "2612.05418",
+      "title": "Breaking the Rubric Ceiling: BiLevel Solution-Rubric Co-Evolution for Non-Verifiable Tasks",
+      "titleZh": "突破评分量规天花板:面向不可验证任务的双层解—量规协同演化",
+      "score": 7.5,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05418",
+        "pdf": "https://arxiv.org/pdf/2612.05418"
+      }
+    },
+    {
+      "id": "2612.05399",
+      "title": "What Do Code Judges Add Beyond Public Tests and Generator Priors?",
+      "titleZh": "代码评审者能超越公开测试与生成器先验提供什么?",
+      "score": 7.5,
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05399",
+        "pdf": "https://arxiv.org/pdf/2612.05399"
+      }
+    },
+    {
+      "id": "2612.05398",
+      "title": "NavBrain-VLN: A Self-Evolving and Collaborative System for Vision-Language Navigation",
+      "titleZh": "NavBrain-VLN:一个自进化且可协作的视觉语言导航系统",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05398",
+        "pdf": "https://arxiv.org/pdf/2612.05398"
+      }
+    },
+    {
+      "id": "2612.05271",
+      "title": "VeilPRBench: Can Code Review Agents Catch Vulnerabilities in Pull Requests That Resolve Real Issues?",
+      "titleZh": "VeilPRBench:代码审查 Agent 能否发现解决真实 Issue 的 Pull Request 中的漏洞?",
+      "score": 7.5,
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05271",
+        "pdf": "https://arxiv.org/pdf/2612.05271"
+      }
+    },
+    {
+      "id": "2612.05230",
+      "title": "CLOSURE-VLA: Narrow Visual States for Efficient Robot Policies",
+      "titleZh": "CLOSURE-VLA：面向高效机器人策略的窄视觉状态",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05230",
+        "pdf": "https://arxiv.org/pdf/2612.05230"
+      }
+    },
+    {
+      "id": "2612.05221",
+      "title": "StriPE: A Phase-Aware Two-Stage Training Framework for Effective and Efficient Robotic Manipulation",
+      "titleZh": "StriPE：面向有效且高效机器人操作阶段感知两阶段训练框架",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05221",
+        "pdf": "https://arxiv.org/pdf/2612.05221"
+      }
+    },
+    {
+      "id": "2612.05089",
+      "title": "In a New Light: Recursive Goal Branching for Scientific Discovery",
+      "titleZh": "In a New Light：面向科学发现的递归目标分支",
+      "score": 7.5,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05089",
+        "pdf": "https://arxiv.org/pdf/2612.05089"
+      }
+    },
+    {
+      "id": "2612.05083",
+      "title": "Turing Equivalence and Characterizing P with Chain of Continuous Thought Softmax Transformers",
+      "titleZh": "连续思维链 Softmax Transformer 的图灵等价性与 P 刻画",
+      "score": 7.5,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05083",
+        "pdf": "https://arxiv.org/pdf/2612.05083"
+      }
+    },
+    {
+      "id": "2612.05001",
+      "title": "Exploiting Symmetry in Low-Rank Decomposition for LoRA Fusion",
+      "titleZh": "利用低秩分解对称性实现 LoRA 融合",
+      "score": 7.5,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05001",
+        "pdf": "https://arxiv.org/pdf/2612.05001"
+      }
+    },
+    {
+      "id": "2612.04926",
+      "title": "GRIPWorld: Interaction-Aware Robot World Modeling with Single-Pass Geometric Guidance",
+      "titleZh": "GRIPWorld:单次前向几何引导的交互感知机器人世界建模",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04926",
+        "pdf": "https://arxiv.org/pdf/2612.04926"
+      }
+    },
+    {
+      "id": "2612.04831",
+      "title": "LongMemOS: Zero-LLM-Write Deterministic Long-Term Memory for Enterprise AI Agents",
+      "titleZh": "LongMemOS:面向企业AI Agent的零LLM写入确定性长期记忆",
+      "score": 7.5,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04831",
+        "pdf": "https://arxiv.org/pdf/2612.04831"
+      }
+    },
+    {
+      "id": "2612.04768",
+      "title": "QS-Graph: Query-Shot Augmentation and Graph Hyperlink Expansion for Large-Scale Tool Retrieval",
+      "titleZh": "QS-Graph：面向大规模工具检索的查询-示例增强与图超链接扩展",
+      "score": 7.5,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04768",
+        "pdf": "https://arxiv.org/pdf/2612.04768"
+      }
+    },
+    {
+      "id": "2612.06308",
+      "title": "Introspective Features for Failure Prediction in Vision-Language-Action Models",
+      "titleZh": "面向视觉-语言-动作模型失败预测的内省特征",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06308",
+        "pdf": "https://arxiv.org/pdf/2612.06308"
+      }
+    },
+    {
+      "id": "2612.06243",
+      "title": "Take It with a Grain of Salt: When Watermarking Undermines Uncertainty Quantification for LLMs",
+      "titleZh": "不可全信：水印会削弱 LLM 的不确定性量化",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06243",
+        "pdf": "https://arxiv.org/pdf/2612.06243"
+      }
+    },
+    {
+      "id": "2612.06006",
+      "title": "Laplacian Flows for Policy Learning",
+      "titleZh": "策略学习中的拉普拉斯流",
+      "score": 7,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06006",
+        "pdf": "https://arxiv.org/pdf/2612.06006"
+      }
+    },
+    {
+      "id": "2612.05958",
+      "title": "Tracing Perceptual Transfer in Vision-Language Models via Model Merging",
+      "titleZh": "通过模型合并追踪视觉语言模型中的感知迁移",
+      "score": 7,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05958",
+        "pdf": "https://arxiv.org/pdf/2612.05958"
+      }
+    },
+    {
+      "id": "2612.05939",
+      "title": "ESTA-Mem: Compiling Multi-Agent Trajectories into Auditable Memory for High-Resolution Visual Reasoning",
+      "titleZh": "ESTA-Mem:将多智能体轨迹编译为可审计记忆，用于高分辨率视觉推理",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05939",
+        "pdf": "https://arxiv.org/pdf/2612.05939"
+      }
+    },
+    {
+      "id": "2612.05893",
+      "title": "Diagnosing State Validity in Agent-Generated Code",
+      "titleZh": "诊断 Agent 生成代码中的状态有效性",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05893",
+        "pdf": "https://arxiv.org/pdf/2612.05893"
+      }
+    },
+    {
+      "id": "2612.05890",
+      "title": "How Much of a Weight-Space Edit's Gain Does an Inference Configuration Recover? A Preregistered Check on Qwen3.5-0.8B",
+      "titleZh": "权重空间编辑的收益有多少能被推理配置追回？对 Qwen3.5-0.8B 的预注册检验",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05890",
+        "pdf": "https://arxiv.org/pdf/2612.05890"
+      }
+    },
+    {
+      "id": "2612.05882",
+      "title": "Who Stole My Gravity? Probing Frontier Models Beyond Conventional Play",
+      "titleZh": "谁偷走了我的重力？超越常规游玩评测探测前沿模型",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05882",
+        "pdf": "https://arxiv.org/pdf/2612.05882"
+      }
+    },
+    {
+      "id": "2612.05844",
+      "title": "Efficient Online Robotic Reinforcement Learning with Explicit Manifold Alignment",
+      "titleZh": "基于显式流形对齐的高效在线机器人强化学习",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05844",
+        "pdf": "https://arxiv.org/pdf/2612.05844"
+      }
+    },
+    {
+      "id": "2612.05711",
+      "title": "Remove, Compensate, Fold or Factorize? Benchmarking FFN Neuron Pruning in LLMs",
+      "titleZh": "移除、补偿、折叠还是分解？LLM 中 FFN 神经元剪枝的基准测试",
+      "score": 7,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05711",
+        "pdf": "https://arxiv.org/pdf/2612.05711"
+      }
+    },
+    {
+      "id": "2612.05682",
+      "title": "Same Request, Another Script, Opposite Verdicts: LLM Safety Judges on Script-Swapped Jailbreaks",
+      "titleZh": "同一请求，换一种文字，结论相反：LLM 安全评审对书写系统替换越狱的判定",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05682",
+        "pdf": "https://arxiv.org/pdf/2612.05682"
+      }
+    },
+    {
+      "id": "2612.05672",
+      "title": "Beyond the Drafting Boundary: Bi-Grained Self-Speculative Decoding via Verifier-Aligned Draft Subnets",
+      "titleZh": "超越草稿边界：经验证器对齐的草稿子网络实现的双粒度自推测解码",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05672",
+        "pdf": "https://arxiv.org/pdf/2612.05672"
+      }
+    },
+    {
+      "id": "2612.05414",
+      "title": "Ontology-RAG: Zero-LLM-Index Subject-Document Ontologies and Receiver-Typed VirtualSet Traversal for Multi-Hop Reasoning",
+      "titleZh": "Ontology-RAG：零 LLM 索引的主体—文档本体与接收者类型化 VirtualSet 遍历用于多跳推理",
+      "score": 7,
+      "primaryCategory": "cs.IR",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05414",
+        "pdf": "https://arxiv.org/pdf/2612.05414"
+      }
+    },
+    {
+      "id": "2612.05380",
+      "title": "EchoMem: Evaluating Implicit Associations in Long-Term Conversational Assistants",
+      "titleZh": "EchoMem：评估长期对话助手中的隐式关联",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05380",
+        "pdf": "https://arxiv.org/pdf/2612.05380"
+      }
+    },
+    {
+      "id": "2612.05236",
+      "title": "Risk-Aware Decision-Making in LLM Agents: Evaluating Abstention, Verification, and Evidence Freshness",
+      "titleZh": "LLM Agent 中的风险感知决策:评估弃答、验证与证据时效性",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05236",
+        "pdf": "https://arxiv.org/pdf/2612.05236"
+      }
+    },
+    {
+      "id": "2612.05200",
+      "title": "SLED-LoRA: Streaming LoRA Expert Discovery for Metadata-Free Continual Adaptation of Large Language Models",
+      "titleZh": "SLED-LoRA：流式 LoRA 专家发现，面向大语言模型的无元数据持续适应",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05200",
+        "pdf": "https://arxiv.org/pdf/2612.05200"
+      }
+    },
+    {
+      "id": "2612.05107",
+      "title": "HandoffSelect: External Skill Retrieval and World-Model-Guided Selection for Robotic Manipulation",
+      "titleZh": "HandoffSelect：外部技能检索与世界模型引导的机器人操作技能选择",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05107",
+        "pdf": "https://arxiv.org/pdf/2612.05107"
+      }
+    },
+    {
+      "id": "2612.05074",
+      "title": "TraceWitness: Evidence-Grounded Evaluation of Chain-of-Thought Reconstructions",
+      "titleZh": "TraceWitness:基于证据的思维链重建评估",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05074",
+        "pdf": "https://arxiv.org/pdf/2612.05074"
+      }
+    },
+    {
+      "id": "2612.05071",
+      "title": "Are They Really Multi-Agent? Architectures, Claims, and Containers in LangGraph Systems",
+      "titleZh": "它们真的是多智能体吗？LangGraph 系统中的架构、宣称与容器",
+      "score": 7,
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05071",
+        "pdf": "https://arxiv.org/pdf/2612.05071"
+      }
+    },
+    {
+      "id": "2612.05046",
+      "title": "Romanized Hindi Reveals a Model-Dependent Safety Asymmetry in Open-Weight Language Models",
+      "titleZh": "罗马化印地语揭示开源权重语言模型中依赖模型的安全不对称性",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05046",
+        "pdf": "https://arxiv.org/pdf/2612.05046"
+      }
+    },
+    {
+      "id": "2612.05023",
+      "title": "Learning Reusable Actions from Demonstrations via Sparse Coding",
+      "titleZh": "通过稀疏编码从示范中学习可复用动作",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05023",
+        "pdf": "https://arxiv.org/pdf/2612.05023"
+      }
+    },
+    {
+      "id": "2612.05012",
+      "title": "Beyond Refusal: Auditing Internal Representations After Safety Fine-Tuning in Romanized Hindi",
+      "titleZh": "超越拒绝：审计罗马化印地语安全微调后的内部表征",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05012",
+        "pdf": "https://arxiv.org/pdf/2612.05012"
+      }
+    },
+    {
+      "id": "2612.05007",
+      "title": "Semantic irreversibility: how language models learn the arrow of time from syntax to reasoning",
+      "titleZh": "语义不可逆性：语言模型如何从句法到推理习得时间之箭",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05007",
+        "pdf": "https://arxiv.org/pdf/2612.05007"
+      }
+    },
+    {
+      "id": "2612.04935",
+      "title": "PingParty: Real-Time Coordination of Embodied Agent Teams",
+      "titleZh": "PingParty：具身智能体团队的实时协同",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04935",
+        "pdf": "https://arxiv.org/pdf/2612.04935"
+      }
+    },
+    {
+      "id": "2612.04837",
+      "title": "A Token Rendering Perspective on Large Language Model Unlearning",
+      "titleZh": "从 token 渲染视角看大语言模型遗忘",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04837",
+        "pdf": "https://arxiv.org/pdf/2612.04837"
+      }
+    },
+    {
+      "id": "2612.04832",
+      "title": "Flow Once, Act Many: Towards Zero-Step Flow Policies for Robot Manipulation",
+      "titleZh": "一次流计算，多次动作:面向机器人操作的零步流策略",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04832",
+        "pdf": "https://arxiv.org/pdf/2612.04832"
+      }
+    },
+    {
+      "id": "2612.04824",
+      "title": "Causal Claim-to-Trust Graph: Calibrating Long-Horizon Trust from Claim-Level Failure Provenance",
+      "titleZh": "因果主张—信任图：从主张级失败溯源校准长程信任",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04824",
+        "pdf": "https://arxiv.org/pdf/2612.04824"
+      }
     }
   ],
+  "scores": {
+    "main": {
+      "2612.04756": 1,
+      "2612.04764": 4,
+      "2612.04768": 7.5,
+      "2612.04770": 2,
+      "2612.04775": 3,
+      "2612.04779": 2,
+      "2612.04785": 5,
+      "2612.04786": 2,
+      "2612.04799": 2,
+      "2612.04803": 5.5,
+      "2612.04820": 3,
+      "2612.04824": 7,
+      "2612.04831": 7.5,
+      "2612.04835": 3,
+      "2612.04837": 7,
+      "2612.04849": 6,
+      "2612.04850": 8,
+      "2612.04853": 5,
+      "2612.04866": 8,
+      "2612.04869": 8,
+      "2612.04873": 3,
+      "2612.04878": 3,
+      "2612.04880": 6.5,
+      "2612.04885": 5,
+      "2612.04890": 4,
+      "2612.04908": 2,
+      "2612.04912": 2,
+      "2612.04941": 6.5,
+      "2612.04942": 2,
+      "2612.04943": 3,
+      "2612.04967": 6,
+      "2612.04972": 4,
+      "2612.04974": 5,
+      "2612.04990": 5,
+      "2612.05001": 7.5,
+      "2612.05007": 7,
+      "2612.05012": 7,
+      "2612.05014": 2,
+      "2612.05032": 3,
+      "2612.05039": 3,
+      "2612.05046": 7,
+      "2612.05070": 6,
+      "2612.05071": 7,
+      "2612.05074": 7,
+      "2612.05078": 2,
+      "2612.05081": 3,
+      "2612.05082": 5,
+      "2612.05083": 7.5,
+      "2612.05089": 7.5,
+      "2612.05095": 3,
+      "2612.05106": 2,
+      "2612.05132": 5,
+      "2612.05134": 3,
+      "2612.05143": 5,
+      "2612.05144": 4,
+      "2612.05146": 2,
+      "2612.05152": 2,
+      "2612.05155": 6.5,
+      "2612.05159": 4,
+      "2612.05168": 1,
+      "2612.05173": 3,
+      "2612.05176": 6,
+      "2612.05179": 4,
+      "2612.05180": 5,
+      "2612.05185": 3,
+      "2612.05195": 5,
+      "2612.05197": 4,
+      "2612.05198": 2,
+      "2612.05200": 7,
+      "2612.05201": 2,
+      "2612.05204": 4,
+      "2612.05214": 2,
+      "2612.05231": 6,
+      "2612.05235": 6.5,
+      "2612.05236": 7,
+      "2612.05241": 2,
+      "2612.05245": 5,
+      "2612.05255": 3,
+      "2612.05267": 3,
+      "2612.05271": 7.5,
+      "2612.05275": 2,
+      "2612.05277": 5,
+      "2612.05279": 2,
+      "2612.05285": 2,
+      "2612.05290": 5,
+      "2612.05292": 2,
+      "2612.05306": 3,
+      "2612.05316": 1,
+      "2612.05348": 5,
+      "2612.05357": 2,
+      "2612.05359": 3,
+      "2612.05361": 2,
+      "2612.05369": 2,
+      "2612.05380": 7,
+      "2612.05382": 3,
+      "2612.05389": 2,
+      "2612.05399": 7.5,
+      "2612.05410": 5,
+      "2612.05414": 7,
+      "2612.05418": 7.5,
+      "2612.05422": 6.5,
+      "2612.05426": 3,
+      "2612.05434": 3,
+      "2612.05442": 3,
+      "2612.05443": 4,
+      "2612.05448": 2,
+      "2612.05459": 6.5,
+      "2612.05460": 4,
+      "2612.05476": 5,
+      "2612.05492": 5,
+      "2612.05500": 2,
+      "2612.05503": 2,
+      "2612.05505": 6.5,
+      "2612.05509": 4,
+      "2612.05516": 6.5,
+      "2612.05528": 2,
+      "2612.05529": 5,
+      "2612.05532": 3,
+      "2612.05535": 4,
+      "2612.05538": 3,
+      "2612.05542": 3,
+      "2612.05544": 4,
+      "2612.05554": 3,
+      "2612.05557": 4,
+      "2612.05567": 5,
+      "2612.05574": 5,
+      "2612.05591": 4,
+      "2612.05628": 5,
+      "2612.05633": 5,
+      "2612.05653": 2,
+      "2612.05659": 6,
+      "2612.05667": 5,
+      "2612.05668": 3,
+      "2612.05670": 5,
+      "2612.05672": 7,
+      "2612.05675": 5,
+      "2612.05680": 4,
+      "2612.05681": 2,
+      "2612.05682": 7,
+      "2612.05687": 6.5,
+      "2612.05696": 4,
+      "2612.05705": 5,
+      "2612.05711": 7,
+      "2612.05725": 5,
+      "2612.05728": 6,
+      "2612.05739": 3,
+      "2612.05764": 2,
+      "2612.05767": 2,
+      "2612.05769": 4,
+      "2612.05770": 2,
+      "2612.05772": 5,
+      "2612.05774": 4,
+      "2612.05780": 5,
+      "2612.05791": 4,
+      "2612.05792": 4,
+      "2612.05802": 4,
+      "2612.05816": 3,
+      "2612.05825": 4,
+      "2612.05828": 3,
+      "2612.05829": 2,
+      "2612.05830": 2,
+      "2612.05832": 5,
+      "2612.05834": 4,
+      "2612.05852": 2,
+      "2612.05870": 7.5,
+      "2612.05882": 7,
+      "2612.05890": 7,
+      "2612.05893": 7,
+      "2612.05912": 2,
+      "2612.05914": 4,
+      "2612.05919": 5,
+      "2612.05939": 7,
+      "2612.05946": 3,
+      "2612.05954": 5,
+      "2612.05958": 7,
+      "2612.05991": 5,
+      "2612.05996": 5,
+      "2612.06006": 7,
+      "2612.06014": 5,
+      "2612.06015": 7.5,
+      "2612.06025": 3,
+      "2612.06026": 3,
+      "2612.06029": 3,
+      "2612.06059": 2,
+      "2612.06063": 3,
+      "2612.06066": 5,
+      "2612.06067": 4,
+      "2612.06078": 6,
+      "2612.06081": 2,
+      "2612.06100": 2,
+      "2612.06141": 4,
+      "2612.06157": 5,
+      "2612.06172": 5,
+      "2612.06175": 2,
+      "2612.06178": 2,
+      "2612.06183": 5,
+      "2612.06186": 2,
+      "2612.06200": 4,
+      "2612.06206": 5,
+      "2612.06215": 3,
+      "2612.06223": 5,
+      "2612.06225": 3,
+      "2612.06231": 2,
+      "2612.06239": 2,
+      "2612.06243": 7,
+      "2612.06254": 5.5,
+      "2612.06258": 7.5,
+      "2612.06298": 3,
+      "2612.06303": 5,
+      "2612.06321": 6.5
+    },
+    "embodied": {
+      "2612.04783": 2,
+      "2612.04796": 5,
+      "2612.04817": 5.5,
+      "2612.04822": 3,
+      "2612.04832": 7,
+      "2612.04842": 4,
+      "2612.04854": 3,
+      "2612.04860": 3,
+      "2612.04879": 2,
+      "2612.04886": 8,
+      "2612.04896": 8,
+      "2612.04911": 8,
+      "2612.04919": 4,
+      "2612.04926": 7.5,
+      "2612.04935": 7,
+      "2612.04948": 5,
+      "2612.04953": 6,
+      "2612.04960": 2,
+      "2612.04979": 2,
+      "2612.04982": 4,
+      "2612.04995": 4,
+      "2612.05002": 8,
+      "2612.05022": 6.5,
+      "2612.05023": 7,
+      "2612.05026": 6,
+      "2612.05027": 6.5,
+      "2612.05069": 4,
+      "2612.05073": 2,
+      "2612.05098": 2,
+      "2612.05107": 7,
+      "2612.05117": 8,
+      "2612.05133": 8,
+      "2612.05148": 8,
+      "2612.05151": 8,
+      "2612.05163": 8,
+      "2612.05187": 4,
+      "2612.05191": 3,
+      "2612.05193": 2,
+      "2612.05206": 8,
+      "2612.05210": 8,
+      "2612.05215": 1,
+      "2612.05221": 7.5,
+      "2612.05230": 7.5,
+      "2612.05265": 5,
+      "2612.05268": 8,
+      "2612.05284": 8,
+      "2612.05294": 4,
+      "2612.05318": 4,
+      "2612.05331": 3,
+      "2612.05364": 2,
+      "2612.05378": 2,
+      "2612.05393": 2,
+      "2612.05398": 7.5,
+      "2612.05400": 2,
+      "2612.05478": 3,
+      "2612.05553": 8,
+      "2612.05625": 7.5,
+      "2612.05631": 6,
+      "2612.05635": 6,
+      "2612.05666": 3,
+      "2612.05699": 8,
+      "2612.05701": 8,
+      "2612.05720": 8,
+      "2612.05733": 8,
+      "2612.05736": 2,
+      "2612.05756": 3,
+      "2612.05803": 6,
+      "2612.05833": 8,
+      "2612.05836": 8,
+      "2612.05844": 7,
+      "2612.05857": 2,
+      "2612.05862": 3,
+      "2612.05971": 8,
+      "2612.06032": 2,
+      "2612.06035": 1,
+      "2612.06044": 5,
+      "2612.06050": 2,
+      "2612.06076": 8,
+      "2612.06079": 3,
+      "2612.06111": 2,
+      "2612.06153": 8,
+      "2612.06159": 4,
+      "2612.06185": 8,
+      "2612.06188": 2,
+      "2612.06199": 7.5,
+      "2612.06219": 5,
+      "2612.06236": 4,
+      "2612.06259": 5,
+      "2612.06272": 1,
+      "2612.06297": 6.5,
+      "2612.06306": 4,
+      "2612.06308": 7
+    }
+  },
   "pool": {
-    "main": 50,
-    "embodied": 10
+    "main": 260,
+    "embodied": 102
   }
 }
