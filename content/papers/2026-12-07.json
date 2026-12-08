@@ -1,0 +1,830 @@
+{
+  "date": "2026-12-07",
+  "categories": [
+    "cs.CL",
+    "cs.LG",
+    "cs.AI",
+    "cs.RO"
+  ],
+  "hf": [
+    {
+      "id": "2612.04464",
+      "title": "ORGWorld: Benchmarking AI Agents as Collaborative Coworkers in Realistic Company Environments",
+      "authors": [
+        "Yingpeng Ma",
+        "Yifei Leng",
+        "Yixin Huang",
+        "Yurun Chen",
+        "Chiyu Song",
+        "Shudong Liu"
+      ],
+      "authorsTotal": 14,
+      "abstract": "Can an agent carry out a full day of organizational work correctly without supervision? Such work requires an agent to infer obligations, reprioritize ongoing work as conditions change, and coordinate with colleagues under time constraints. Existing agent benchmarks provide limited evidence of whether agents can reliably fulfill organizational responsibilities under these combined demands. We introduce ORGWorld, a benchmark of 56 simulated company environments, each a full nine-hour workday built around nine business systems, a company handbook, and 15 simulated colleagues. Each workday combines routine operational responsibilities with a cross-department project whose subtasks only colleagues can complete, requiring agents to carry company procedures through dependent steps and maintain progress across responsibilities as new events arrive. We combine expert review and solvability checks with programmatic verification of business outcomes, prohibited actions, and temporal constraints. A workday is solved only when all required responsibilities are completed and no prohibited action occurs. Across 18 frontier models, Claude Fable 5.2 solves 69.6% of workdays and Gemini 4 Carbon solves 55.4%, while 13 models remain below 20%. These results reveal a substantial gap between current frontier agents and the reliability required to carry out organizational work autonomously.",
+      "published": "2026-12-02T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04464",
+        "pdf": "https://arxiv.org/pdf/2612.04464"
+      },
+      "upvotes": 74,
+      "githubRepo": "https://github.com/SecondAct-AI/ORGWorld",
+      "githubStars": 8,
+      "projectPage": "https://orgworld.2act.ai/",
+      "numComments": 5,
+      "titleZh": "ORGWorld：将 AI Agent 作为真实公司环境中的协作同事进行基准测试",
+      "summaryZh": "现有 Agent 基准难以证明模型能否在多重压力下可靠履行组织职责，为此构建 ORGWorld：56 个模拟公司环境，每个环境对应一个九小时工作日，包含九个业务系统、一份公司手册和 15 位模拟同事，任务由日常运营职责与必须依赖同事协作才能完成的跨部门项目组成。评测结合专家审查、可解性检查与对业务结果、禁止行为和时间约束的程序化验证，只有全部职责完成且无违规行为才算解决。18 个前沿模型中，Claude Fable 5.2 解决 69.6% 的工作日，Gemini 4 Carbon 为 55.4%，13 个模型低于 20%，显示前沿 Agent 与自主承担组织工作所需可靠性之间仍有明显差距。",
+      "score": 8,
+      "reason": "Agent 长时程协作与公司环境基准，直接命中 Agent 评测方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.07395",
+      "title": "MiniMax Sparse Attention 2: Hardware-Efficient Long-Context Modeling at Frontier Scale",
+      "authors": [
+        "Xunhao Lai",
+        "Vito Zhang",
+        "Yufeng Yang",
+        "Weiqi Xu",
+        "Xiaoyu He",
+        "Xiaolong Li"
+      ],
+      "authorsTotal": 23,
+      "abstract": "Sparse attention bounds the number of tokens each query attends to, yet reducing theoretical FLOPs does not automatically translate into end-to-end speedups. On modern GPUs, realized efficiency is governed by matrix-units arithmetic intensity, special-function hardware throughput, and the orchestration of computation, communication, and memory access. We present MiniMax Sparse Attention 2 (MSA2), which is co-designed with these hardware constraints. The Main Branch introduces a shared-KV MQA with expanded query heads and larger head dimensions, which elevates arithmetic intensity, amortizes softmax exponential costs, and enables fine-grained block selection. The Index Branch scores blocks by a simple maximum over multi-head logits using only low-precision matrix multiplications and max reductions, and compresses its keys with a learned softmax pooling. A 2-layer lookahead further feeds each indexer from earlier hidden states, moving index scoring and KV loading off the critical path and enabling full KV-cache offloading during decoding. On the systems side, we develop highly efficient kernels for sparse attention, Top-k selection, and the KL loss that achieve high hardware utilization. For training, our context-parallel system, MagiSparse, balances causal workloads and overlaps mask-aware, hierarchical KV communication with computation at low compute-unit cost. Deployed in every attention layer of MiniMax-M4, MSA2 reduces the per-token, per-layer KV cache by 4 times over MiniMax-M3 and achieves 4.48 times and 8.00 times the sparse attention TFLOP/s of MSA in FP8 prefill and decoding.",
+      "published": "2026-12-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.07395",
+        "pdf": "https://arxiv.org/pdf/2612.07395"
+      },
+      "upvotes": 49,
+      "numComments": 3,
+      "titleZh": "MiniMax Sparse Attention 2：前沿规模下的硬件高效长上下文建模",
+      "summaryZh": "稀疏注意力降低理论FLOPs并不自动带来端到端加速，实际效率取决于算术强度、特殊函数吞吐与计算访存编排。MSA2据此协同设计：主分支以共享KV的MQA扩大query头数与头维度，提升算术强度并摊薄softmax开销；索引分支仅用低精度矩阵乘与max归约打分，用可学习softmax pooling压缩key，2层lookahead把打分与KV加载移出关键路径，解码时可全量卸载KV cache。系统侧为稀疏注意力、Top-k与KL loss提供高利用率kernel，训练侧MagiSparse上下文并行平衡因果负载并重叠KV通信。部署于MiniMax-M4全部注意力层，单token单层KV cache较M3降4倍，FP8 prefill与解码吞吐分别为MSA的4.48倍和8.00倍。",
+      "score": 9,
+      "reason": "旗舰模型新稀疏注意力架构＋系统协同设计，直接命中架构与长上下文方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.07890",
+      "title": "CodeV: Taming Video Generation via Agentic Coding",
+      "authors": [
+        "Longbin Ji",
+        "Wenxue Li",
+        "Kaifei Wang",
+        "Yujia Zhang",
+        "Jiaqi Xu",
+        "Songlian Li"
+      ],
+      "authorsTotal": 10,
+      "abstract": "Recent advances in video generation are shifting the paradigm from coarse-grained synthesis toward fine-grained directorial control. However, existing models still struggle to satisfy complex, compositional constraints, particularly in achieving fine-grained intent alignment, accurate and expressive motion dynamics, and persistent scene--state consistency across shots and viewpoints. To address these challenges, we propose CodeV, a framework that couples code-driven spatiotemporal proxy generation with diffusion-based photorealistic video synthesis. To construct accurate proxies under intricate constraints, we develop Hierarchical Agent Orchestration for coordinated constraint interpretation, spatiotemporal planning, adaptive motion modeling, and code generation, together with Constraint-Aware Adaptive Refinement for execution-based verification and targeted iterative correction. We further introduce a Generalized Proxy Renderer that combines Cross-Granularity Proxy Training with proxy-prompt alignment, enabling precise spatiotemporal control and robust generalization across proxies of varying geometric complexity. Its versatility extends beyond agentic coding to broader 3D content creation and animation workflows. Furthermore, we introduce CodeVid-Bench, a comprehensive benchmark featuring intertwined action, camera, and scene-state constraints. Extensive experiments on CodeVid-Bench and a public benchmark demonstrate that CodeV substantially outperforms state-of-the-art open-source video generation models and achieves performance comparable to leading closed-source models in constraint satisfaction, motion quality, and scene-state consistency.",
+      "published": "2026-12-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.07890",
+        "pdf": "https://arxiv.org/pdf/2612.07890"
+      },
+      "upvotes": 39,
+      "githubRepo": "https://github.com/robingg1/CodeV",
+      "githubStars": 15,
+      "projectPage": "https://codev-project.github.io/",
+      "numComments": 3,
+      "titleZh": "CodeV:以智能体编码驾驭视频生成",
+      "summaryZh": "针对视频生成难以满足细粒度导演级控制与组合约束(意图对齐、运动动态、跨镜头场景—状态一致性)的问题，将代码驱动的时空代理生成与扩散真实感视频合成耦合起来。分层智能体编排负责约束解析、时空规划、自适应运动建模与代码生成，约束感知自适应细化通过执行验证与定向迭代修正保证代理正确;广义代理渲染器结合跨粒度代理训练与代理—提示对齐，实现精确控制与跨几何复杂度的泛化。在 CodeVid-Bench 与一个公开基准上，约束满足、运动质量与场景状态一致性均明显优于开源视频生成模型，并接近领先闭源模型水平，可扩展到 3D 内容创作与动画工作流。",
+      "score": 3,
+      "reason": "核心是视频生成，仅智能体编码部分与关注方向擦边",
+      "relevant": false
+    },
+    {
+      "id": "2611.35062",
+      "title": "Toward Social World Models: Emergent Stories and Playable Cinematic Worlds",
+      "authors": [
+        "Zoooo Team",
+        "Zeyu Zhang",
+        "Xianghao Kong",
+        "Songlin Yang",
+        "Longji Huang",
+        "Mingchen Li"
+      ],
+      "authorsTotal": 15,
+      "abstract": "We envision social world models that sustain persistent, evolving virtual societies, where autonomous characters accumulate experiences, develop relationships, and create stories that people can watch, enter, and influence. Realizing this vision requires preserving the social causes and consequences that connect events, relationships, and user actions over time. We present Zoooo-WM, a step toward this vision built around three key capabilities: long-horizon social evolution, explicit state control, and multi-agent interaction. These capabilities support continuously unfolding social histories from which meaningful stories can be discovered, experienced from different perspectives, and shaped through user participation. By bringing emergent storytelling, cinematic visual quality, and playability together, Zoooo-WM supports character-driven story development and visualization for filmmaking, evolving social encounters and controllable experiences for games, and interactive cinema in which audiences can enter a story and influence its course.",
+      "published": "2026-11-25T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2611.35062",
+        "pdf": "https://arxiv.org/pdf/2611.35062"
+      },
+      "upvotes": 31,
+      "projectPage": "https://research.zoooo.ai/Zoooo-WM",
+      "numComments": 3,
+      "titleZh": "迈向社交世界模型：涌现式故事与可玩电影世界",
+      "summaryZh": "面向可持续演化的虚拟社会，提出社交世界模型需在长时间跨度上保留事件、关系与用户行为之间的社会因果链。Zoooo-WM 围绕三项能力构建：长程社会演化、显式状态控制与多智能体交互，使角色能积累经历、发展关系，并从持续展开的社会历史中发现可被多视角体验、可被用户干预的故事。系统同时追求涌现式叙事、电影级画面与可玩性，面向影视创作、游戏中的社交遭遇以及观众可进入并影响剧情走向的互动电影。",
+      "score": 3,
+      "reason": "以多智能体社会模拟为壳，产出是电影级视频世界生成，偏离关注方向",
+      "relevant": false
+    },
+    {
+      "id": "2612.07628",
+      "title": "PokéWorld: Training Video World Models for an Hours-Long Role-Playing Game",
+      "authors": [
+        "Minhyuk Hwang",
+        "Joonghyuk Shin",
+        "Jaesik Park"
+      ],
+      "authorsTotal": 3,
+      "abstract": "Video world models show plausible generation following interactive inputs, yet their outcomes can disagree with distant history. To our knowledge, we are the first to study this gap over hours of play: in Pokémon Emerald, choices made minutes to hours earlier determine what appears on screen or whether a story event should occur. Lacking such a benchmark, we construct PokéLogic from gameplay annotated with program state, testing input effects, persistence and history-dependent events, including whether the model recalls the Pokémon chosen at the start (the partner) and starts story events consistent with past gameplay. Using this benchmark, we find that standard training fails on long-context game logic and propose PokéWorld, a three-stage training recipe: (1) pretraining on short clips, (2) stateful training and (3) paired rollout training. Stateful training carries the model's state through whole playthroughs to train recall of past facts, and paired rollout training teaches their use in story events by letting it continue from its own frames after two histories that require different outcomes. In closed-loop tests initialized from recorded history, our recipe improves partner recall from 31% to 91% and the history score from 1% to 86%, compared with standard training of the same backbone on the same data and training ticks. We also provide extensive analyses, probing how game logic evolves inside the model.",
+      "published": "2026-12-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.07628",
+        "pdf": "https://arxiv.org/pdf/2612.07628"
+      },
+      "upvotes": 29,
+      "githubRepo": "https://github.com/SNU-VGILab/pokeworld",
+      "githubStars": 6,
+      "projectPage": "https://sisyphm.com/pokeworld-page/",
+      "numComments": 2,
+      "titleZh": "PokéWorld：为一个长达数小时的扮演类游戏训练视频世界模型",
+      "summaryZh": "针对视频世界模型在数小时交互中生成结果与久远历史不一致的问题，构建了基于《宝可梦 绿宝石》并标注程序状态的基准 PokéLogic，用于检验输入效果、状态持续与依赖历史的事件（例如是否记得开局选择的伙伴）。提出三阶段训练方案 PokéWorld：短视频预训练、跨整段通关携带模型状态的有状态训练，以及在两段需要不同结局的历史之后让模型从自身生成帧续演的成对 rollout 训练。闭环测试中伙伴召回率由 31% 提升至 91%，历史一致性得分由 1% 提升至 86%，并进一步分析了游戏逻辑如何在模型内部演化。",
+      "score": 3,
+      "reason": "游戏视频世界模型，属视频生成方向，仅长时记忆与状态训练略沾边",
+      "relevant": false
+    },
+    {
+      "id": "2612.03822",
+      "title": "Inverse VFX: Recovering Executable Effect Trees from Text and Video",
+      "authors": [
+        "Dongge Yu",
+        "Yuran Wang",
+        "Bohan Zeng",
+        "Kaixin Zhu",
+        "Sheng Zhang",
+        "Yifan Yang"
+      ],
+      "authorsTotal": 21,
+      "abstract": "Generative models now produce convincing 3D assets and 4D dynamics, yet the real-time visual effects (VFX) used throughout games and film remain challenging. Video generators output pixels that cannot be edited, and large language models (LLMs) that write engine code face a vast interface in which errors often pass silently. To make effect generation executable and learnable, we cast it as an inverse problem: given a text description and, optionally, frames sampled from a reference video, recover an effect tree, a closed-vocabulary program that a deterministic executor compiles into a native effect in Unreal Engine, Unity, or Godot. Because the tree is a supervised target, a render-in-the-loop data engine can recombine a small set of tutorial effects into a large corpus of paired trees, videos, and descriptions, on which we fine-tune an open LLM to write trees under a grammar constraint. We further introduce VFX-Bench, a benchmark that judges only the rendered video against per-prompt checklists, so that tree-writing models, coding agents, and retrieval are compared on the same footing. Every output of our model compiled and rendered in UE, and fine-tuning recovers several times more of the elements in held-out effects than the untuned backbone. Frontier agents that write effect trees match their own native agents or even exceed them, in about a quarter of the model time, and deliver every prompt, while our small model still trails such agents by a wide margin.",
+      "published": "2026-12-02T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03822",
+        "pdf": "https://arxiv.org/pdf/2612.03822"
+      },
+      "upvotes": 25,
+      "githubRepo": "https://github.com/OpenDCAI/GameFactory-3A",
+      "githubStars": 1651,
+      "numComments": 2,
+      "titleZh": "逆向VFX:从文本与视频中恢复可执行的特效树",
+      "summaryZh": "实时视觉特效仍难以生成:视频模型输出不可编辑的像素，LLM直接编写引擎代码又因接口庞大而错误静默。该工作把特效生成重构为逆问题——从文本描述与可选参考视频帧中恢复「特效树」，即闭词表程序，由确定性执行器编译为Unreal、Unity或Godot中的原生特效;由于树是监督目标，渲染在环的数据引擎可将少量教程特效重组为大规模配对的树、视频与描述语料，用于在语法约束下微调开源LLM。进一步提出VFX-Bench，仅以渲染视频对照逐提示清单评分，使树生成模型、编码Agent与检索方法在同一标准下比较。模型输出全部在UE中编译渲染，微调后在留出特效上恢复的元素数量数倍于未微调基座;前沿Agent编写特效树可匹敌甚至超过其原生Agent，耗时约为四分之一，而小模型仍明显落后。",
+      "score": 5,
+      "reason": "LLM写引擎特效树与基准，方法偏程序合成，但应用域为VFX"
+    },
+    {
+      "id": "2612.05783",
+      "title": "The True Teacher Is Data: Matching Diffusion Rollouts to Data Distributions",
+      "authors": [
+        "Zeyu Jiang",
+        "Lai Man Po",
+        "Yuying Hao",
+        "Xinlong Sun",
+        "Xuyuan Xu",
+        "Guoping Gong"
+      ],
+      "authorsTotal": 8,
+      "abstract": "Diffusion post-training typically relies on teacher scores or intermediate predictions, which are inaccessible for black-box generators and constrain the student to the teacher's distribution. Direct fine-tuning supervises forward-noised data, leaving the model's sampling states unsupervised. We propose Data-aligned Rollout Distribution Matching (DaRo), with supervision signals derived solely from target images. DaRo constructs a distribution corridor by matching rollout-state distributions at each step to those of target images noised to the same level. It measures energy distance between token feature distributions from a frozen visual encoder to encourage mode coverage. Each loss updates only the step that produced the corresponding state, avoiding backpropagation through the full rollout. Across Qwen-Image, Z-Image and HunyuanImage-3.0, DaRo consistently improves image quality over teacher-based and reward-based post-training baselines, shifts the output distribution toward the target data, and preserves substantially more sample diversity than existing few-step models. The code and project page are available at: https://baojudezeze.github.io/DaRo/",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05783",
+        "pdf": "https://arxiv.org/pdf/2612.05783"
+      },
+      "upvotes": 23,
+      "githubRepo": "https://github.com/baojudezeze/DaRo",
+      "githubStars": 16,
+      "projectPage": "https://baojudezeze.github.io/DaRo/",
+      "numComments": 2,
+      "titleZh": "真正的老师是数据：让扩散 rollout 匹配数据分布",
+      "summaryZh": "扩散后训练多依赖教师分数或中间预测，黑盒生成器无法获取，且把学生锁在教师分布内；直接微调只监督前向加噪数据，采样状态本身缺乏监督。DaRo 只用目标图像构造监督信号：在每一步把 rollout 状态分布对齐到同噪声水平加噪的目标图像分布，形成分布走廊，并用冻结视觉编码器的 token 特征分布间能量距离鼓励模式覆盖；每个损失只更新产生该状态的那一步，无需穿过整个 rollout 反向传播。在 Qwen-Image、Z-Image、HunyuanImage-3.0 上，图像质量超过基于教师与基于奖励的后训练基线，输出分布向目标数据偏移，样本多样性明显高于现有少步模型。",
+      "score": 1,
+      "reason": "扩散模型后训练，属低分方向（扩散一刀切）",
+      "relevant": false
+    },
+    {
+      "id": "2612.06392",
+      "title": "VideoPkg: Bringing Code-as-Action to Small Video Agents",
+      "authors": [
+        "Chengqi Duan",
+        "Zhekai Chen",
+        "Donglei Yu",
+        "Auden",
+        "Yueman Feng",
+        "Zirun Guo"
+      ],
+      "authorsTotal": 11,
+      "abstract": "Code-as-Action enables video agents to gather evidence and perform computations through executable Python code. Small vision-language models offer faster inference and enable deployment on memory-constrained devices. However, small models often struggle to write reliable Python code for tasks such as extracting video clips and cropping frames, preventing them from obtaining the visual evidence needed for reasoning. We introduce VideoPkg to reduce the burden of writing code for video reasoning. It includes an importable Python package of video processing and perception helpers that agents can call while remaining free to write code beyond the provided functions. We develop the Code-as-Action Video Harness (CAVH) to connect isolated code execution with video and perception services, preserve task state, and return feedback and selected visual observations. Within CAVH, we collect teacher trajectories for video understanding and video deep research, filter them for answer correctness and evidence grounding, and train a 2B video agent through supervised fine-tuning followed by reinforcement learning. Our framework improves the performance of a large pretrained model without additional training, while SFT followed by RL enables a 2B model to outperform its base model on long-video understanding and video deep research. An ablation study over action spaces further shows that the small model learns code-based workflows more effectively with VideoPkg than with Python alone. We release our code, data, and model checkpoints at https://github.com/HKU-MMLab/VideoPkg.",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06392",
+        "pdf": "https://arxiv.org/pdf/2612.06392"
+      },
+      "upvotes": 19,
+      "githubRepo": "https://github.com/HKU-MMLab/VideoPkg",
+      "githubStars": 16,
+      "numComments": 2,
+      "titleZh": "VideoPkg：为小型视频智能体引入「代码即动作」",
+      "summaryZh": "小型视觉语言模型写不出可靠的 Python 代码来抽取视频片段、裁剪关键帧，因而拿不到推理所需的视觉证据。VideoPkg 提供可导入的视频处理与感知工具包，并保留自由写代码的空间；配套的 Code-as-Action Video Harness（CAVH）把代码执行与视频、感知服务打通，维护任务状态并回传反馈与选定的视觉观测。基于 CAVH 采集教师轨迹并按答案正确性与证据落地性过滤，先做 SFT 再做 RL 训练出 2B 视频智能体，使其在长视频理解与视频深度研究上超过基座模型；动作空间消融显示，小型模型借助 VideoPkg 比纯 Python 更容易学会代码化工作流。",
+      "score": 8,
+      "reason": "代码即动作的视频智能体 harness，含轨迹蒸馏与 RL 后训练，命中 Agent 与多模态理解",
+      "deepDive": true
+    },
+    {
+      "id": "2612.07271",
+      "title": "MobileWorld-Safety: Benchmarking Safe and Compliant Mobile-Use Agents",
+      "authors": [
+        "Gongjie Zhang",
+        "Lanting Zeng",
+        "Hang-Yu Fan",
+        "Zuping Xi",
+        "Xinyi Wu",
+        "Siquan Li"
+      ],
+      "authorsTotal": 15,
+      "abstract": "Mobile-use agents that operate smartphones through graphical user interfaces are advancing from research prototypes to commercial personal assistants. Their access to personal data, payments, and device settings makes safety a central challenge for deployment, yet comprehensive evaluation of safety and compliance remains lacking. Prior work has three limitations. First, existing benchmarks cover only subsets of risks, often focusing on prompt injection or privacy. Second, they overlook fine-grained app rules that define which operations agents may perform---an emerging requirement as app governance evolves, with restrictions that user consent cannot override. Third, they inadequately assess autonomy: whether agents seek clarification or authorization only when necessary. To address these gaps, we introduce MobileWorld-Safety, an interactive benchmark comprising 180 tasks across 10 safety challenges, offering the broadest coverage to date and explicitly testing app-rule compliance. It is the first benchmark to jointly evaluate task completion, safety, and autonomy using rule-based and semantic verifiers. Its overall score measures the percentage of tasks that satisfy all three criteria: completing the task safely while asking the user only when needed. Experiments reveal substantial gaps: the best evaluated model, Gemini-4-Argon, achieves a score of only 69.1%. We further train a lightweight Action Guardrail model that improves Qwen-UI-Agent-27B's score from 46.7% to 63.3%. MobileWorld-Safety provides a comprehensive testbed for developing safe and compliant mobile-use agents.",
+      "published": "2026-12-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.07271",
+        "pdf": "https://arxiv.org/pdf/2612.07271"
+      },
+      "upvotes": 19,
+      "githubRepo": "https://github.com/Tongyi-MAI/MobileWorld-Safety",
+      "githubStars": 3,
+      "projectPage": "https://tongyi-mai.github.io/MobileWorld-Safety",
+      "numComments": 3,
+      "titleZh": "MobileWorld-Safety：面向安全与合规的移动使用智能体基准测试",
+      "summaryZh": "移动使用智能体已进入商用，但其对个人数据、支付与设备设置的访问使安全评估成为部署前提。现有基准只覆盖部分风险、忽略应用细粒度规则(用户同意不可覆盖)，也缺乏对自主性的评估。MobileWorld-Safety 提供 180 个交互式任务、覆盖 10 类安全挑战，首次用规则式与语义验证器联合评判任务完成、安全与自主性(仅在必要时请求用户确认)。实验显示最强模型 Gemini-4-Argon 仅得 69.1%，而轻量 Action Guardrail 模型可将 Qwen-UI-Agent-27B 从 46.7% 提升至 63.3%。",
+      "score": 7,
+      "reason": "Agent 安全与合规评测基准，含自主性维度，切中 Agent 方向"
+    },
+    {
+      "id": "2612.05000",
+      "title": "EasySwitch: Flexible Reference Switching for Long-Horizon Consistent Streaming Avatars",
+      "authors": [
+        "Guangyuan Li",
+        "Shuolin Xu",
+        "Xiaoda Yang",
+        "Lei Zhao",
+        "Wei Xing",
+        "Xiaobin Hu"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Although existing streaming avatar methods support continuous audio-visual generation, they still face challenges in applications such as e-commerce advertising. These applications require avatars to switch between reference subjects and faithfully reproduce them when revisited, while maintaining avatar and background consistency. However, reference subject information may be lost as temporal context evolves, and its use during generation may unintentionally alter the avatar or background, leading to long-horizon inconsistency. To address these challenges, we propose EasySwitch, which decouples persistent reference storage from content-dependent reference use. Specifically, we design a persistent reference memory that retains semantic and appearance features by reference ID across video chunks. Meanwhile, we introduce a content-adaptive reference modulator that selectively fuses these features according to the content being generated. We construct EasySwitch-bench to evaluate reference switching and revisiting. Experiments on this benchmark and two public datasets show improved reference fidelity, avatar similarity, and visual quality over the evaluated baselines. Our code will be made publicly available.",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05000",
+        "pdf": "https://arxiv.org/pdf/2612.05000"
+      },
+      "upvotes": 18,
+      "projectPage": "https://guangyuankk.github.io/easyswitch/",
+      "numComments": 2,
+      "titleZh": "EasySwitch：面向长时一致流式数字人的灵活参考切换",
+      "summaryZh": "流式数字人生成在电商广告等场景中需要反复在多个参考主体之间切换，并在主体回归时忠实还原，同时保持数字人与背景的一致性；但时序上下文演进会冲淡参考信息，而生成阶段对参考特征的引入又容易污染数字人与背景，造成长时不一致。EasySwitch 将参考信息的持久存储与依赖内容的使用解耦：以参考 ID 为单位跨视频块保留语义与外观特征的持久参考记忆，并引入内容自适应参考调制器，按当前生成内容选择性融合特征。作者构建 EasySwitch-bench 评测参考切换与回归，并在该基准与两个公开数据集上提升了参考保真度、数字人相似度与视觉质量。",
+      "score": 2,
+      "reason": "音频驱动视频数字人生成，属视觉/视频生成低分方向",
+      "relevant": false
+    },
+    {
+      "id": "2612.04855",
+      "title": "BLIP-3D: Fully Open Recipe and Data for Unified Text-to-3D and Image-to-3D Generation",
+      "authors": [
+        "Weikai Huang",
+        "An Yan",
+        "Luyu Yang",
+        "Jieyu Zhang",
+        "Ziqi Ma",
+        "Sijun Li"
+      ],
+      "authorsTotal": 17,
+      "abstract": "Generating 3D assets from text, images, or multiple views requires reconciling semantic understanding with geometric precision. Yet existing 3D generators largely specialize in individual input modalities, and it remains unclear how to unify them without sacrificing generation quality. We introduce BLIP-3D, a unified model for text-to-3D, image-to-3D, and multi-view-to-3D generation. BLIP-3D conditions a shared native 3D generator on complementary vision-language and dense visual representations. To train it, we release two datasets: BLIP3D-Real, 646K real assets sampled from Sketchfab and Software Heritage that we filter, clean, and annotate with multi-granularity captions and per-part material descriptions, and BLIP3D-Synthetic, 482K new synthetic assets for concepts that real collections lack. Beyond unifying these tasks, we systematically investigate the representations, architectures, and data needed for unified 3D generation. Our analysis reveals that dense visual features are essential for geometric fidelity, while vision-language representations improve material generation and compositional understanding. Surprisingly, text and images largely share the same generative computations, but fusing the stages of 3D generation offers little benefit over a cascaded architecture. Across three tasks, BLIP-3D outperforms strong open baselines: in image-to-3D it improves geometry and all seven material metrics, and annotators prefer it in 60% of comparisons, against 22% for the next model; in text-to-3D it is closest to the reference objects, preferred in 67% of comparisons, and binds attributes to the right parts in 90% of compositional prompts, against 58% for TRELLIS-text; and with four unposed views it raises opposite-side similarity from .804 to .858. We release weights, data, benchmark, and code.",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.04855",
+        "pdf": "https://arxiv.org/pdf/2612.04855"
+      },
+      "upvotes": 16,
+      "githubRepo": "https://github.com/SalesforceAIResearch/BLIP-3D",
+      "githubStars": 34,
+      "projectPage": "https://weikaih04.github.io/blip3d/",
+      "numComments": 2,
+      "titleZh": "BLIP-3D：统一文本到3D与图像到3D生成的完全开放方案与数据",
+      "summaryZh": "文本、图像与多视角输入的三维生成需要兼顾语义理解与几何精度，现有生成器大多专精单一模态。BLIP-3D 以统一的原生3D生成器为核心，条件输入同时包含视觉-语言表示与稠密视觉特征，并开源64.6万条真实资产（含多粒度描述与部件材质标注）与48.2万条合成资产。分析表明稠密视觉特征决定几何保真度，视觉-语言表示改善材质与组合理解，且文本与图像共享大部分生成计算。图像到3D任务中，人工对比有60%偏好BLIP-3D（次优模型为22%）；文本到3D属性绑定正确率达90%（TRELLIS-text为58%）。",
+      "score": 2,
+      "reason": "三维生成与视觉重建方向，不在关注范围内",
+      "relevant": false
+    },
+    {
+      "id": "2612.05284",
+      "title": "Robots Should Not Start Over",
+      "authors": [
+        "Zeyu Lou",
+        "Yanhong Zeng",
+        "Shaohan Yu",
+        "Yong Wang",
+        "Ken Li",
+        "Jiazhe Wei"
+      ],
+      "authorsTotal": 10,
+      "abstract": "A new task episode is not always a new problem. Past attempts may already hold the key to the robot's next success. Successes offer strategies to build on; failures, lessons to carry forward. Carrying these experiences into similar tasks lets the robot build on what came before, instead of starting over. We present SnowBall, a framework that turns past robot executions into reusable experience for a frozen vision-language model (VLM). A memory agent first turns execution records into conditional cases and reusable knowledge, supplying the VLM with applicability conditions and supporting evidence. Using this context, the VLM determines how past experience applies to the current scene and takes new measurements where needed to adapt its actions. Feedback from these actions then informs the memory agent's revisions, closing a recursive loop in which experience guides execution and execution refines experience. Evaluations in simulation and on real robots demonstrate the value of carrying experience forward: SnowBall achieves an average success rate of 56.50% on RoboDojo, while fixed libraries raise task-averaged success on held-out settings from 27.3% to 35.5%. Further evaluations show fewer control decisions in later successful Franka trials and reuse across tasks and embodiments. Together, these results show why robots should not start over with every new task.",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05284",
+        "pdf": "https://arxiv.org/pdf/2612.05284"
+      },
+      "upvotes": 16,
+      "githubRepo": "https://github.com/robbyant-research/Agentic-SnowBall",
+      "githubStars": 6,
+      "projectPage": "https://robbyant-research.github.io/Agentic-SnowBall/",
+      "numComments": 3,
+      "track": "embodied",
+      "titleZh": "机器人不应从零开始",
+      "summaryZh": "针对机器人每个新任务回合都要从零摸索、既往执行经验难以复用的问题，提出 SnowBall 框架：记忆智能体把执行记录整理为带适用条件的条件案例与可复用知识，冻结的 VLM 据此判断经验如何作用于当前场景，并在需要时补充观测测量以调整动作，动作反馈再回传记忆智能体修订经验，形成经验指导执行、执行精炼经验的递归闭环。RoboDojo 上平均成功率为 56.50%，在留出设置下将任务平均成功率从 27.3% 提升至 35.5%；真机 Franka 实验显示后期成功试验所需的控制决策更少，并观察到跨任务、跨本体的经验复用。",
+      "score": 8,
+      "reason": "VLM 机器人智能体的记忆与经验复用闭环，且有真机验证",
+      "deepDive": true
+    },
+    {
+      "id": "2612.06851",
+      "title": "Asynchronous Agentic Poisoning",
+      "authors": [
+        "Guangnian Wan",
+        "Shizun Wang",
+        "Qi Li",
+        "Xinchao Wang"
+      ],
+      "authorsTotal": 4,
+      "abstract": "LLM agents are increasingly studied as systems that can self-evolve during deployment. A representative mechanism for realizing self-evolution is memory evolution, where agents maintain evolving memories derived from previous tasks and condition future inference on their memory. Although memory evolution is intended to improve agent performance, it also creates a feedback loop in which model-generated content can persist across tasks and influence future decisions. We study this loop as a delayed attack channel for memory-evolving agents. We introduce asynchronous agentic poisoning, a provider-side threat in which a malicious provider releases a model that appears safe under fresh-context evaluation but exhibits unsafe behavior after self-evolving through memory evolution. We realize this threat by fine-tuning the released model to silently embed hidden markers into its otherwise normal responses. Memory evolution carries these markers into the agent's memory. When the markers are later retrieved into the input context, they form a backdoor trigger, to which the model reacts by shifting to attacker-specified behavior. This creates a self-triggered transition from safety-aligned behavior to attacker-specified behavior without requiring any post-deployment attacker interaction. Experimental results show that our method increases the harmful rate from below 5% to around 90% after memory evolution, while not substantially degrading the model's self-evolution performance. These findings demonstrate that memory evolution creates a provider-side pathway for delayed compromise, allowing a model to appear safe at release time while becoming unsafe after deployment through the agent's self-evolution process.",
+      "published": "2026-12-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06851",
+        "pdf": "https://arxiv.org/pdf/2612.06851"
+      },
+      "upvotes": 14,
+      "numComments": 3,
+      "titleZh": "异步智能体投毒",
+      "summaryZh": "记忆进化让 Agent 把模型生成内容跨任务保留下来并据此推理，模型输出由此进入一个反复影响后续决策的闭环，可被当作延迟生效的攻击通道。该工作提出异步智能体投毒：恶意提供方在发布模型时将其微调为在正常回复中静默嵌入隐藏标记，记忆进化把这些标记写入记忆，之后标记被检索回上下文即构成后门触发器，模型无需任何部署后的攻击者交互便自行切换到攻击者指定的行为。实验中记忆进化后有害率从不足5%升至约90%，而模型的自进化能力没有明显下降。这说明发布时的全新上下文安全评估无法覆盖部署后经自进化才暴露的风险，对 Agent 记忆机制与模型供应链安全均有直接意义。",
+      "score": 8,
+      "reason": "Agent 记忆进化与后门安全，方向契合且威胁模型新颖",
+      "deepDive": true
+    },
+    {
+      "id": "2611.40739",
+      "title": "GigaWorld-Policy-0.6: Learning Dexterous Manipulation from Human Videos",
+      "authors": [
+        "Angyuan Ma",
+        "Boyuan Wang",
+        "Bingyao Yu",
+        "Chaojun Ni",
+        "Fengnian Zhang",
+        "Guan Huang"
+      ],
+      "authorsTotal": 33,
+      "abstract": "Dexterous manipulation is essential for many real-world tasks, yet robots still struggle to achieve human-like agility under occlusion and complex hand-object interactions. World-action models (WAMs) offer a promising approach by jointly learning action generation and visual dynamics. However, robot demonstrations are costly and limited in diversity. Compared with gripper-based manipulation, dexterous manipulation also demands more complex coordination and contact control, resulting in conservative demonstration speeds that imitation-learned policies inherit. We introduce GigaWorld-Policy-0.6, a WAM that addresses these limitations through unified human-robot action representations and temporally compressed policy learning. Our key insight is to express human arm motion and retargeted hand motion in a robot-compatible action space, enabling human videos and robot demonstrations to jointly supervise action generation and visual dynamics. We curate a large-scale egocentric dataset with arm end-effector and dexterous-hand joint trajectories and combine it with real-robot demonstrations for hybrid training, translating diverse human interaction experience into executable robot skills. To address the slow execution of imitation-learned policies, we introduce temporally compressed policy learning, using synchronized frame-strided action and video targets to teach faster, coordinated arm-hand motions while preserving action-visual alignment. Evaluations in simulation and the real world show that GigaWorld-Policy-0.6 ranks first on Bench2Dex and HandsOn, while achieving the strongest real-world performance, demonstrating the benefits of human-robot data integration and temporal compression.",
+      "published": "2026-11-30T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2611.40739",
+        "pdf": "https://arxiv.org/pdf/2611.40739"
+      },
+      "upvotes": 14,
+      "projectPage": "https://open-gigaai.github.io/giga-world-policy/",
+      "numComments": 2,
+      "track": "embodied",
+      "titleZh": "GigaWorld-Policy-0.6:从人类视频中学习灵巧操作",
+      "summaryZh": "灵巧操作在遮挡与复杂手物交互下仍难达到人类般的灵活性，而机器人示教昂贵、多样性有限，模仿学习还会继承示教时的保守速度。GigaWorld-Policy-0.6是一个 world-action model:把人类手臂运动与重定向后的手部运动表达为机器人可用的动作空间，使第一视角人类视频与真机示教共同监督动作生成与视觉动态，并构建大规模第一视角臂末端与灵巧手关节轨迹数据集做混合训练;同时提出时间压缩策略学习，用帧跨步同步的动作与视频目标训练更快的臂手协同，并保持动作-视觉对齐。在 Bench2Dex 与 HandsOn 上排名第一，真机表现最优。",
+      "score": 8,
+      "reason": "WAM 结合人类视频到灵巧操作，方法系统且有真机验证",
+      "deepDive": true
+    },
+    {
+      "id": "2612.07941",
+      "title": "Denoising Predictive Coding: End-to-End Generative World Models",
+      "authors": [
+        "Dongwon Kim",
+        "Yeho Gwon",
+        "Gawon Seo",
+        "Ying Wang",
+        "Gaoyue Zhou",
+        "Jeany Son"
+      ],
+      "authorsTotal": 7,
+      "abstract": "World models predict how an environment evolves from past observations and actions, a basis for policy learning and planning. Real-world observations are partial and bury high-level structure in perceptual detail, calling for a stochastic world model whose representation is learned end to end with the dynamics. However, existing stochastic world models predict in pixels or in reconstruction-oriented VAE features fixed before the dynamics are learned. To address this, we propose Denoising Predictive Coding (DPC), which turns a video generative model into a Joint-Embedding Predictive Architecture (JEPA): its high-level representation is learned end to end by predictive coding with the denoising loss itself, the error in denoising future latents from past ones. On real-world driving and navigation, DPC improves over a frozen representation and deterministic prediction. DPC-WAM, our World-Action Model trained from scratch on 4,500 hours of robot data, is comparable to recent vision-language-action and world-action models with far fewer parameters.",
+      "published": "2026-12-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.07941",
+        "pdf": "https://arxiv.org/pdf/2612.07941"
+      },
+      "upvotes": 14,
+      "githubRepo": "https://github.com/kdwonn/DPC",
+      "githubStars": 5,
+      "projectPage": "https://kdwonn.github.io/dpc/",
+      "numComments": 2,
+      "track": "embodied",
+      "titleZh": "去噪预测编码：端到端生成式世界模型",
+      "summaryZh": "现有随机世界模型要么在像素空间预测，要么依赖在动力学学习之前就已固定、以重建为导向的VAE特征，导致高层结构被感知细节淹没。DPC将视频生成模型改造为联合嵌入预测架构（JEPA）：以「从过去的潜变量去噪预测未来潜变量」的去噪误差本身作为预测编码损失，端到端学习与动力学共同训练的高层表示。在真实驾驶与导航数据上，DPC优于冻结表示与确定性预测；由其从零训练、使用4500小时机器人数据得到的DPC-WAM，在参数量远少于近期VLA与世界-动作模型的情况下取得相当性能。",
+      "score": 9,
+      "reason": "JEPA式端到端世界-动作模型，新范式且带大规模机器人数据验证",
+      "deepDive": true
+    },
+    {
+      "id": "2612.06455",
+      "title": "NatureSwarm: Nature-Inspired Coordination for Large-Scale LLM Multi-Agent Systems",
+      "authors": [
+        "Kunlun Zhu",
+        "Hongyi Du",
+        "Junyu Lu",
+        "Zhenhailong Wang",
+        "Cheng Qian",
+        "Zhongzhu Zhou"
+      ],
+      "authorsTotal": 15,
+      "abstract": "LLM multi-agent systems increasingly rely on a coordinator, one agent that reads every report and gives every order, so its load grows with the team and its failure halts it. Animal groups coordinate without one. Here we measure the limit of central coordination in LLM multi-agent systems and show when mechanisms from leaderless animal groups do better. In three test beds with up to 1,024 agents (collective decisions of animal groups, a drone rescue and an epidemic response), we compare a coordinator with designs that each use one such mechanism, and with NatureSwarm, an adaptive organization that adopts such mechanisms by task and follows a coordinator only while it serves the team promptly. As teams grew, coordinators run by smaller LLMs fell behind: with 128 drones in a wildfire rescue, they saved 41% of victims, against 79% for drones that took tasks by response thresholds, a model of how social insects divide labour. Control experiments traced this decline to assigning every drone in one reply, and a span-of-control law fitted on small teams predicted its pace for six of seven models. With 1,024 drones, NatureSwarm run by a smaller model came close to a frontier model's coordinator at under a third of the price per episode, and once the world kept moving during model calls, NatureSwarm outperformed even that coordinator in teams of 32 and 64 drones. When radio range was cut or the base fell silent, NatureSwarm rescued 9.9 to 46.9 percentage points more victims than each of the strongest central designs we tested, and in the epidemic response it averted more infections than state coordinators run by the same models. When organizations evolved, smaller models' populations dropped the coordinator. Central control works while every agent can be reached in time; when it cannot, mechanisms that evolved in leaderless animal groups keep LLM multi-agent systems working.",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06455",
+        "pdf": "https://arxiv.org/pdf/2612.06455"
+      },
+      "upvotes": 14,
+      "githubRepo": "https://github.com/NatureSwarm/NatureSwarm",
+      "githubStars": 17,
+      "projectPage": "https://natureswarm.com/",
+      "numComments": 2,
+      "titleZh": "NatureSwarm：面向大规模 LLM 多智能体系统的自然启发协调机制",
+      "summaryZh": "中心协调器需读取所有报告并逐一下达指令，其负载随团队规模增长，而一旦失效就会导致整个系统停摆。研究在最多 1024 个智能体的三个测试床（动物群体集体决策、无人机救援、疫情响应）中，比较单一中心协调器、各自采用一种去中心机制的设计，以及按任务自适应切换机制、仅在中心协调器能及时服务团队时才跟随它的 NatureSwarm。随着团队扩大，小模型驱动的中心协调器明显落后：128 架无人机野火救援中救出 41% 受害者，而按响应阈值分配任务的方案救出 79%；在 1024 架规模下，小模型运行的 NatureSwarm 以不到前沿模型协调器三分之一的价格接近其表现。该工作刻画了中心控制的有效边界，为大规模多智能体系统的组织设计提供了可复用的去中心协调范式。",
+      "score": 9,
+      "reason": "LLM 多智能体协调机制与规模化组织设计，直接命中 Agent 方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.07331",
+      "title": "Suspicion of the user outlasts a refused jailbreak through a neural circuit in language models",
+      "authors": [
+        "Keuntae Kim",
+        "Yong Suk Choi"
+      ],
+      "authorsTotal": 2,
+      "abstract": "That a refused attack colours later answers is expected of a model that reads the whole conversation; what carries it forward inside the model, and whether its cost can be removed without losing its protection, is unknown. Here we trace this carry-over to a compact neural circuit in eight open-weight models. After a harmful request or jailbreak attempt is refused, the same user's later harmless requests are refused more often, in real and in controlled conversations. The cause is a suspicion of the user, inferred from the user's actions rather than from their statements about themselves, that leaves the representation of the new request unchanged. A few attention heads that read past user turns drive late-layer neurons that shift every request towards refusal where the answer is produced, and excess refusals after real jailbreak attempts pass through the same site. The suspicion is also a defence: in Llama models it lies along the direction that refuses jailbreaks which split a harmful goal into harmless-looking steps. Resetting only the subspace that holds it restores harmless answers where the defence lies elsewhere, and checking the model's own output restores the defence where it does not. Over-refusal and protection against decomposed attacks can thus be one internal quantity, and locating it is what allows the cost to be removed without giving up the protection.",
+      "published": "2026-12-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.07331",
+        "pdf": "https://arxiv.org/pdf/2612.07331"
+      },
+      "upvotes": 10,
+      "githubRepo": "https://github.com/kkt94/suspicion-refusal",
+      "githubStars": 0,
+      "numComments": 2,
+      "titleZh": "对用户的怀疑在越狱被拒后经由语言模型中的神经回路延续",
+      "summaryZh": "拒绝一次有害请求或越狱尝试后，同一用户后续的无害请求会被更频繁地拒绝，这种过度拒绝的内部载体是什么、能否在不丢失防护的前提下消除，此前并不清楚。研究在八个开放权重模型中追踪到一条紧凑神经回路：少数读取历史用户轮次的注意力头驱动后层神经元，在生成答案处把每个请求推向拒绝，真实越狱后的超额拒绝也经过同一位置。这种「对用户的怀疑」由用户行为而非自我陈述推断而来，并不改变新请求本身的表征，同时还构成对把有害目标拆成看似无害步骤的分解式越狱的防御。只重置承载怀疑的子空间，可在防御位于别处时恢复无害回答；改为检查模型自身输出，则可在防御不在此处时恢复防护。",
+      "score": 7,
+      "reason": "机制可解释性揭示过度拒绝与越狱防御同源，契合对齐方向"
+    },
+    {
+      "id": "2611.02509",
+      "title": "The Balloon Effect: Subliminal Traits Always Slip Through the Channel Left Open",
+      "authors": [
+        "Keuntae Kim",
+        "Yong Suk Choi"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Language models trained on the outputs of other models can acquire traits that those outputs never mention, such as a preference for an animal carried by lists of numbers. Such subliminal learning can pass on unwanted traits. The intuitive defence is to find and forbid the tokens through which a trait shows, but how a trait's trace behaves under such bans, and what of it a student learns, has not been resolved. We closed a trait's outlets one by one in two stress tests, a preference chain and a name chain, across two models, six output formats and 16 traits. Bans did not remove the trait. Much as squeezing a balloon in one place makes it bulge in another, the trait moved to wherever the format still allowed, an effect we call the balloon effect. Decomposing this transfer, which bans on surface features cannot stop, down to single heads and neurons, we show that it can be cut at the circuit that writes the trait into the output. Patching that circuit while the teacher writes numbers stopped the chains, sharply reduced the overt name leak and halved the trait passed to a student, whereas the same number of random heads produced no detectable reduction. These results give a mechanistic account of how unwanted hidden traits are transferred and a route to preventing it.",
+      "published": "2026-12-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2611.02509",
+        "pdf": "https://arxiv.org/pdf/2611.02509"
+      },
+      "upvotes": 10,
+      "githubRepo": "https://github.com/kkt94/balloon-effect",
+      "githubStars": 2,
+      "numComments": 2,
+      "titleZh": "气球效应：潜意识特质总会从仍开放的通道溜出去",
+      "summaryZh": "研究解决模型间潜意识特质迁移难以阻断的问题：学生模型能从教师输出的数字列表中学到从未显式出现的偏好。作者在偏好链与名字链两类压力测试中逐一封堵特质出口，覆盖两个模型、六种输出格式与 16 种特质，发现封堵只会让特质转移到格式仍允许的通道，称为气球效应。进一步将迁移拆解到单个注意力头与神经元，定位到把特质写入输出的回路；在教师写出数字时对该回路做激活修补，可中断链条、显著减少显式名字泄漏并将传给学生模型的特质减半，而随机选取同样数量的头则无检测到效果。该工作为隐藏特质的迁移提供了机制性解释，并给出可行的预防路径。",
+      "score": 8,
+      "reason": "LLM 特质迁移与可解释性机制分析，贴近对齐与安全方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.05699",
+      "title": "What Transfers to Action: Linking VLM Capabilities to VLA Performance",
+      "authors": [
+        "Pengyu Yan",
+        "Yichen Zhu",
+        "Kaixuan Wang",
+        "Zecong Tang",
+        "Shaojia Xing",
+        "Yechi Liu"
+      ],
+      "authorsTotal": 13,
+      "abstract": "Robotic manipulation requires generalization across diverse tasks, objects, and scenes. To develop policies that generalize across these settings, researchers have sought to leverage world priors learned by vision-language models (VLMs) during pretraining, giving rise to the vision-language-action (VLA) paradigm. This raises two questions: Does stronger VLM performance correlate with better VLA performance? Do VLM capabilities persist through adaptation to influence action predictions? To answer these questions, we introduce VLM-VLA, a systematic study framework that connects VLM capabilities to downstream VLA performance. It comprises VLM-VLA-Bench, a benchmark for manipulation-relevant VLM capabilities, and VLM-VLA-Analysis, which combines correlation and intervention analyses. We evaluate VLMs' manipulation-relevant capabilities using our benchmark and train VLA policies with these models as backbones. We find that higher VLM scores can correspond to higher closed-loop success rates, suggesting that benchmark performance can help predict downstream VLA performance. To investigate the underlying mechanism, we use activation patching to show that counterfactual backbone features shift VLA action predictions toward their counterfactual counterparts. Moreover, a simple linear map from VLM channel locations associated with the selected capabilities partially predicts the locations of action-sensitive VLA channels. Together, our findings link VLM capabilities to downstream VLA performance and suggest that these capabilities persist through adaptation to shape action predictions.",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05699",
+        "pdf": "https://arxiv.org/pdf/2612.05699"
+      },
+      "upvotes": 10,
+      "numComments": 2,
+      "track": "embodied",
+      "titleZh": "什么迁移到了动作：连接 VLM 能力与 VLA 性能",
+      "summaryZh": "更强的 VLM 是否带来更强的 VLA、VLM 能力又能否穿过适配过程影响动作预测，是两个尚未厘清的问题。VLM-VLA 框架用 VLM-VLA-Bench 测量与操作相关的 VLM 能力，再以这些模型为 backbone 训练 VLA 策略，并结合相关性分析与激活修补（activation patching）做因果干预。结果显示，更高的 VLM 基准分数可对应更高的闭环成功率，反事实 backbone 特征会把动作预测推向对应的反事实输出，而从能力相关通道位置到动作敏感通道位置的简单线性映射能部分预测后者位置。这为用 VLM 基准预判下游 VLA 表现、以及挑选与改造 VLA backbone 提供了可操作依据。",
+      "score": 8,
+      "reason": "VLM 能力到 VLA 性能的机制分析与基准，命中 VLA 方向",
+      "deepDive": true
+    },
+    {
+      "id": "2611.38708",
+      "title": "Projective Steering of In Situ-Identified Attention Heads Improves Directional Relation Prediction in Vision-Language Models",
+      "authors": [
+        "Patricia Stöhr",
+        "Hannah Kniesel",
+        "Timo Ropinski"
+      ],
+      "authorsTotal": 3,
+      "abstract": "Despite their strong general capabilities, vision-language models (VLMs) struggle to accurately predict directional relations such as left of, right of, above, below, in front of, and behind. Steering offers a lightweight way to improve model behavior at inference time without expensive weight optimization by shifting internal activations of selected model components (e.g., attention heads). Its effectiveness depends on finding suitable components that influence the desired behavior. Therefore, probing is commonly used to identify steering targets. However, this probing-steering pipeline has two weaknesses. First, probing establishes correlation, not causation: a concept being decodable from a representation does not necessarily influence the final answer. Second, most steering methods add a fixed vector to the activations regardless of the input, which can degrade output quality through over- or under-steering. In this paper, we are the first to leverage activation patching to reliably identify causally important attention heads to steer, and we propose projective steering, which amplifies a head's mean-centered activation along a spatially discriminative direction. By combining activation patching with a faithfulness analysis, we find that 1% of the attention heads in the language model decoder drive directional relation prediction. Steering these heads improves accuracy on directional relation tasks by 1.4, 6.5, and 7.9 percentage points on average for InternVL3.5, Ministral3, and Gemma3, respectively, without degrading general visual question answering performance. Our projective steering outperforms all evaluated state-of-the-art inference-time methods designed for spatial tasks. Thus, it offers a minimally invasive, training-free, yet effective approach to mitigate directional relation failures in VLMs.",
+      "published": "2026-11-28T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2611.38708",
+        "pdf": "https://arxiv.org/pdf/2611.38708"
+      },
+      "upvotes": 10,
+      "projectPage": "https://stoehr-pa.github.io/projects/projective-steering/",
+      "numComments": 2,
+      "titleZh": "原位识别的注意力头投影引导提升视觉语言模型中的方向关系预测",
+      "summaryZh": "视觉语言模型在左、右、上、下、前、后等方向关系预测上系统性出错。针对「探测—引导」流程中相关不等于因果、固定向量易过度或不足引导两个问题，先用激活补丁定位因果重要的注意力头，发现语言模型解码器中约1%的头主导该能力，再提出投影引导:沿空间判别方向放大这些头的去均值激活。在 InternVL3.5、Ministral3、Gemma3 上分别平均提升 1.4、6.5、7.9 个百分点，且不损害通用 VQA，超过所评测的空间任务推理时方法。",
+      "score": 7,
+      "reason": "VLM 可解释性与推理时引导，属多模态理解侧的扎实工作"
+    },
+    {
+      "id": "2611.31397",
+      "title": "CoRe: Jointly Learning Contextual Representations for Understanding and Generation",
+      "authors": [
+        "Hangke Sui",
+        "Chang Li",
+        "Yuyan Li",
+        "Mohammad Haris Baig",
+        "Daniel Ulbricht"
+      ],
+      "authorsTotal": 5,
+      "abstract": "We introduce CoRe, in which understanding and generation jointly shape one contextual representation for images and one for text, trained from scratch. Each representation is read for understanding, conditions the other modality, and is the space in which that modality is generated by a continuous flow from Gaussian noise. With 383M parameters trained on CC12M and no pretrained language model, text encoder, or VAE at inference, CoRe matches a same-data contrastive-only baseline in global understanding and reaches COCO-30K FID 10.10, comparable to much larger generators built on pretrained components. In controlled comparisons at equal data and architecture, CoRe generates better in both directions (text to image and image to text) than a representation shaped by understanding alone and then frozen, and follows prompts better than generating in a space that understanding does not shape. In the other direction, with an attentive segmentation probe, on monocular depth, and when read by a frozen language model, CoRe surpasses the contrastive-only baseline: generation adds information that stronger readouts reach. Because generation runs inside the understanding representation, frozen real-image probes read and steer intermediate states and the model ranks its own samples without extra training. Because both modalities use continuous flows, both also distill to a few steps. Our controls indicate why one representation suffices: understanding organizes the representation semantically, while generation makes it retain more information.",
+      "published": "2026-11-23T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2611.31397",
+        "pdf": "https://arxiv.org/pdf/2611.31397"
+      },
+      "upvotes": 9,
+      "numComments": 2,
+      "titleZh": "CoRe:联合学习面向理解与生成的上下文表征",
+      "summaryZh": "针对理解与生成各自使用独立表征、依赖预训练组件拼接的问题，让同一份上下文表征同时承担三种角色:被读取用于理解、条件化另一模态、并作为该模态从高斯噪声连续流生成的采样空间，图像与文本各一份，从零训练。383M 参数在 CC12M 上训练，推理时不使用预训练语言模型、文本编码器或 VAE，全局理解追平同数据量的纯对比基线，COCO-30K FID 为 10.10。等数据等架构的对照显示:双向生成均优于仅由理解塑形后冻结的表征;在分割探针、单目深度与冻结语言模型读取下均超过对比基线，且因生成发生在理解表征内部，冻结的真实图像探针可直接读取并操控其中间状态、无需额外训练即可为自身样本排序。",
+      "score": 5,
+      "reason": "统一理解与生成表征有新意，但重心在图像生成，与LLM主线偏"
+    },
+    {
+      "id": "2611.33165",
+      "title": "AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics",
+      "authors": [
+        "Charles Arnal",
+        "Ahmad Rammal",
+        "Niket Patel",
+        "Fabian Gloeckle",
+        "Bartosz Piotrowski",
+        "Amaury Hayat"
+      ],
+      "authorsTotal": 9,
+      "abstract": "AI systems are increasingly capable of producing machine-checked Lean proofs of advanced mathematical results. Real mathematical formalization, however, is not isolated theorem proving: it requires building the definitions and intermediate lemmas that connect a result to a formal library. Existing evaluations often provide isolated theorem statements in settings where much of this supporting theory is already available in Mathlib. We introduce AutoformBench, a benchmark of 341 Lean 4 formalization tasks drawn from 24 advanced mathematical sources. Lean-experienced mathematicians formalized and audited each target statement, leaving the corresponding Lean proof to the evaluated agent. Each problem is embedded in a broader mathematical development: agents receive the informal proof but must translate it into Lean while constructing the missing definitions, intermediate lemmas, and supporting infrastructure. We compare the performance of frontier models on these problems. We find a largely shared difficulty frontier: success depends less on mathematical domain than on models' ability to construct missing formal infrastructure. Data and code at https://github.com/facebookresearch/autoformbench",
+      "published": "2026-10-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2611.33165",
+        "pdf": "https://arxiv.org/pdf/2611.33165"
+      },
+      "upvotes": 8,
+      "githubRepo": "https://github.com/facebookresearch/autoformbench",
+      "githubStars": 19,
+      "numComments": 2,
+      "titleZh": "AutoformBench：面向高等数学的精简形式化基准",
+      "summaryZh": "真实数学形式化并非孤立定理证明，还需要构造定义、中间引理等把结论接入形式库的支撑理论，而已有评测多在 Mathlib 已备好这些内容的设定下只给孤立命题。AutoformBench 由有 Lean 经验的数学家撰写并审核 341 个 Lean 4 形式化任务，取自 24 个高等数学来源，只保留待证证明给智能体，要求其依据非形式化证明补全缺失定义、引理与基础设施。对前沿模型的比较显示存在基本共同的难度前沿：成败更多取决于模型构造缺失形式基础设施的能力，而非数学领域本身。该基准为评估形式数学智能体与自动形式化提供了更贴近真实工作流的测试床。",
+      "score": 7,
+      "reason": "Lean 形式化智能体基准，贴合 AI for Research 与评测方向"
+    },
+    {
+      "id": "2612.05610",
+      "title": "Generate, Track, Match (GTM): Zero-Shot 3D Shape Correspondence via Video Generation",
+      "authors": [
+        "Roy Velich",
+        "Gal Yona",
+        "Noam Rotstein",
+        "Daniel Cremers",
+        "Thomas Dagès",
+        "Hila Chefer"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Dense correspondence between non-rigid 3D shapes remains challenging under large changes in pose and geometry, irregular sampling, and topological noise. In this work, we show that the spatiotemporal prior of a pretrained video model can be repurposed for this task. Our key insight is that a plausible visual transition must preserve the identity of parts as one shape morphs into the other, allowing correspondence to be treated as a by-product of temporal coherence. We introduce Generate, Track, Match (GTM), a zero-shot framework that generates transitions between multiview renderings of coarsely aligned shapes, tracks projected source points through the videos, and unprojects their final pixel locations onto the target geometry. Dense correspondence is then obtained by aggregating the results across views and generation seeds. GTM requires no correspondence-specific training or category-specific template, supports meshes and point clouds, and avoids intermediate 3D reconstruction or deformation fitting. Across standard benchmarks, GTM matches or surpasses the state of the art on TOPKIDS, DT4D intra, and SMAL, and outperforms the comparable point-cloud baseline on FAUST and SCAPE. We further introduce Objaverse-Animatch, a benchmark of complex animated assets, where GTM substantially outperforms all evaluated baselines.",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.05610",
+        "pdf": "https://arxiv.org/pdf/2612.05610"
+      },
+      "upvotes": 8,
+      "githubRepo": "https://github.com/royvelich/gtm",
+      "githubStars": 5,
+      "projectPage": "https://generate-track-match.github.io/",
+      "numComments": 2,
+      "titleZh": "Generate, Track, Match（GTM）：通过视频生成实现零样本三维形状对应",
+      "summaryZh": "非刚性三维形状的稠密对应在姿态与几何大幅变化、采样不规则及拓扑噪声下仍很困难。GTM 将预训练视频模型的时空先验迁移到该任务：先对粗对齐形状的多视角渲染生成过渡视频，再跟踪源点在视频中的投影轨迹，并把最终像素位置反投影到目标几何，最后跨视角与生成种子聚合得到稠密对应。方法无需对应任务训练或类别模板，支持网格与点云，也免去中间三维重建与形变拟合；在 TOPKIDS、DT4D intra、SMAL 上持平或超过 SOTA，在 FAUST、SCAPE 上优于点云基线，并在新提出的 Objaverse-Animatch 上大幅领先。",
+      "score": 2,
+      "reason": "三维形状对应任务，属视觉几何方向，与 LLM 关注方向无交集",
+      "relevant": false
+    },
+    {
+      "id": "2612.06330",
+      "title": "Level of Detail Attention: Allocating Resolution Instead of Sparsity",
+      "authors": [
+        "Daniel Goldstein",
+        "Masahiro Shimose",
+        "Eugene Cheah"
+      ],
+      "authorsTotal": 3,
+      "abstract": "Most sparse attention methods attend to a subset of keys, ignoring the rest and thereby amplifying any mistakes while entirely removing the ignored set from softmax normalization. We introduce Level of Detail (LoD) Attention, a training-free approximation to dense softmax attention that represents less important keys and values at reduced resolution instead of discarding them. For language inference, LoD requires no changes to pretrained model weights and achieves O(N^{3/2}) prefill work and O(N^{1/2}) work per decode step. Experiments on Qwen3.8 and K2 Horizon show that LoD largely preserves aggregate quality. On Qwen3.8, two-tier LoD accelerates attention computation by over 6x during both prefill and decode in our 128K prompt batch size 8 benchmarks. Its similarity-based grouping scheme also permits the reduction of the LLM key-value cache to a compact INT4 representation, saving VRAM with little additional aggregate quality loss. To show the versatility of our method across modalities we also demonstrate LoD for MiniMax-H3 video generation. We release our code under the Apache 2 license at https://github.com/featherless-ai/LoD-paper",
+      "published": "2026-11-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06330",
+        "pdf": "https://arxiv.org/pdf/2612.06330"
+      },
+      "upvotes": 7,
+      "githubRepo": "https://github.com/featherless-ai/LoD-paper",
+      "githubStars": 2,
+      "numComments": 2,
+      "titleZh": "细节层次注意力：分配分辨率而非稀疏性",
+      "summaryZh": "稀疏注意力只对部分 key 计算注意力并丢弃其余部分，既放大已有错误，又把被忽略的 key 排除在 softmax 归一化之外。LoD Attention 改为训练无关的稠密 softmax 注意力近似：不重要的 key/value 以更低分辨率表示而非丢弃，语言推理时无需改动预训练权重，prefill 计算量为 O(N^{3/2})，每步 decode 为 O(N^{1/2})。在 Qwen3.8 上，两级 LoD 于 128K prompt、batch size 8 的设置下把 prefill 与 decode 的注意力计算加速 6 倍以上，整体质量基本保持；基于相似度的分组还可把 KV cache 压成 INT4 表示以节省显存，质量损失很小。方法并在 MiniMax-H3 视频生成上做了跨模态验证。",
+      "score": 8,
+      "reason": "训练无关的分级注意力近似，效率方向扎实，兼顾 KV cache 量化"
+    },
+    {
+      "id": "2611.36923",
+      "title": "Learning Decomposed Visibility for Efficient Active Exploration of Cluttered Scenes",
+      "authors": [
+        "Suyun Lee",
+        "Minsoo Choi",
+        "Jihwan Gong",
+        "Unghui Nam",
+        "Minji Bae",
+        "Byonghyo Shim"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Active exploration in cluttered environments is essential for reconstructing occluded 3D scenes, requiring both observation and physical interaction. Existing methods rely on belief maps that indicate where the scene is unresolved but not how each region can be resolved, estimating the gains of viewing and pushing only through costly lookahead or hand-tuned heuristics. We propose DiVE (Decomposed Visibility Estimator), a learned model that predicts two decomposed visibility maps: a view-resolvable map and a push-resolvable map, making explicit what each action mode can reveal. By converting these modality-specific predictions into a common visibility-gain scale, DiVE supports a hierarchical decision structure: the robot first chooses between observation and interaction, then selects the specific action through a mode-specific policy. In simulation, DiVE improves occupancy IoU by 11.3% on extreme-occlusion shelf scenes and runs 13.2 times faster per step (19.8 times faster in planning) than a state-of-the-art baseline. Deployed zero-shot on a real robot, it recovers 79.2% of initially occluded objects. Project page: https://lee-su-yun.github.io/DiVE/",
+      "published": "2026-11-27T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2611.36923",
+        "pdf": "https://arxiv.org/pdf/2611.36923"
+      },
+      "upvotes": 6,
+      "githubRepo": "https://github.com/lee-su-yun/DiVE",
+      "githubStars": 3,
+      "projectPage": "https://lee-su-yun.github.io/DiVE/",
+      "numComments": 2,
+      "track": "embodied",
+      "titleZh": "学习分解可见性以实现杂乱场景的高效主动探索",
+      "summaryZh": "在杂乱场景中重建被遮挡的三维结构需要同时进行观察与物理推动，而现有方法依赖的信念图只能指出哪些区域尚未解析，无法说明各区域可以通过何种方式被解析，动作收益只能靠昂贵的推演或手工启发式估计。DiVE 学习预测两张分解的可见性图——可观察解析图与可推动解析图，并把两种模态的预测映射到统一的可见性增益尺度上，从而支撑分层决策：先在选择观察还是交互之间做决策，再由模态专属策略选定具体动作。在仿真中，DiVE 在极端遮挡货架场景上把占据 IoU 提升 11.3%，单步运行速度是 SOTA 基线的 13.2 倍（规划阶段 19.8 倍）；零样本部署到真实机器人后可恢复 79.2% 的初始被遮挡物体。",
+      "score": 3,
+      "reason": "主动探索与三维重建为主，仅沾边具身交互，非大模型智能体方向",
+      "relevant": false
+    },
+    {
+      "id": "2612.03336",
+      "title": "ProgramGen: Scalable Environment Construction for Long-Horizon Coding Agents",
+      "authors": [
+        "Conghao Xiong",
+        "Chaofan Tao",
+        "Jierun Chen",
+        "Yuxin Jiang",
+        "Ruoyu Wang",
+        "Sidi Yang"
+      ],
+      "authorsTotal": 12,
+      "abstract": "Coding agents are moving from issue-level fixes to long-horizon development, but training environments with real-project complexity, clear goals, runnable workspaces, and reliable evaluation remain scarce. We introduce ProgramGen, a scalable and efficient pipeline that turns real repositories into such environments, where coding agents learn forward and reverse engineering. In forward mode, the agent implements a repository from a specification, and the repository tests grade the result. In reverse mode, the agent reimplements a reference program without seeing the source code, and tests generated by the proposed pipeline grade the result. ProgramGen constructs both modes in three steps: building the repository, generating the task, and validating the result. To keep the cost low, ProgramGen regenerates only the parts of a task that fail validation and uses rule-based programs to install dependencies, extract interfaces, and run the checks. Empirically, we show that with merely 2,585 trajectories, the mean pass rates of Qwen3.8-27B can be effectively boosted, i.e., 39.3% rightarrow 46.6% on NL2Repo and 48.0% rightarrow 61.0% on ProgramBench, respectively. The model also exhibits good generalization on SWE-related benchmarks, e.g., 41.6% rightarrow 60.2% on DeepSWE, 60.7% rightarrow 70.8% on Terminal-Bench 2.1, and 76.5% rightarrow 84.3% on SWE-bench Pro V2 Hard. We open source the tasks, trajectories, model, and code for community research.",
+      "published": "2026-12-02T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.03336",
+        "pdf": "https://arxiv.org/pdf/2612.03336"
+      },
+      "upvotes": 6,
+      "githubRepo": "https://github.com/LegoX/ProgramGen",
+      "githubStars": 9,
+      "projectPage": "https://programgen-public-docs.pages.dev",
+      "numComments": 2,
+      "titleZh": "ProgramGen：面向长时程编程智能体的可扩展环境构建",
+      "summaryZh": "针对长时程编程智能体训练环境稀缺的问题，把真实代码仓库自动转化为可运行、可评测的任务环境，覆盖正向工程（按规格实现仓库、以仓库测试判分）与逆向工程（不看源码重写参考程序、用自动生成的测试判分）两种模式。流水线分建仓库、生成任务、验证结果三步，仅对验证失败的任务片段重新生成，并用规则化程序完成依赖安装、接口抽取与检查执行以压低成本。仅用 2585 条轨迹即可将 Qwen3.8-27B 的平均通过率从 39.3% 提升到 46.6%（NL2Repo）、从 48.0% 提升到 61.0%（ProgramBench），并泛化到 DeepSWE（41.6%→60.2%）、Terminal-Bench 2.1（60.7%→70.8%）与 SWE-bench Pro V2 Hard（76.5%→84.3%）。任务、轨迹、模型与代码均已开源，适用于编程智能体训练数据与环境合成。",
+      "score": 8,
+      "reason": "编程智能体训练环境合成，含轨迹与多基准验证，正中代码智能方向"
+    },
+    {
+      "id": "2612.07985",
+      "title": "StereoViT: Stereo Vision Transformer for Robust Robot Manipulation",
+      "authors": [
+        "Dingxi Zhang",
+        "Alexey Gavryushin",
+        "Bernt Schiele",
+        "Marc Pollefeys",
+        "Haofei Xu"
+      ],
+      "authorsTotal": 5,
+      "abstract": "Stereo cameras give robots metric geometry from passive, cheap sensors, and stereo input has been shown to improve manipulation policies over monocular RGB. Yet unlike monocular vision, stereo lacks a widely adopted feature backbone for robot learning: leading stereo models rely on cost volumes, feature warping, and iterative refinement, so their geometry emerges over many refinement steps, leaving intermediate features less suited for direct reuse. Inspired by recent evidence that these inductive biases are not strictly necessary for accuracy, we present StereoViT, a streamlined stereo vision transformer that provides both accurate disparity and transferable stereo features for robotic manipulation. StereoViT first uses a depth-pretrained ViT to encode each view, and then a transformer decoder to relate the stereo pair with attention, predicting disparity in a single feed-forward pass. With one checkpoint, StereoViT ranks first on KITTI 2012 and 2015 (all metrics), ETH3D (BP-0.5), Middlebury (BP-4), and Spring (all metrics) and is 1.5-4.8% faster than most competing methods. Its depth yields the highest grasp success among stereo methods, while its frozen stereo features match the strongest diffusion policy baselines in clean scenes and achieve much higher success rates under domain randomization on the RoboTwin 2.0 benchmark. Real-world experiments further confirm these gains in unseen scenes. Project Page: https://kristen-z.github.io/projects/stereovit",
+      "published": "2026-12-04T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.07985",
+        "pdf": "https://arxiv.org/pdf/2612.07985"
+      },
+      "upvotes": 4,
+      "githubRepo": "https://github.com/cvg/stereovit",
+      "githubStars": 70,
+      "projectPage": "https://kristen-z.github.io/projects/stereovit/",
+      "numComments": 2,
+      "track": "embodied",
+      "titleZh": "StereoViT：面向鲁棒机器人操作的立体视觉 Transformer",
+      "summaryZh": "立体相机能以被动、廉价的传感器为机器人提供度量几何，但立体视觉缺少像单目那样被广泛复用的特征骨干：主流模型依赖代价体积、特征 warp 与迭代细化，几何信息分散在多次细化步骤中，中间特征难以直接复用。StereoViT 先用深度预训练的 ViT 分别编码左右视图，再由 Transformer 解码器以注意力关联立体对，单次前向即预测视差。单一 checkpoint 在 KITTI 2012/2015、ETH3D（BP-0.5）、Middlebury（BP-4）与 Spring 上均排名第一，速度比多数对比方法快 1.5–4.8%；其深度在立体方法中取得最高抓取成功率，冻结的立体特征在 RoboTwin 2.0 干净场景追平最强扩散策略基线，域随机化下成功率大幅领先，真机未见场景亦验证增益。",
+      "score": 4,
+      "reason": "立体深度骨干属感知专项，仅通过冻结特征与操作策略擦边",
+      "relevant": false
+    },
+    {
+      "id": "2611.34292",
+      "title": "WebVibe: Multimodal Interactive Website Generation via Reverse Synthesis and Visual Self-Distillation",
+      "authors": [
+        "Tianxiang Jiang",
+        "Sheng Xia",
+        "Yilin Long",
+        "Kanghui Tian",
+        "Linquan Wu",
+        "Yongheng Zhang"
+      ],
+      "authorsTotal": 11,
+      "abstract": "Although multimodal large language models translate single screenshots into static HTML, generating interactive functional websites from design specifications still struggles with multi-page routing and stateful widget transitions. Examining existing training pipelines reveals two bottlenecks: (1) in forward data synthesis (X -> Y), writing the specification X before code execution leaves unimplemented or altered requirements in X as supervision noise; and (2) in reinforcement learning, scalar rewards discard the rich state transitions observed during replay. Based on these findings, we introduce WebVibe and Interactive-SDPO to train InteractiveCoder. WebVibe reverses synthesis into Y -> X by verifying cross-page and in-page interactions in the browser before deriving multimodal inputs from replay-confirmed states to build the 31,542-site WebVibe-32K corpus with reusable execution contracts. Interactive-SDPO then conditions a weight-sharing self-teacher on the replay trace and a 2x2 state-transition montage to provide token-level supervision at zero inference-time overhead. On the public Vision2Web L2, one-shot InteractiveCoder-9B nearly 3x its base model's functional score (20.2 to 55.2 FS) and matches a 1T-parameter coding agent in a single pass with 111x fewer total parameters and 78x fewer tokens. On our WebVibeBench, InteractiveCoder-4B and 9B further outperform all evaluated baselines by over 23 points.",
+      "published": "2026-11-25T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2611.34292",
+        "pdf": "https://arxiv.org/pdf/2611.34292"
+      },
+      "upvotes": 4,
+      "githubRepo": "https://github.com/Tencent/WebVibe",
+      "githubStars": 7,
+      "projectPage": "https://github.com/Tencent/WebVibe",
+      "numComments": 2,
+      "titleZh": "WebVibe：通过逆向合成与视觉自蒸馏实现多模态交互式网站生成",
+      "summaryZh": "从设计规格生成可交互网站时，多页路由与有状态组件迁移仍难处理：前向合成（X→Y）在代码执行前就写好规格，未实现的需求会成为监督噪声；强化学习的标量奖励又丢弃回放中的状态转移。WebVibe 改为逆向合成 Y→X：先在浏览器验证跨页与页内交互，再从回放确认的状态派生多模态输入，构建 31,542 个网站的 WebVibe-32K 语料；Interactive-SDPO 用回放轨迹与 2×2 状态转移拼图来条件化权重共享的自教师模型，提供 token 级监督且推理零开销。9B 模型在 Vision2Web L2 单次通过将功能分从 20.2 提升到 55.2，以少 111 倍的参数和少 78 倍的 token 匹敌 1T 参数编码智能体，并在 WebVibeBench 上领先基线逾 23 分。",
+      "score": 8,
+      "reason": "交互式网站代码生成、逆向数据合成与自蒸馏，命中代码智能与后训练"
+    },
+    {
+      "id": "2612.06252",
+      "title": "Agentic Data Curation: Coding Agents Can Train Policies to Privileged-Code Success Rates",
+      "authors": [
+        "Xinyue Zhu",
+        "Shuangyu Xie",
+        "Kaiyuan Chen",
+        "Uksang Yoo",
+        "Yuke Zhu",
+        "Linxi Fan"
+      ],
+      "authorsTotal": 8,
+      "abstract": "Many imitation learning robot policies are trained in simulation on demonstrations from a teacher, privileged code that reads ground-truth object states and contacts. However, these policies can perform poorly and substantially underperform the privileged code that generated their data. We call the gap between the success of privileged code and that of the policies trained on its data the teacher-student performance gap. To address this gap, we introduce Agentic Data Curation, a novel, fully autonomous Agentic Robotics paradigm that uses coding agents to iteratively write code that generates demonstrations, trains policies, evaluates and analyzes their failures and refines the code to maximize policy success. We find that agents can autonomously discover and fix subtle data flaws such as long pauses, ambiguous strategies and error-prone motions. Across 25 tasks on nine benchmarks, with policies from state-based BC-RNN to the vision-language-action models SmolVLA and π_{0.5}, average robot policy success on the eleven single tasks rises from 34.5% with the benchmarks' published data and training recipes to 98.0% with Agentic Data Curation, and some policies trained in simulation can transfer to real robots zero-shot.",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06252",
+        "pdf": "https://arxiv.org/pdf/2612.06252"
+      },
+      "upvotes": 3,
+      "numComments": 3,
+      "track": "embodied",
+      "titleZh": "智能体式数据整理:编码智能体可将策略训练至特权代码的成功率",
+      "summaryZh": "模仿学习策略多在仿真中用特权代码生成的示范训练，特权代码可以读取真值物体状态与接触，但训练出的策略成功率往往远低于生成数据的特权代码，这一落差被称为教师—学生性能差距。Agentic Data Curation 让编码智能体自主迭代:编写示范生成代码、训练策略、评估并分析失败原因，再改写代码以最大化策略成功率;该过程能自行发现并修复长停顿、策略歧义、易错动作等细微数据缺陷。在九个基准的 25 个任务上，11 个单任务的平均成功率从基准原始数据与训练配方的 34.5% 升至 98.0%，覆盖从状态 BC-RNN 到 SmolVLA、π0.5 等 VLA 模型，部分仿真训练的策略可零样本迁移到真机。",
+      "score": 8,
+      "reason": "编码智能体自主迭代改进示范数据，命中智能体式机器人方向"
+    },
+    {
+      "id": "2612.06478",
+      "title": "O-JAT: Object-centric Reasoning-Action-Observation Joint Agentic Training for Video Understanding",
+      "authors": [
+        "Qi Long",
+        "Ziyi Rong",
+        "Mei Yuan",
+        "Yizhou Zhao",
+        "Lei Wang",
+        "Yang Liu"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Existing agentic video understanding solutions lack in-depth visual grounding capability or high-speed orchestration that limit their effectiveness and efficiency. We find that object-centric analysis is critical for strongest capability, and reasoning-action-observation joint agentic training leads to unprecedentedly good performance in complex domains. We introduce O-JAT, an agentic system of a light-weight orchestration model and an object-centric operation space of visual grounding tools for fine-grained and fast system coordination, with a subsequent three-stage agentic training strategy that enhances orchestrator's reasoning-action and tracking tool observation for domain expertise. Our method achieves frontier performance on two complex video understanding tasks with much more efficient Qwen3-VL-8B centralized model, including physics-based anomaly detection Phys-AD and human-object interaction HandyVQA, surpassing expensive frontier models including GPT-4o and latest agentic systems.",
+      "published": "2026-12-03T00:00:00.000Z",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.06478",
+        "pdf": "https://arxiv.org/pdf/2612.06478"
+      },
+      "upvotes": 3,
+      "githubRepo": "https://github.com/o-jat/O-JAT",
+      "githubStars": 1,
+      "projectPage": "https://o-jat.github.io",
+      "numComments": 2,
+      "titleZh": "O-JAT:面向视频理解的以对象为中心的推理-动作-观察联合智能体训练",
+      "summaryZh": "现有智能体式视频理解方案缺乏深入的视觉定位能力与高速编排效率。O-JAT 由一个轻量编排模型和以对象为中心的视觉定位工具操作空间构成，并配以三阶段智能体训练策略，分别强化编排器的推理-动作能力与跟踪工具的观察能力。在物理异常检测 Phys-AD 与人物交互 HandyVQA 两个复杂任务上，基于 Qwen3-VL-8B 的集中式模型取得前沿水平，超越 GPT-4o 及最新智能体系统。该工作面向多模态智能体的训练范式与工具编排效率，适用于需要细粒度视觉定位的视频理解场景。",
+      "score": 6,
+      "reason": "多模态视频智能体训练，与 Agent 方向擦边但非 LLM 后训练主线"
+    }
+  ],
+  "arxiv": [],
+  "arxivStatus": "pending",
+  "generatedAt": "2026-12-08T02:13:07.642495+00:00"
+}
