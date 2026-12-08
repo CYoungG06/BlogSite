@@ -1,0 +1,1696 @@
+{
+  "date": "2026-12-05",
+  "categories": [
+    "cs.CL",
+    "cs.LG",
+    "cs.AI",
+    "cs.RO"
+  ],
+  "hf": [],
+  "arxivStatus": "complete",
+  "generatedAt": "2026-12-08T10:05:25.258186+00:00",
+  "arxiv": [
+    {
+      "id": "2612.08728",
+      "title": "Solar Delta Attention: Channel-Grouped Decay Gates for Chunkwise Delta-Rule Linear Attention",
+      "authors": [
+        "Sanghoon Kim",
+        "Han-Cheol Cho",
+        "Sehwan Joo",
+        "Seunggu Kang",
+        "Taesung Kim",
+        "Yunsu Kim"
+      ],
+      "authorsTotal": 8,
+      "abstract": "Recent linear attention models store past context in a fixed-size state, and a decay gate sets the fraction of the state retained at each step. With one gate per head, as in Gated DeltaNet (GDN), each chunk's attention matrix is fast to compute: matrix multiplication (GEMM) gives the query-key dot product, and the decay, which is the same for all channels, is applied separately. Kimi Delta Attention (KDA) raises the resolution of the decay gate to one per key channel and is reported to outperform GDN in the same setup. However, when the decay differs across channels, as in KDA, GEMM requires multiplying it into the inputs in advance, a step that can overflow, so existing implementations compute part of the matrix elementwise. Kimi K3 moves even this part to GEMM by placing a lower bound on the per-step decay, limiting how much the state can decay in one step. Instead of a bound, we propose Solar Delta Attention (SDA), which lowers the decay resolution only as far as needed for GEMM to compute the attention matrix without padding. SDA places one decay gate on each group of 16 key channels in a head, so it computes each group's contribution to the matrix as in GDN and sums them to obtain the entire matrix with GEMM. On 1.3B models trained on public data, SDA's training loss is within 0.1% of KDA's in all three seeds despite the lower decay resolution. On 35B hybrid models trained on public data with one seed per model, SDA's training loss and WikiText perplexity are also close to KDA's in both 8k pretraining and 256k continued pretraining. Our Blackwell kernel, FlashSDA, runs forward+backward on 8k-token sequences about 3x faster than the reference KDA kernel of the Flash Linear Attention library. In 8k pretraining of the 35B models, SDA with FlashSDA takes 24.3% less wall-clock time than KDA with this reference kernel. To support further research, we release the FlashSDA kernel code.",
+      "published": "2026-12-05T09:39:31Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08728",
+        "pdf": "https://arxiv.org/pdf/2612.08728"
+      },
+      "comment": "30 pages, 2 figures. Code: https://github.com/UpstageAI/FlashSDA",
+      "titleZh": "Solar Delta Attention：面向分块 Delta 规则线性注意力的通道分组衰减门控",
+      "summaryZh": "逐通道衰减门控（如 KDA）能提升线性注意力的状态保留分辨率，但衰减因通道而异时无法直接用 GEMM 计算注意力矩阵，现有实现退化为逐元素计算或对衰减加下界（Kimi K3）。SDA 把衰减门控的粒度降到每组 16 个 key 通道，使每个分组的贡献可按 GDN 方式用 GEMM 算出再求和，从而在不加下界、不补零的前提下整矩阵走 GEMM。1.3B 模型三个随机种子上训练损失与 KDA 差距均在 0.1% 以内，35B 混合模型在 8k 预训练与 256k 继续预训练下的损失和 WikiText 困惑度也接近 KDA。配套 Blackwell 内核 FlashSDA 在 8k 序列上前向加反向比 Flash Linear Attention 的参考 KDA 内核快约 3 倍，35B 的 8k 预训练端到端耗时减少 24.3%。",
+      "score": 9,
+      "reason": "线性注意力新架构＋高效内核＋大模型验证，直击架构与系统效率方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.08461",
+      "title": "Causally De-duplicated On-Policy Distillation",
+      "authors": [
+        "Meijia Chen",
+        "Chen Zhao",
+        "Meimei Zhang",
+        "Xiaoyu Deng",
+        "Haoliang Zhang",
+        "Yixue Liu"
+      ],
+      "authorsTotal": 9,
+      "abstract": "Distilling long-form reasoning into smaller language models is essential for affordable deployment, but standard on-policy distillation supervises every downstream disagreement, repeatedly charging one upstream error and wasting teacher computation. We aim to identify the student decision that causally governs eventual success and focus supervision there while retaining the student's own training distribution. We introduce Causally De-duplicated On-Policy Distillation (CD-OPD), which measures how teacher repairs at individual steps change final verifier success and learns a minimum-norm linear predictor over student representations to locate the highest-impact step. During training, CD-OPD applies the standard reverse-KL loss only at the predicted positive-effect step in the original student trajectory; repaired branches provide causal credit but never serve as training targets. With a Qwen3-1.7B student, CD-OPD raises average Avg@16 accuracy from 27.7% to 34.4% across eight mathematical reasoning benchmarks and average pass@1 from 52.9% to 58.2% across HumanEval+, MBPP+, and LiveCodeBench, while using 0.49 times the teacher-processed tokens and 0.73 times the training FLOPs of full OPD. These results show that causal de-duplication can improve selective distillation across mathematics, code, model scales, and model families without abandoning on-policy training.",
+      "published": "2026-12-05T00:56:16Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08461",
+        "pdf": "https://arxiv.org/pdf/2612.08461"
+      },
+      "comment": "AAAI Conference on Artificial Intelligence (AAAI 2027)",
+      "titleZh": "因果去重的同策略蒸馏",
+      "summaryZh": "标准的同策略蒸馏对每一个下游分歧都施加监督，会把同一个上游错误反复计入，并浪费教师算力。CD-OPD 通过测量教师在各单步上的修复如何改变最终验证器成功率，在学生表示上学习最小范数线性预测器，定位影响最大的步骤，仅在预测为正效应的那一步对原始学生轨迹施加 reverse-KL 损失，修复分支只提供因果信用而不作为训练目标。在 Qwen3-1.7B 学生上，八个数学推理基准的平均 Avg@16 从 27.7% 提升到 34.4%，HumanEval+、MBPP+与 LiveCodeBench 的平均 pass@1 从 52.9% 提升到 58.2%，教师处理 token 仅为完整 OPD 的 0.49 倍，训练 FLOPs 为 0.73 倍。该机制适用于长思维链蒸馏，可在保留同策略分布的同时降低监督冗余与算力开销。",
+      "score": 9,
+      "reason": "同策略蒸馏的因果去重改进，直接命中后训练与蒸馏方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.08441",
+      "title": "A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization",
+      "authors": [
+        "Jiawei Sun",
+        "Ruijie Ye",
+        "Zhennan Pang",
+        "Yihao Song",
+        "Zijun Chen",
+        "Chaoyang Ouyang"
+      ],
+      "authorsTotal": 39,
+      "abstract": "As AI systems evolve into tool-using agents, open-ended optimization can proceed through repeated intervention and reliable evaluation. Yet many existing systems remain workflow-centric, with predefined stages and roles, and follow a single lineage or rely on hand-designed exploration mechanisms. We present NOVA, a self-evolving, agent-centric swarm of AI researchers for tasks with well-defined evaluation metrics. Agents coordinate through shared experimental state, observing one another as part of their evolving environment while maintaining distinct research preferences. Under a fixed budget, agent concurrency governs the breadth-depth trade-off, and budget-mediated selection determines which agents remain active. Role Evolution distills successful and failed trajectories into updated agent policies. The knowledge loop integrates external literature, business knowledge, and experimental evidence through on-demand research and an agent-facing LLM Wiki, while a Reflector maintains an external Wiki for humans. We evaluate NOVA across recommendation model optimization, learning-algorithm optimization, low-level performance engineering, and constrained mathematical optimization, and further validate it through competition against human teams and production deployment. NOVA ranks 1st among 630 teams in the preliminary round and 4th among 20 finalist teams in the Tencent Advertising Algorithm Competition, and delivers GMV lifts of 2.2% and 1.3% in two human-approved online A/B tests on Weixin Moments. These results show that NOVA has shifted optimization from AI-in-the-human-loop to human-in-the-AI-loop, where humans define objectives and boundaries and intervene only when needed.",
+      "published": "2026-12-05T00:16:47Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08441",
+        "pdf": "https://arxiv.org/pdf/2612.08441"
+      },
+      "comment": "Technical report. 56 pages, including references and appendices",
+      "titleZh": "面向开放式优化的自进化 AI 研究者群体",
+      "summaryZh": "面向有明确评估指标的开放式优化任务，构建以 Agent 为中心的自进化 AI 研究者群体 NOVA，替代预定义阶段与角色的工作流式系统。Agent 通过共享实验状态互相观察、各自保留研究偏好，在固定预算下由并发度调节探索广度与深度，并以预算为中介的选择决定哪些 Agent 继续活跃；Role Evolution 把成功与失败轨迹蒸馏为更新后的 Agent 策略，知识回路则通过按需检索和面向 Agent 的 LLM Wiki 整合外部文献、业务知识与实验证据。该工作在推荐模型优化、学习算法优化、底层性能工程和约束数学优化上进行验证，在腾讯广告算法大赛的 630 支队伍中初赛排名第 1、在 20 支决赛队伍中排名第 4，并在微信朋友圈两次线上 A/B 测试中分别带来 2.2% 与 1.3% 的 GMV 提升。",
+      "score": 9,
+      "reason": "自进化多智能体科研系统，直接命中 Agent 与 AI for Research 方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.09085",
+      "title": "LifeTrail: Benchmarking Multimodal Memory, Personalization, and Proactive Assistance over Long-Horizon Real-World Life Traces",
+      "authors": [
+        "Zixuan Wang",
+        "Dayu Yue",
+        "Yilin Gui",
+        "Yufeng Zhou",
+        "Bocong Liu",
+        "Miao Liu"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Personal AI assistants must connect a user's everyday experience with their preferences, evolving circumstances, and immediate needs. Existing benchmarks evaluate personalized assistants on chat histories, synthetic profiles, or short recordings rather than on months of real-world experience. We collect LifeAtlas, a dataset of more than 180k multimodal life records, including photos, audio transcripts, locations, and assistant chats, from more than 150 users over up to three months. On top of it, we build LifeTrail, a benchmark of over 1,300 multiple-choice questions spanning 16 tasks in four capabilities: personalization, memory, proactive assistance, and multimodal grounding. An agentic pipeline expands human-written seed questions into grounded questions, and every benchmark question passes cross-model validation and human review. We evaluate memory systems and retrieval methods with three answer models. Memory systems that consolidate the history perform best, yet every setting remains at least 15 points below gold evidence, which makes retrieving the relevant records the main bottleneck of personal agent systems. Agentic RAG improves factual recall over reranked multimodal RAG but lowers accuracy on personalization and updated facts. Proactive inference remains difficult even with gold evidence, and higher reasoning effort brings the largest gains on these questions. We further benchmark 22 frontier models on the challenging LifeTrail-Hard under varying reasoning effort and tool budgets. The strongest model reaches 74% accuracy, and higher reasoning effort helps more than a larger tool budget.",
+      "published": "2026-12-05T18:00:04Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09085",
+        "pdf": "https://arxiv.org/pdf/2612.09085"
+      },
+      "comment": "29 pages, 16 figures, 7 tables. Project page: https://wangzixuan-looki.github.io/lifetrail.github.io",
+      "titleZh": "LifeTrail：基于长程真实生活轨迹的多模态记忆、个性化与主动协助基准评测",
+      "summaryZh": "现有个人助理基准只用聊天记录、合成档案或短录音，缺少跨数月的真实生活经验。LifeAtlas 从150余名用户采集最长三个月的18万余条多模态记录（照片、音频转写、位置、助手对话），据此构建 LifeTrail：覆盖个性化、记忆、主动协助、多模态 grounding 四类能力、16项任务、1300余道多选题，题目经智能体流水线扩写与人工审核。评测显示，整合历史的记忆系统表现最佳，但各设置仍比金标证据低至少15分，检索相关记录是主要瓶颈；Agentic RAG 提升事实召回，却在个性化与更新事实上变差。22个前沿模型在 LifeTrail-Hard 上最高74%，提升推理强度比扩大工具预算更有效。",
+      "score": 8,
+      "reason": "Agent长程记忆与多模态个性化评测基准，切中评测方法学方向"
+    },
+    {
+      "id": "2612.09048",
+      "title": "Not All Tokens Deserve Equal Resolution: Score-Adaptive Indexing for Sparse Attention in Long-Context LLMs",
+      "authors": [
+        "Yanlin Qi",
+        "Jingze Shi",
+        "Sijie Dong",
+        "Baotong Lu",
+        "Guang Liu",
+        "Botao Peng"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Indexer-based sparse attention reduces the cost of the main attention operator by retrieving only a small subset of the context, but the indexing stage itself is expensive for long sequence lengths. Hierarchical indexing reduces this cost by representing contiguous regions with compact summaries and refining only selected candidates. However, fixed-size partitions assume that every region can be represented equally well by one summary. While mean pooling is reliable when nearby keys are similar, it can obscure important token-level variation when they are not. We introduce SCALE (Score-Adaptive Indexing for Long-Context LLMs), a training-free hierarchical index that improves summary fidelity under a fixed budget by adapting which tokens are grouped together. For a fixed chunk, the mean key minimizes squared reconstruction error. For the DSA scoring function used in our evaluation, we further show that key dispersion controls an upper bound on the score approximation error induced by mean pooling. SCALE therefore splits high-dispersion regions into more chunks and merges homogeneous neighbors, while retaining the original mean representation and token-level indexer for exact refinement. Using the same number of chunks, SCALE improves Top-2,048 candidate recall over fixed-block indexing by 0.32--2.37 percentage points while consistently reducing score approximation error. At a nominal average chunk length of 64 tokens, SCALE-64 improves pooled RULER accuracy from 65.6 to 83.5 and LongBench-v2 accuracy from 46.4 to 50.4 over fixed-block HISA-64. On the 128K serving workload, the same configuration matches DSA on LongBench-v2 (50.4) and reduces TTFT by 37.4% relative to flat DSA (DeepSeek Sparse Attention), from 20.963 s to 13.120 s.",
+      "published": "2026-12-05T17:15:43Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09048",
+        "pdf": "https://arxiv.org/pdf/2612.09048"
+      },
+      "comment": "24 pages, 8 figures; project page: https://github.com/amy-77/Scale",
+      "titleZh": "并非所有 token 都值得同等分辨率：面向长上下文 LLM 稀疏注意力的分数自适应索引",
+      "summaryZh": "长上下文稀疏注意力中，索引阶段开销随序列增长；分层索引用固定大小分块摘要降本，却默认各区域能被单一摘要同等表示，均值池化在同质区域可靠、异质区域会抹平 token 级差异。SCALE 是免训练分层索引：均值 key 使平方重建误差最小，且 key 离散度控制均值池化带来的打分近似误差上界，据此把高离散度区域拆细、合并同质邻居，保留均值表示与 token 级索引器精确重排。相同分块数下 Top-2,048 召回比固定分块提升 0.32–2.37 个百分点；块长 64 时 RULER 由 65.6 升至 83.5、LongBench-v2 由 46.4 升至 50.4；128K 服务负载下 TTFT 降低 37.4%（20.963 s 降至 13.120 s）。",
+      "score": 8,
+      "reason": "长上下文稀疏注意力索引改进，免训练且 TTFT 降 37.4%，贴近架构与效率方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.09047",
+      "title": "Commit Then Explore: Early Answer Decodability and Reduced Late-Chain Causal Influence in Reasoning Models",
+      "authors": [
+        "Ben Jenkins",
+        "Mihaela Cardei"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Extended chain-of-thought reasoning is often assumed to gradually refine a model's answer. We find a different pattern: reasoning models stabilize their internal representations early, then continue exploring with less influence on the final answer. In DeepSeek-R1-7B on math and science benchmarks, internal representations stabilize at a median 10% of the reasoning chain, and the eventual answer becomes decodable by 18%. Later reasoning activates increasingly diverse features, yet disrupting early features changes the final answer 2--3 times more often than disrupting later ones and shifts its log-probability 1.5--4.6 times more under matched activation mass. We call this pattern commit then explore. The commit signature generalizes across three model families and to coding and other reasoning tasks, strengthens during reinforcement learning, and is absent in tested non-reasoning baselines. Using these signals, an adaptive monitor reduces generated tokens by 26--34% while retaining at least 92% of original accuracy, though it does not outperform a simpler baseline in net computation. These findings challenge the view that longer reasoning necessarily means continued refinement of the answer.",
+      "published": "2026-12-05T17:14:45Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09047",
+        "pdf": "https://arxiv.org/pdf/2612.09047"
+      },
+      "comment": "Accepted at the 40th Conference on Neural Information Processing Systems (NeurIPS 2026)",
+      "titleZh": "先承诺后探索:推理模型中的早期答案可解码性与后段思维链因果影响减弱",
+      "summaryZh": "扩展思维链常被认为在逐步精炼答案，但实测呈现另一种模式:推理模型早期就稳定内部表示，之后继续探索却对最终答案影响递减。在 DeepSeek-R1-7B 的数学与科学基准上，内部表示在思维链中位 10% 处即稳定，最终答案在 18% 处已可解码;后段激活的特征日益多样，但等激活质量下，扰动早期特征改变最终答案的频率是后段的 2–3 倍，答案 log-probability 的漂移为 1.5–4.6 倍。该「先承诺后探索」特征在三个模型家族以及代码等任务上可泛化，在强化学习中增强，在测试的非推理基线中缺失。据此构造的自适应监控器可减少 26–34% 生成 token，同时保留至少 92% 原始准确率，但净计算量不及更简单的基线。",
+      "score": 8,
+      "reason": "思维链因果结构分析，直击推理与 test-time scaling",
+      "deepDive": true
+    },
+    {
+      "id": "2612.09006",
+      "title": "MorphFlow: Dynamic Test-Time Topology Optimization for Agentic Workflow Orchestration",
+      "authors": [
+        "Liguang Liu",
+        "Daoyuan Li",
+        "Jiawen Kang",
+        "Zuyuan Yang",
+        "Xiaohuan Li",
+        "Shengli Xie"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Agentic workflow orchestration has emerged as a promising paradigm for improving LLM-based multi-agent systems, yet adapting workflow topology to individual queries remains challenging. Existing workflow search methods commonly optimize reusable structures at the dataset level, while query-adaptive orchestration must balance flexible topology modification with the constraints required for reliable execution. We propose MorphFlow, a reinforcement learning-based framework that treats workflow orchestration as Test-Time Topology Optimization over executable directed acyclic graphs. The key idea is validity-aware graph morphing. Rather than building workflows from scratch, MorphFlow refines existing graphs through typed atomic edit operations, with executability enforced by validity-aware screening and final-candidate selection. A compact masked Dueling-DQN policy is trained offline from execution feedback and paired with a population of high-performing graphs, forming a reusable topology prior. For inference, MorphFlow starts from this prior and performs a small number of graph-editing steps under a task-specific optimization trigger, using execution signals to select the final workflow. MorphFlow achieves 80.64% average performance across five benchmarks, outperforming all compared baselines. Its 3.48 MB trainable editing policy requires no LLM calls during graph rollout and can be reused without retraining across heterogeneous execution backbones, while remaining on the accuracy-inference-cost frontier.",
+      "published": "2026-12-05T16:12:30Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09006",
+        "pdf": "https://arxiv.org/pdf/2612.09006"
+      },
+      "comment": "Accepted to AAAI 2027 (Extended Version). 19 pages, 5 figures, 15 tables",
+      "titleZh": "MorphFlow:面向 Agent 工作流编排的动态测试时拓扑优化",
+      "summaryZh": "面向 LLM 多智能体系统的查询级工作流拓扑自适应问题:现有工作流搜索多在数据集层面优化可复用结构，难以按单条查询调整拓扑。MorphFlow 将编排建模为可执行有向无环图上的测试时拓扑优化，用带类型约束的原子编辑操作对已有图做有效性感知的变形，并以掩码 Dueling-DQN 从执行反馈离线训练小型编辑策略，配合高性能图种群构成可复用拓扑先验;推理时仅做少量编辑步并按执行信号选取最终工作流。在五个基准上平均达 80.64%，优于全部对比基线，3.48MB 策略在 rollout 中无需调用 LLM，且可跨异构执行后端复用而不重训。",
+      "score": 8,
+      "reason": "Agentic 工作流拓扑的 RL 编排，兼具 Agent 与 RL 后训练要素"
+    },
+    {
+      "id": "2612.08999",
+      "title": "The Idea Gap: Why Open LLM Agents Fail New Environments",
+      "authors": [
+        "Satyam Dwivedi",
+        "Nishi Kumari",
+        "Diwakar Mishra",
+        "Avinash Pandey",
+        "Anurag Purushottam",
+        "Pawan Rajput"
+      ],
+      "authorsTotal": 8,
+      "abstract": "When a language-model agent fails an unseen task, the score does not say what was missing: context, tools, time, a world model, a larger model, or the idea. We measure it on the agent's own failures: on ARC-AGI-3, where an agent must learn an unseen game from its actions, we replay 35 failed level attempts of the strongest open agent, restore its conversation and code, and continue under one change at a time against repeated runs of the unchanged agent. Clears with the level's key idea supplied minus clears without it is the agent's idea gap, corrected with a same-length placebo. Rules written from the game source and checked on the engine show the mechanics right and the idea missing in 22 of 35 failures. Context handling, repairs, prompting, reasoning effort, a cross-game library and offered world-model tools stay inside the unchanged range; a larger model of the same family falls below it. Two levers move clears in every setting, and they add: time, and the idea. Told it, the agent clears 116 of 157 public levels against 90 and its full-game score rises from 48.96 to 66.06; a same-length block of true but irrelevant rules recovers part of the gain. Ideas the agent writes for itself lower clears (76 against 90). A copy of the real engine as a simulator clears 9 of 22 idea-missing levels alone and 16 with the idea. We release the rules, cases, test set and protocol as a measure for any agent.",
+      "published": "2026-12-05T16:00:07Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08999",
+        "pdf": "https://arxiv.org/pdf/2612.08999"
+      },
+      "comment": "25 pages, 2 figures, 12 tables. Submitted to the ARC Prize 2026 Paper Track (ARC-AGI-3); Kaggle writeup: https://doi.org/10.34740/kaggle/w/125079. Code and data: https://github.com/maestrosatyam/arc-prize-2026",
+      "titleZh": "想法差距：开源 LLM Agent 为何在新环境中失败",
+      "summaryZh": "在 ARC-AGI-3 上重放最强开源 Agent 的 35 次失败关卡尝试，每次只改一个变量并与未改动的重复运行对比，用同长度安慰剂校正后量化缺的究竟是上下文、工具、时间、世界模型还是「想法」。由游戏源码写出并经引擎校验的规则显示，35 次失败中 22 次机制理解正确而关键想法缺失；而上下文、修复、提示、推理预算、跨游戏库与世界模型工具均无显著作用，同族更大模型反而更差。补上想法后，157 个公开关卡的通关数由 90 升至 116，整局分数由 48.96 升至 66.06，时间与想法两个杠杆可叠加，Agent 自写想法反降至 76。规则、用例、测试集与协议已开放，可作为衡量任意 Agent 的评测方法。",
+      "score": 8,
+      "reason": "Agent 失败归因与评测方法学，实验扎实，命中 Agent 方向"
+    },
+    {
+      "id": "2612.08976",
+      "title": "Transport KL: Sampler-Side Regularization for Off-Policy Language Model Reinforcement Learning",
+      "authors": [
+        "Ximeng Meng",
+        "Han Yang",
+        "Tianpei Yang"
+      ],
+      "authorsTotal": 3,
+      "abstract": "In asynchronous reinforcement learning (Async RL) for large language models (LLMs), samplers generate rollouts while the trainer updates the model. This overlap reduces delays caused by long responses. However, the off-policy lag introduced by asynchronous execution, together with differences between samplers and trainers even under identical weights, frequently induces training-inference mismatch (TIM), which can lead to training collapse in severe cases. Existing off-policy regularization methods mitigate this issue by penalizing the divergence between trainer policies or between the current trainer and historical samplers, but the model's actual generation behavior is governed by how the sampler responds to updated weights. These trainer-side constraints fail to capture the shift. To address this, we define Transport KL, a sampler-side proximal penalty that constrains the current sampling distribution relative to the historical sampling distribution that generated the data. Specifically, we propose Hidden-Calibrated Transport (HCT) to estimate the current sampling distribution. HCT uses the hidden-state difference between the sampler and trainer at the source weight version. It combines this difference with the trainer's hidden-state shift across weight versions. The estimate is differentiable within the training computation graph, so it can be used to compute the Transport KL penalty. Transport KL serves as a standalone regularizer compatible with other off-policy optimization algorithms. In our experiments, Transport KL outperforms other KL regularization baselines.",
+      "published": "2026-12-05T15:31:50Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08976",
+        "pdf": "https://arxiv.org/pdf/2612.08976"
+      },
+      "titleZh": "Transport KL:面向离策略语言模型强化学习的采样器侧正则化",
+      "summaryZh": "异步 RL 训练中，采样器与训练器的权重错位，加上同一权重下二者的实现差异，会造成训练-推理不匹配(TIM)，严重时导致训练崩溃;现有正则化方法都在训练器侧惩罚策略散度，无法刻画模型实际的生成行为。为此提出 Transport KL:一种采样器侧近端惩罚，约束当前采样分布相对于产生数据的historical采样分布，并用 Hidden-Calibrated Transport(HCT)估计当前采样分布——以源权重版本上采样器与训练器的隐状态差，叠加训练器跨权重版本的隐状态漂移，估计在训练计算图内可微，可直接作为独立正则项与现有离策略优化算法组合。实验表明 Transport KL 优于其他 KL 正则基线，适用于稳定大规模异步 RL 后训练。",
+      "score": 8,
+      "reason": "异步 RL 训练稳定性与离策略正则化，属后训练核心痛点"
+    },
+    {
+      "id": "2612.08936",
+      "title": "Training a 4B Lean Prover with Search and Reinforcement Learning: A Matched-Budget Comparison of Expert Iteration and GRPO",
+      "authors": [
+        "Bertil Braun"
+      ],
+      "authorsTotal": 1,
+      "abstract": "When a language model learns from its own attempts at a task with a checkable outcome, should it imitate only its successes, or should every step be rewarded by how much it helped? We study this choice in formal theorem proving, where Lean 4 checks every proof exactly. Our prover combines a 4-billion-parameter policy, a 2-billion-parameter value model that estimates how far a proof state is from done, and best-first search, trained in a closed loop on its own search trees. A first reinforcement-learning run raised the share of 2,000 held-out problems from the training distribution that the system proves from 36% to 62%. A follow-up study then trained several recipes for the same number of generated search tokens. At the full budget, expert iteration, which fine-tunes on the model's own verified proofs, and the best step-level reward we designed for Group Relative Policy Optimization (GRPO) solved nearly the same number of problems, although GRPO was 3.5 points ahead at half the budget. The value model mattered: swapping in the trained one accounted for roughly 30% of the first run's gain. Each step-level reward we tested favoured a different unwanted habit, and a cheap evaluation used during training ranked the recipes wrongly. Each comparison rests on a single training run; on miniF2F, outside the training distribution, the strongest variants gained about 6 points.",
+      "published": "2026-12-05T14:34:55Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08936",
+        "pdf": "https://arxiv.org/pdf/2612.08936"
+      },
+      "comment": "Technical report; 23 pages, 11 figures. Code: https://github.com/BertilBraun/LLM-Search-Lean-Proofs. Models and data: https://huggingface.co/BertilBraun",
+      "titleZh": "用搜索与强化学习训练 4B Lean 证明器:专家迭代与 GRPO 的等预算对比",
+      "summaryZh": "在结果可验证的任务上，模型应当只模仿自己成功的轨迹，还是给每一步按贡献分配奖励?该工作在 Lean 4 形式定理证明中做受控对比:4B 策略模型加 2B 价值模型估计证明状态距完成的程度，配合最佳优先搜索，并在自身搜索树上闭环训练。首轮 RL 把训练分布内 2000 道留出题的解决率从 36% 提到 62%;随后在等量生成搜索 token 预算下比较多种配方，全预算时专家迭代与最佳步级奖励的 GRPO 解题数几乎持平，但半预算时 GRPO 领先 3.5 个点，训练后的价值模型贡献了首轮约 30% 的增益。每种步级奖励都会诱发不同的不良习惯，训练期使用的廉价评估无法正确排序各配方;分布外的 miniF2F 上最强变体约提升 6 个点，可作为 RLVR 奖励设计与搜索增强后训练的参考。",
+      "score": 8,
+      "reason": "定理证明上的 RLVR 等预算对比，直接命中后训练与搜索方向"
+    },
+    {
+      "id": "2612.08921",
+      "title": "Short Branching: Revealing Early Resolvability in Software Engineering Agents",
+      "authors": [
+        "Minjae Gwon",
+        "Minseok Kim",
+        "Taesoo Kim",
+        "Sangdon Park"
+      ],
+      "authorsTotal": 4,
+      "abstract": "Software engineering agents incur additional costs as exploration continues, but further exploration does not always lead to better outcomes. We introduce short branching, a diagnostic method that samples short, edit-only continuations from intermediate states without further code inspection or testing. We analyze 444 rollouts on 111 SWE-rebench issues using mini-SWE-agent with GPT-5.6 Sol, Gemini 3.8 Flash, and DeepSeek V4 Flash, and Codex with GPT-5.6 Sol. In 54.6% of the 251 resolved rollouts, short branching reveals resolving paths shorter than the path to the first resolving base patch. Among 193 rollouts that end unresolved, 13 previously contained a resolving patch. Short branching finds resolving patches in 19 additional rollouts that never produced one. Through case studies, we categorize behaviors associated with delayed resolution and missed resolving opportunities, including repeated inspection, editing mistakes, and tests that miss issue requirements. Short branching reveals opportunities to improve the efficiency of software engineering agents and enables a more detailed and systematic analysis of how resolving opportunities are missed.",
+      "published": "2026-12-05T14:11:20Z",
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08921",
+        "pdf": "https://arxiv.org/pdf/2612.08921"
+      },
+      "comment": "18 pages, 8 figures, 9 tables",
+      "titleZh": "短分支：揭示软件工程Agent中的早期可解性",
+      "summaryZh": "软件工程Agent的探索过程持续产生成本，但更多探索未必带来更好结果。提出短分支诊断方法：从中间状态采样仅含编辑的短续写，不再做代码检查或测试，以探测该状态是否已接近可解。在111个SWE-rebench issue、444条rollout（mini-SWE-agent与Codex搭配多个模型）上，54.6%的已解决rollout中存在比首个解决基线补丁更短的解路径，并在19条原本从未成功的rollout中找出可解补丁。工作将延迟解决与错失可解机会归因于重复检查、编辑错误与测试未覆盖需求，为提升SWE Agent效率与失败分析提供系统化工具。",
+      "score": 8,
+      "reason": "SWE Agent失败与效率诊断，直接命中代码智能与Agent方向"
+    },
+    {
+      "id": "2612.08883",
+      "title": "From Refined Skills to Better Agents: Rewarding Skill Adherence",
+      "authors": [
+        "Jianxin Huang",
+        "Fengyuan Lu",
+        "Weinong Wang",
+        "Haotian Xu",
+        "Jingyi Peng",
+        "Takashi Isobe"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Skills provide agents with guidance on how to solve complex language and visual tasks. Yet supplying skills does not ensure that agents follow them, and task success alone cannot reveal how closely they follow these skills. We introduce Skill Adherence, a rubric-based measure of how closely agents follow the supplied skills, using an LLM to score agent trajectories against rubrics derived from those skills. To make skill adherence more beneficial for task completion and measure it more accurately, we refine skills and rubrics through a multi-agent process. We use Skill Adherence for agent evaluation to distinguish trajectories with the same outcome and assess the quality of skill guidance. We make improving skill adherence an explicit training target by adding the skill adherence score to the RL reward. Extensive agentic experiments show that our method achieves substantial improvements over standard GRPO (+9.4% for ALFWorld, +10.0% for EB-ALFRED), while improving sample efficiency through more informative training signals (44.3% fewer training steps on average for ALFWorld).",
+      "published": "2026-12-05T13:29:18Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08883",
+        "pdf": "https://arxiv.org/pdf/2612.08883"
+      },
+      "comment": "43 pages, 5 figures, including supplementary material",
+      "titleZh": "从精炼技能到更强的Agent:奖励技能遵循度",
+      "summaryZh": "Agent被提供技能提示后并不一定遵循，而任务成功率也无法反映遵循程度。作者提出Skill Adherence:用LLM依据由技能推导出的评分细则(rubric)对Agent轨迹打分，分辨结果相同但过程不同的轨迹，并通过多智能体流程精炼技能与rubric。该分数被直接加入RL奖励，作为显式训练目标。实验显示，该方法相较标准GRPO在ALFWorld上提升9.4%、EB-ALFRED上提升10.0%,ALFWorld平均训练步数减少44.3%，样本效率提升明显。",
+      "score": 8,
+      "reason": "Agentic RL奖励设计与技能遵循度，直接命中Agent与后训练方向"
+    },
+    {
+      "id": "2612.08826",
+      "title": "PIPA: Profile-Inferred Personalization Adaptation for Proactive Agent",
+      "authors": [
+        "Lam Nguyen",
+        "Huaze Tang",
+        "Yuanbo Tang",
+        "Keer Hu",
+        "Yang Li",
+        "Wenbo Ding"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Proactive agents must decide whether and how to assist before users explicitly ask for help. This requires inferring how a particular user tends to respond to assistance from limited interaction history. We introduce $PIPA$ (Profile-Inferred Personalization Adaptation), which represents each user through compact interaction skills that pair recurring contexts and intervention patterns with behavioral evidence of receptivity. PIPA maintains a probabilistic belief over these preferences and uses profile conditioned simulation to choose among remaining silent, asking, suggesting, or acting. Across three LLM backbones, PIPA improves proactive timing, and on two of the three it substantially improves intention prediction. The reconstructed profiles are user-specific and predictive of held-out behavior: replacing a user's profile with another user's reduces proactive-timing AUROC from $0.891$ to $0.492$. Controlled ablations separately test the contributions of user-specific representation, posterior uncertainty, and uncertainty-sensitive intervention selection. In particular, we compare posterior sampling against a compute-matched posterior-mean variant and isolate the effect of the uncertainty penalty while holding the user representation and simulator fixed. Attached to five agent harnesses on $π$-Bench, PIPA improves all $30$ harness--backbone--metric comparisons, with mean gains of $+3.55$ PROC and $+3.79$ COMP.",
+      "published": "2026-12-05T12:15:36Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08826",
+        "pdf": "https://arxiv.org/pdf/2612.08826"
+      },
+      "titleZh": "PIPA：面向主动式 Agent 的画像推断个性化适配",
+      "summaryZh": "主动式 Agent 需要在用户开口前判断是否介入、如何介入，关键在于从有限交互历史推断该用户对帮助的接受倾向。PIPA 用紧凑的「交互技能」刻画用户，把反复出现的上下文与介入模式和行为接受度证据配对，维护对这些偏好的概率信念，并以画像为条件的模拟在保持沉默、询问、建议、直接行动之间做选择。在三个 LLM 主干上改善了介入时机，其中两个主干上意图预测明显提升；将用户画像替换为他人后，时机判断 AUROC 从 0.891 降至 0.492，消融实验分别隔离了用户特定表示、后验不确定性与不确定性敏感选择的作用。接入 π-Bench 的五个 agent harness 后，30 组 harness–主干–指标比较全部提升，平均增益为 +3.55 PROC 与 +3.79 COMP。",
+      "score": 8,
+      "reason": "主动式 Agent 的画像个性化与介入决策，多 harness 验证扎实"
+    },
+    {
+      "id": "2612.08718",
+      "title": "How Much of Post-Training Is an Input?",
+      "authors": [
+        "Zedong Peng"
+      ],
+      "authorsTotal": 1,
+      "abstract": "A sentence in the prompt can change a language model's output completely. Could a real post-training stage $P \\to T$ also be written as an input to $P$? We measure this in distribution, as the share of the stage's KL divergence that an input $c$ closes on $T$'s own responses to held-out prompts, $R(c) = 1 - \\mathrm{KL}(T \\| P_c) / \\mathrm{KL}(T \\| P)$. On the SFT$\\to$DPO stage of OLMo 2 (1B, 32B) and Tülu 3 (8B), no text we tried closes more than 0.02 of it on prompts from the DPO training pool: hand-written and model-written descriptions, the best of 96 searched prompts, gradient-optimized tokens, and demonstrations all fail, even where a prompt moves benchmark scores part of the way. Sixteen learned input vectors close 0.64-0.67; at 8B they reach real DPO's AlpacaEval reward and its GSM8K and MATH-500 accuracy, and close over half of the IFEval gap. At 32B they reach its accuracy on both math benchmarks. As a control, we build stages from one known sentence. Distilling the sentence into the weights gives a stage that the sentence itself recovers at 0.75-0.90 and that our text search, run without the sentence, recovers at 0.52-0.63, so the measure detects a text-recoverable stage when there is one. DPO on answer pairs sampled with and without the same sentence (2.8k pairs, one per prompt) gives a stage that the sentence recovers at no more than 0.24 at any strength: at this scale, a preference that fits in one sentence does not give a DPO stage that the sentence recovers.",
+      "published": "2026-12-05T09:18:26Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08718",
+        "pdf": "https://arxiv.org/pdf/2612.08718"
+      },
+      "comment": "22 pages, 4 figures. Code and data: https://github.com/zedong-peng/post-training-as-input",
+      "titleZh": "后训练有多大程度是一个输入?",
+      "summaryZh": "考察SFT→DPO后训练阶段能否被等价改写为对模型P的输入，提出以输入c闭合的KL散度占比R(c)=1-KL(T‖P_c)/KL(T‖P)作为分布层面的度量。在OLMo 2(1B、32B)与Tülu 3(8B)上，手写与模型撰写的描述、96条搜索提示中的最优者、梯度优化token与示例均无法闭合超过0.02;16个学习到的输入向量可闭合0.64–0.67,8B下达到真实DPO的AlpacaEval奖励及GSM8K、MATH-500准确率，并弥补过半IFEval差距。以已知句子蒸馏进权重作对照，句子自身可恢复0.75–0.90、文本搜索可恢复0.52–0.63，说明度量能检出文本可恢复的阶段;但用该句子采样的答案对做DPO，句子恢复不超过0.24，单句偏好不足以构成可文本恢复的DPO阶段。",
+      "score": 8,
+      "reason": "后训练可控性度量，DPO阶段分解与KL占比量有新意"
+    },
+    {
+      "id": "2612.08713",
+      "title": "QUILL: Query-Induced Readout Leverage for Long-Context Cache Eviction",
+      "authors": [
+        "Bao Nguyen",
+        "Hieu Trung Nguyen",
+        "Dimitris Tsaras",
+        "Ruifeng She",
+        "Wenao Ma",
+        "Xiaojin Fu"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Key--Value (KV) cache eviction is a powerful technique for long-context inference in large language models, bounding the memory and latency of decoding by keeping only a fixed budget of cached pairs. Existing training-free methods keep the pairs that are atypical in a single channel, either the key or the value. We find, however, that the channel in which atypicality signals importance is not fixed: it varies across models, some key-dominant and others value-dominant. What a pair contributes is neither channel in isolation but the readout it offers to the queries that attend to it, which couples the two. We therefore introduce QUILL (QUery-Induced readout Leverage for Long-context eviction), a training-free score that measures the atypicality of each pair on this readout. Under a mild assumption, the atypicality admits a closed form as a ridge leverage score that couples the values with the keys through the query covariance. A random-feature approximation further reduces the cost of the score from cubic to linear in the cache size for a fixed feature dimension, with a worst-case guarantee on the selected pairs. Extensive experiments demonstrate that QUILL surpasses state-of-the-art eviction baselines on both prefill-heavy and decoding-heavy tasks under tight cache budgets, and is the only method robust across models.",
+      "published": "2026-12-05T09:04:06Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08713",
+        "pdf": "https://arxiv.org/pdf/2612.08713"
+      },
+      "comment": "Accepted at AAAI 2027. Extended version with appendix. 45 pages, 19 figures, 21 tables. Code: https://github.com/nguyenngocbaocmt02/QUILL",
+      "titleZh": "QUILL：面向长上下文缓存驱逐的查询诱导读出杠杆",
+      "summaryZh": "现有无需训练的 KV cache 驱逐方法只在 key 或 value 单通道上判断\"非典型性\"，但重要性信号所属通道随模型而变，导致方法难以跨模型通用。QUILL 把每个键值对的价值重新定义为它对接入查询所提供的\"读出\"，在该读出上度量非典型性，并在温和假设下导出闭式解——一个通过查询协方差把 value 与 key 耦合起来的 ridge leverage score；再用随机特征近似把打分复杂度从缓存规模的三次降为线性，并给出所选键值对的最坏情况保证。在紧预算的 prefill 密集与 decoding 密集任务上，QUILL 均超过现有最优驱逐基线，且是唯一在多种模型上稳定有效的方法。",
+      "score": 8,
+      "reason": "KV cache 驱逐新准则，理论闭式解加线性近似，直接命中长上下文推理效率"
+    },
+    {
+      "id": "2612.08683",
+      "title": "Universal Neuralese: Cross-Family KV-Cache Communication for Multi-Agent LLM Swarms",
+      "authors": [
+        "Ayan Bandyopadhyay"
+      ],
+      "authorsTotal": 1,
+      "abstract": "In multi-agent LLM systems, workers usually communicate with the coordinator in English, which then needs to be decoded token by token. Direct internal state transfer avoids the decoding process but it is unclear how much information can be transferred between models of different families. We demonstrate that frozen models from three families can send messages to a fourth via its KV cache without producing any output words, with accuracy within a point of English summaries on 8-way code routing tasks. To achieve that, we train one translator for a single sender and add additional senders using closed-form orthogonal Procrustes rotation per layer without any gradient-based training. We discovered that KV handoff is 16.6 to 19.4 times faster than generating English summaries under a matched coordinator protocol. The pure KV-swarm does not perform as well as English on a more difficult version of the problem where all identifiers are stripped. We discovered that our Words-Before-KV (WBK) technique, which sends 16 words copied from the input ahead of a scaled KV cache, significantly outperforms English on this harder task (85.60% vs 77.04%) at 15.9 times lower latency. WBK also outperforms 16 copied words without KV on a strictly untouched 717-problem replication set. However, the KV cache does not provide statistically significant improvements over 16 copied words on Wikipedia retrieval, code generation and math word problems. Our findings suggest that, at least at 1B-1.7B scale, cross-family KV transfer is quite good for routing and adds to copied words on stripped code, but loses too many details for effective retrieval and synthesis.",
+      "published": "2026-12-05T08:27:24Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08683",
+        "pdf": "https://arxiv.org/pdf/2612.08683"
+      },
+      "comment": "18 pages, 3 figures, 7 tables",
+      "titleZh": "Universal Neuralese：面向多智能体 LLM 集群的跨模型家族 KV-Cache 通信",
+      "summaryZh": "多智能体系统里 worker 通常用英语向协调者汇报，协调者需逐 token 解码；直接传递内部状态虽可绕开解码，但跨模型家族到底能传多少信息并不清楚。该工作在三个家族的冻结模型上训练单个发送者的翻译器，再用逐层闭式正交 Procrustes 旋转把其余发送者对齐到第四个模型的 KV cache，无需梯度训练。8 路代码路由任务上准确率与英语摘要相差不到一个点，KV 传递比生成英语摘要快 16.6–19.4 倍；在剥离标识符的更难任务上纯 KV 不及英语，但先发 16 个原词再附缩放 KV 的 WBK 达到 85.60% 对 77.04%，延迟低 15.9 倍，并在 717 题复制集上优于纯复制 16 词。检索、代码生成与数学应用题上 KV 未带来显著增益，说明 1B–1.7B 规模下跨家族 KV 传递适合路由类任务，细节丢失后难以支撑检索与综合。",
+      "score": 8,
+      "reason": "跨家族 KV cache 通信用于多智能体协作，机制新颖且有量化加速"
+    },
+    {
+      "id": "2612.08593",
+      "title": "LiveWorldBench: Can Frontier Agents Operate in Live and Real-time Worlds?",
+      "authors": [
+        "Prince Zizhuang Wang",
+        "Yuding Wang",
+        "Yingtao Luo",
+        "Zelong Xu",
+        "Aojie Yuan",
+        "Xiaolin Zhou"
+      ],
+      "authorsTotal": 17,
+      "abstract": "AI agents increasingly act in worlds that do not wait for them, from software and games to robots: a dispatch queue fills while the agent reads it, a conveyor keeps moving while it plans a pick, and a match goes on while it chooses a move. Benchmarks for these agents, whether they operate computers or control robots, almost always freeze the world between actions, and the few that let the clock run use worlds built for the test and grade only pass or fail at a single speed. We introduce LiveWorldBench, a benchmark that asks whether agents can operate in real time. Its tasks run on the world's own clock in real software, real games and live robot physics, and each outcome is checked by a task-specific verifier rather than a judge model. A gateway places every look, every input and every world event on one clock, so tasks can also be run at several tempos and under a paused control. We evaluate 18 configurations of frontier and open-weight models, including faster inference tiers and a sweep of reasoning effort. Only 3.7% of trials pass, most tasks are solved by no configuration, and no open-weight model passes a single trial. Agents mostly fail on pace: in 60% of frontier trials the agent acts too late or too rarely for the world. A tempo sweep confirms it: on the tasks that support it, closed models pass 22.9% of trials under the paused control, 12.2% at half speed, 7.6% at native speed and 0.3% at double speed. Faster inference helps only models that already decide well, and more reasoning does not help at all.",
+      "published": "2026-12-05T05:45:18Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08593",
+        "pdf": "https://arxiv.org/pdf/2612.08593"
+      },
+      "comment": "18 pages, 11 figures. Project page: https://agentfrontierlab.org/LiveWorldBench/ Code: https://github.com/agentfrontier-ai/LiveWorldBench",
+      "titleZh": "LiveWorldBench：前沿智能体能否在实时、真实的世界中操作？",
+      "summaryZh": "现有智能体基准几乎都在动作之间冻结世界，少数让时钟运行的工作也只在自己构建的环境中按单一速度判定成败，无法衡量实时操作能力。LiveWorldBench 让任务在真实软件、真实游戏与实时机器人物理中按世界自身的时钟运行，并用网关把每次观察、每次输入和每个世界事件对齐到同一时钟，由任务专用验证器而非裁判模型判定结果，支持多种节奏与暂停对照。评测 18 种前沿与开源模型配置，仅 3.7% 的试验通过，多数任务无任何配置解出，开源权重模型零通过；60% 的前沿试验失败源于动作过晚或过少，节奏扫描显示通过率从暂停下的 22.9% 降至半速 12.2%、原速 7.6%、双倍速 0.3%。该基准把实时性作为一等评测维度，适用于衡量 Agent 在动态环境中的节奏控制与决策时延。",
+      "score": 8,
+      "reason": "实时 Agent 基准，直击 Agent 评测与推理时延，方法系统"
+    },
+    {
+      "id": "2612.08568",
+      "title": "Escaping Policy Contraction: Contraction-Aware PPO (CaPPO) for Stable Language Model Fine-Tuning",
+      "authors": [
+        "Dun Yuan",
+        "Di Wu",
+        "Xue Liu"
+      ],
+      "authorsTotal": 3,
+      "abstract": "Reinforcement learning from human feedback (RLHF) with proximal policy optimization (PPO) is widely used but often yields less diverse outputs than supervised fine-tuning, suggesting an effect in which the policy's support contracts during on-policy optimization. We formalize this \"policy contraction\" with the Support Retention Ratio (SRR) - the share of SFT completions that retain non-negligible probability under the RL policy - and additionally track token-entropy, Kullback-Leibler (KL) divergence to the reference, and repetition. We propose Contraction-Aware PPO (CaPPO), a minimum-norm multi-gradient update that co-optimizes reward, entropy, and KL, paired with a controller that steers exploration toward a target token entropy. On HH-RLHF, Summarize-from-Feedback, and UltraFeedback with Qwen2-7B, Qwen2.5-14B, Mistral-7B-Instruct, and Llama-3-8B-Instruct, CaPPO increases win rate by 2 to 4 points over PPO and improves diversity, gaining 0.2 to 0.3 higher SRR. The gains persist under decoding sweeps and are robust to reward scaling and critic variance. Treating reward, diversity, and stability as first-class objectives, CaPPO mitigates contraction without sacrificing alignment performance.",
+      "published": "2026-12-05T04:47:13Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08568",
+        "pdf": "https://arxiv.org/pdf/2612.08568"
+      },
+      "comment": "Published as a conference paper at ICLR 2026",
+      "titleZh": "逃离策略收缩：面向稳定语言模型微调的收缩感知PPO（CaPPO）",
+      "summaryZh": "PPO-based RLHF 会让策略的输出支撑集收缩，多样性明显低于 SFT。工作用 Support Retention Ratio（SRR）量化该现象，即 SFT 完成样本在 RL 策略下仍保留不可忽略概率的比例，并辅以 token 熵、对参考模型的 KL 与重复率共同刻画。方法 CaPPO 把奖励、熵、KL 三个目标写成最小范数多梯度更新，并加一个控制器把探索拉向目标 token 熵。在 HH-RLHF、Summarize-from-Feedback、UltraFeedback 上，用 Qwen2-7B、Qwen2.5-14B、Mistral-7B-Instruct、Llama-3-8B-Instruct 测试，胜率比 PPO 高 2–4 个点，SRR 提升 0.2–0.3，且在解码参数扫描、奖励缩放与 critic 方差扰动下保持稳定。",
+      "score": 8,
+      "reason": "面向 PPO 后训练多样性收缩，方法清晰、多模型验证扎实"
+    },
+    {
+      "id": "2612.08556",
+      "title": "GUI-Geass: Reducing the Cost of GUI Agents via Region-of-Interest Observation",
+      "authors": [
+        "Zhenxu Zhu",
+        "Jiecheng Jiang",
+        "Yanwen Xia"
+      ],
+      "authorsTotal": 3,
+      "abstract": "GUI agents are expensive to run: a major overhead comes from the screenshots, which the model needs to understand the task state and decide the next action. Some methods reduce this overhead by retraining the model or pruning tokens inside it, but they need access to the model's internals and are difficult to apply to closed models. We take a different approach: reducing visual tokens from the agent's perspective. Our key insight is that each model call needs high-resolution detail in only a small part of the screen, such as the area that shows whether the last action worked. We propose GUI-Geass, an observation harness that plugs in before each model call. It never touches the model, so it works with open and closed models. GUI-Geass gives each model call a low-resolution view of the whole screen and one or more high-resolution crops of regions of interest (ROIs). The challenge is to keep the ROI small and cheap to select, yet sufficient for the call. To address this, a small learned selector reads the task and selects the ROI by the job of each call. For example, it can select one ROI to check the last action and another to decide the next action. When the ROI is inaccurate, the view can still show a rough picture of what it misses. We evaluate GUI-Geass on OSWorld-Verified and WebArena-Verified. On average, it reduces tokens by 40% and task cost by 39%, while lowering the success rate by only 1.1 points compared with full-resolution screenshots.",
+      "published": "2026-12-05T04:28:46Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08556",
+        "pdf": "https://arxiv.org/pdf/2612.08556"
+      },
+      "titleZh": "GUI-Geass：通过兴趣区域观测降低 GUI Agent 的运行成本",
+      "summaryZh": "GUI Agent 的截图输入开销很大，而现有降本方法需改动模型内部或重新训练，难以用于闭源模型。GUI-Geass 在每次模型调用前做观测封装：提供整屏低分辨率视图，并附上一到多个兴趣区域（ROI）的高分辨率裁剪，由一个小型学习式选择器依据任务和该次调用的职责来挑选 ROI。在 OSWorld-Verified 与 WebArena-Verified 上，它平均减少 40% token、降低 39% 任务成本，成功率仅下降 1.1 个点，且不触碰模型本体，对开源与闭源模型通用。",
+      "score": 8,
+      "reason": "GUI Agent 观测降本，harness 层方法与双基准实测，命中 Agent 方向"
+    },
+    {
+      "id": "2612.08539",
+      "title": "GameRecon: Benchmarking and Advancing Interactive World Reconstruction through Recursive Self-Improvement",
+      "authors": [
+        "Hongmin Zhan",
+        "Fanrui Zhang",
+        "Guoxin Wang",
+        "Yunwei Jiang",
+        "Sizhuo Zhou",
+        "Tianqi You"
+      ],
+      "authorsTotal": 9,
+      "abstract": "Games provide controllable microcosms of the real world, where reconstruction requires recovering visual appearance and the complex dynamics governing action-driven evolution. We introduce GameRecon-Bench, a benchmark comprising 32 games implemented using browser-based technologies, Three.js, and Godot, where multimodal agents use a unified action-observation interface to explore reference games without source-code access and reconstruct offline-runnable replicas within a fixed time budget. To assess reconstruction fidelity, we develop a function-aware evaluation framework based on game-specific semantic trees that organize runtime, visual, and source-code evidence into hierarchical functional criteria. The framework systematically evaluates reconstruction quality along two complementary dimensions, Intrinsic Logic and External Rendering, while providing fine-grained, function-level feedback. Evaluations across ten model-harness configurations reveal that reconstructing game progression and outcomes remains more challenging than session control and recovery, with mean scores of 47.50 and 60.03, respectively. To address these limitations, we propose ReconEvolve-rsi, a recursive self-improvement framework that operates without updating model weights. Through dual-loop optimization, it jointly evolves exploration and construction strategies and the mechanism that generates them. On eight held-out games, ReconEvolve-rsi improves Intrinsic Logic and External Rendering scores by 17.62 and 31.45 points, respectively, over the initial agent, outperforming a time-matched control. Together, GameRecon-Bench and ReconEvolve-rsi provide a systematic framework for evaluating and improving interactive world reconstruction, demonstrating that function-level feedback can drive improvements that generalize to unseen games.",
+      "published": "2026-12-05T04:09:23Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08539",
+        "pdf": "https://arxiv.org/pdf/2612.08539"
+      },
+      "comment": "27 pages, 18 figures, 12 tables. Project page and code: https://github.com/learnmorezhan/GameRecon",
+      "titleZh": "GameRecon:基准测试并推进交互式世界重建的递归自我改进",
+      "summaryZh": "多模态智能体在无源码条件下探索游戏并重建可离线运行的复刻品，此前既缺乏评测标准，也缺乏有效改进手段。工作构建 GameRecon-Bench:32 个基于浏览器技术、Three.js 与 Godot 实现的游戏，统一动作—观察接口，并配套基于游戏语义树的功能感知评测框架，沿内在逻辑与外部渲染两维给出函数级反馈;同时提出不更新模型权重的 ReconEvolve-rsi 双循环框架，联合进化探索与构建策略及其生成机制。十种模型-harness 配置下，游戏进程与结果重建(47.50)明显难于会话控制与恢复(60.03);在八个留出游戏上，该方法将两维得分分别提升 17.62 与 31.45，超越等时对照组。结果表明功能级反馈可泛化至未见游戏，适用于智能体环境合成与自进化研究。",
+      "score": 8,
+      "reason": "Agent 环境合成与递归自我改进，兼具新基准与评测框架"
+    },
+    {
+      "id": "2612.08483",
+      "title": "DeepWork: A Four-Tier Live-Browser Enterprise Benchmark and Forkable RL Gym",
+      "authors": [
+        "Bhavani Kalisetty",
+        "Arjun Chintapalli"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Single-workflow browser benchmarks are saturating: top closed agents exceed 90% success on our prior 113-task suite (Simulations), yet fail on real office work combining conflicting policies, linked spreadsheet repair, collateral safety, and finite step budgets. We introduce DeepWork, a 306-task live headless-Chrome benchmark and copy-on-write forkable RL gym spanning ten coupled enterprise apps, six verticals, four difficulty tiers (L1-L4), and five isolated splits. Episodes run strictly through browser and file UIs with zero backend SQL, zero LLM judges, and signed SHA-256 receipts. On a 13-model Frontier Latin Square (156 runs) at maximum reasoning effort, strict Pass@1 falls monotonically across six labs from 94.4% (L1) to 83.3% (L2), 44.4% (L3), and 0.0% (L4), spanning 75.0% to 25.0% over a 112x cost spread (0/39 on Tier 4). For single-GPU browser RL, we pair >15x faster prefix-cached vLLM rollouts and pure-Triton Gated DeltaNet kernels with strictly on-policy updates inside a <3% rank-8 LoRA trust region and stratified Pareto sentinels. Trained strictly on TRAIN, Qwen3.5-9B reaches 24/24 safety, beats 44x larger Qwen 3.5 397B on Frontier L2 at 19x lower cost, cuts training loops 6.1x (66.7% dev pass@4, $0.082/pass), and reaches 0.767 zero-shot L3 Tier-1. Finally, a four-bucket trajectory audit separates model errors from app friction and truncation: authentic SaaS/Excel fixes cut frozen 9B eval loops 3.0x without relaxing verifiers, while raising frozen Qwen 3.8 27B's thinking cap (1,536 to 3,072 tokens) removes 95/100 truncation failures and lifts Pass@1 from 25.0% to 65.2% (15/23, p=0.0019), leaving Hardened Tier 4 (58.8% of the catalog) at 0.0%.",
+      "published": "2026-12-05T02:03:18Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08483",
+        "pdf": "https://arxiv.org/pdf/2612.08483"
+      },
+      "comment": "19 pages, 5 figures, 6 tables. Project page and public sample catalog: https://rtrvr.ai/deepwork",
+      "titleZh": "DeepWork:一个四层实时浏览器企业基准与可分叉 RL Gym",
+      "summaryZh": "单工作流浏览器基准趋于饱和:顶级智能体在旧版 113 任务集上成功率超 90%，却在冲突政策、跨表修复、附带损害与有限步数并存的真实办公任务上失效。DeepWork 提供 306 个任务的无头 Chrome 实时基准与写时复制可分叉 RL 训练场，覆盖 10 个耦合企业应用与 L1–L4 四档难度，回合仅经浏览器与文件界面执行且不用 LLM 评委。13 模型评测中严格 Pass@1 从 94.4%(L1)降至 83.3%、44.4% 与 0.0%(L4);单卡浏览器 RL 结合前缀缓存 vLLM 与纯 Triton Gated DeltaNet 内核，在 rank-8 LoRA 信任域内做严格 on-policy 训练，Qwen3.5-9B 与比它大 44 倍的 Qwen 3.5 397B 在 Frontier L2 上对比，成本低 19 倍，零样本 L3 达 0.767。",
+      "score": 8,
+      "reason": "企业级浏览器 Agent 基准与可分叉 RL 训练场，直接命中 Agent 与 Agentic RL"
+    },
+    {
+      "id": "2612.08480",
+      "title": "SN-Bridge: Stabilizing Off-Policy LLM Reinforcement Learning via Joint Self-Normalization",
+      "authors": [
+        "Zehua Liu"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Decoupled asynchronous reinforcement learning for large language models separates rollout engines from distributed learners, introducing policy staleness, training--inference mismatch from differing engines and low-bit quantization, and discrete expert routing divergence in Mixture-of-Experts (MoE) models. Existing off-policy stabilizers trade stability against target alignment: importance sampling targets the learner policy but produces heavy-tailed ratios requiring proximal recomputation and clipping, whereas additive score centering preserves unit weights and baseline-shift invariance but anchors updates to the stale rollout policy. Analyzing weighted-and-centered logit updates, we show that exact baseline-shift invariance holds if and only if the multiplicative weight and additive baseline are locked by one nonnegative measure---explaining clipped-IS drift and why scale-normalized bounded weights require rollout information beyond a single scalar probability. We introduce Self-Normalized Shadow Bridge (\\texttt{SN-Bridge}), which draws $M$ i.i.d.\\ shadow tokens alongside each emitted token and jointly self-normalizes bridge weights and the empirical baseline over the resulting exchangeable set. For every finite $M$, \\texttt{SN-Bridge} is the exact logit gradient of a sampled-selection objective, simultaneously yielding zero baseline-shift drift, bounded per-token logit updates, and loss-path log-partition cancellation without full-vocabulary softmax or loss-side backward TP collectives.",
+      "published": "2026-12-05T01:57:51Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08480",
+        "pdf": "https://arxiv.org/pdf/2612.08480"
+      },
+      "titleZh": "SN-Bridge:通过联合自归一化稳定 Off-Policy LLM 强化学习",
+      "summaryZh": "异步解耦的 LLM RL 将 rollout 引擎与学习器分离，带来策略陈旧、训推不一致(含低比特量化)与 MoE 专家路由分歧等 off-policy 问题;现有稳定器难以兼顾:重要度采样比值重尾、需裁剪与近端重算，加性 score centering 虽保持单位权重却锚定陈旧策略。论文从加权并中心化的 logit 更新出发，证明精确的 baseline-shift 不变性当且仅当乘性权重与加性 baseline 由同一非负测度锁定时成立，并提出 SN-Bridge:为每个输出 token 采样 M 个 i.i.d. 影子 token，在可交换集合上联合自归一化 bridge 权重与经验 baseline。对任意有限 M，它都是某个采样选择目标的精确 logit 梯度，同时给出零 baseline 漂移、逐 token 有界 logit 更新，并免去全词表 softmax 与 loss 侧反向 TP 集合通信。",
+      "score": 8,
+      "reason": "异步 off-policy RL 稳定性理论与方法，直击后训练工程痛点"
+    },
+    {
+      "id": "2612.08451",
+      "title": "EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization",
+      "authors": [
+        "Hongjun Liu",
+        "Shuyu Chen",
+        "Kaiser Sun",
+        "Ruohao Li",
+        "Chen Zhao"
+      ],
+      "authorsTotal": 5,
+      "abstract": "Multimodal agents rely on historical visual observations to support long-horizon decisions, yet retaining such evidence incurs growing context, key-value (KV) cache, and execution costs. Effective memory management must preserve decision-relevant information at appropriate fidelity while accounting for the cost of updating cached history. We introduce EffiMem, a framework that integrates compression-conditioned visual adaptation, loss-guided memory allocation, and cache-aware execution. EffiMem supports multiple historical representation levels, jointly optimizes memory fidelity and rewrite boundaries according to predicted decision loss and serving cost, and consolidates memory updates through shared suffix reconstruction. Across AndroTMem-Bench and MMLongBench-Doc, our fixed-batch memory controller matches or improves upon performance using the full history while reducing execution time by 61-87%, with additional savings in resident KV usage and uncached computation. Joint planning further reduces historical memory tokens by 50.2% and uncached computation by 57.1% relative to fixed-batch control, with comparable GUI completion. Our results establish that jointly optimizing memory fidelity and cache-aware execution is an effective approach to reducing the cost of long-horizon multimodal agents while preserving task performance.",
+      "published": "2026-12-05T00:37:47Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08451",
+        "pdf": "https://arxiv.org/pdf/2612.08451"
+      },
+      "comment": "22 pages, 9 figures, 13 tables",
+      "titleZh": "EffiMem:通过保真度与缓存联合优化的高效多模态Agent记忆",
+      "summaryZh": "长程多模态Agent需要保留历史视觉观察，但完整历史会带来上下文、KV cache与执行开销的持续膨胀。EffiMem把压缩条件化的视觉适配、损失引导的记忆分配与缓存感知执行整合到一个框架中:支持多种历史表示保真度，依据预测决策损失与serving成本联合决定记忆保真度和重写边界，并通过共享后缀重建合并记忆更新。在AndroTMem-Bench与MMLongBench-Doc上，固定批次控制器在匹配或超过全历史性能的同时将执行时间降低61–87%，常驻KV占用与未缓存计算也一并下降;联合规划相对固定批次进一步减少历史记忆token 50.2%、未缓存计算57.1%,GUI任务完成率相当。该结果表明记忆保真度与缓存感知执行需要协同优化，为长程多模态Agent的部署成本控制提供了可复用思路。",
+      "score": 8,
+      "reason": "多模态Agent记忆与KV cache联合优化，命中Agent与系统效率方向"
+    },
+    {
+      "id": "2612.09079",
+      "title": "LLMGD: Compressing LLMs with Layerwise Geodesic Distances",
+      "authors": [
+        "Soumen Sikder Shuvo",
+        "Jinwen Wu",
+        "Zhuo Feng"
+      ],
+      "authorsTotal": 3,
+      "abstract": "Compressing large language models (LLMs) requires knowing which layers can tolerate pruning or reduced precision. We introduce LLMGD, a layer-sensitivity metric computed from the geometry of the whole calibration population rather than from a statistic of a layer's weights, activations or gradients. A graph is built over all calibration samples at a layer's input and again at its output, each graph is turned into a symmetric positive definite (SPD) precision matrix through a probabilistic graphical model, and the score is the affine-invariant Riemannian distance between the two matrices. We characterize what this distance measures: LLMGD is the $\\ell_2$ norm of the log generalized eigenvalues of the two precision matrices, while the $\\ell_\\infty$ norm of the same vector is the Thompson metric, which equals the log distortion of the two quadratic forms and bounds the layer's node-restricted bi-Lipschitz constant. Applied to a layer's clean and quantized representations, the same identity bounds the geometric damage quantization causes. Against nine layer-sensitivity criteria on 24 models from ten families (1.3B to 32B parameters), including Hessian-trace, Fisher, gradient-based and quantization-aware criteria, LLMGD matches the strongest of them in the number of high-precision layers needed for mixed-precision quantization, using only forward passes through the unquantized model. It also clearly outperforms cosine similarity, giving a 1.34x weight-memory reduction against 1.26x at the same quality target. For layer pruning, blockwise LLMGD yields post-pruning perplexity up to 8x lower than cosine-similarity selection and 17x lower than KL-divergence selection on OPT models. On mathematical reasoning, keeping four LLMGD-selected layers in FP16 recovers most of the accuracy lost to INT4.",
+      "published": "2026-12-05T17:50:50Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09079",
+        "pdf": "https://arxiv.org/pdf/2612.09079"
+      },
+      "titleZh": "LLMGD：用逐层测地距离压缩大语言模型",
+      "summaryZh": "为大模型选层做剪枝或混合精度量化，需要判断哪些层对扰动不敏感，而现有准则多依赖权重、激活或梯度的统计量。LLMGD 在每层输入与输出处分别对所有校准样本建图，通过概率图模型将图转换为正定精度矩阵，再以两矩阵间的仿射不变黎曼距离度量层敏感度；论文证明该距离等于对数广义特征值的 ℓ2 范数，其 ℓ∞ 版本为 Thompson 度量，可界定量化造成的几何损伤。在 24 个模型（1.3B–32B）上与九种准则对比，仅用前向传播即匹配最强准则所需的高精度层数，权重内存压缩 1.34x（余弦为 1.26x）；块级剪枝后，其困惑度最多比余弦选择低 8 倍，最多比 KL 选择低 17 倍。",
+      "score": 7.5,
+      "reason": "量化与剪枝的层级敏感度新度量，理论完整、实验系统，属系统效率方向"
+    },
+    {
+      "id": "2612.08965",
+      "title": "Large language models cite what they can find and read",
+      "authors": [
+        "Andres Algaba",
+        "Ines Costa Carrapico",
+        "Bert Verbruggen",
+        "Brecht Verbeken",
+        "Vincent Ginis"
+      ],
+      "authorsTotal": 5,
+      "abstract": "The bibliography of a policy brief gives readers a starting point for checking its claims. How do large language models choose which sources to include? We traced 80 briefs written by GPT-5.5 and Claude Opus 4.8 on 20 tasks from the European Commission's Joint Research Centre. On the same task, the two systems' bibliographies shared, on average, only 4.6% of the sources that either cited. For an individual brief, the share of references that we could match from the professional document on the same task averaged 13.3% for GPT-5.5 and 14.2% for Claude. We then asked six models to choose five sources from the same ten candidates on each of sixteen tasks. Withholding one candidate's longer excerpt, while keeping its title, web address, snippet and nine competitors unchanged, lowered its selection rate by 19.8 to 39.6 percentage points across the six models. Every 95% confidence interval excluded zero. For the two models that wrote the briefs, unrelated text of the same length did not restore selection. Both chose the source more often when its competitors also lost their excerpts, as one would partly expect when five sources must be chosen. Giving both models the same excerpts increased the overlap between their selections from 56.3% to 66.4%. Institutions evaluating research systems can compare what the systems find through their own searches and what they choose when given the same source material.",
+      "published": "2026-12-05T15:18:27Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08965",
+        "pdf": "https://arxiv.org/pdf/2612.08965"
+      },
+      "comment": "27 pages, 7 figures, 5 tables",
+      "titleZh": "大语言模型引用它们能找到并读到的东西",
+      "summaryZh": "考察大语言模型撰写政策简报时如何挑选引用来源：追踪 GPT-5.5 与 Claude Opus 4.8 就欧盟联合研究中心 20 个任务写出的 80 篇简报，同一任务下两系统书目平均仅 4.6% 的来源重合，与同任务专业文档参考文献的匹配率分别为 13.3% 与 14.2%。再让六个模型在 16 个任务上各从 10 个候选源中选 5 个，仅撤掉某一候选的长摘录（保留标题、网址与片段）就使其被选率下降 19.8 至 39.6 个百分点，95% 置信区间均不含零；换成等长无关文本无法恢复，而提供相同摘录使两模型的选择重合度从 56.3% 升至 66.4%。说明来源可及性而非内容本身主导引用选择，为机构对照系统自主检索结果与给定材料下的选择提供了可复用方法。",
+      "score": 7.5,
+      "reason": "LLM 选源与引用行为的受控评测，方法清晰、数据扎实"
+    },
+    {
+      "id": "2612.08857",
+      "title": "First-to-Repeat Sampling (F2R): Adaptive Majority Voting at a Fraction of the Cost",
+      "authors": [
+        "Bar Alon",
+        "Din Alon",
+        "Lior Wolf"
+      ],
+      "authorsTotal": 3,
+      "abstract": "Majority voting, or self-consistency, samples N rollouts per question and returns the most frequent answer. The budget N is fixed in advance and paid in full on every question, including the many questions where the model returns the same answer again and again. We study first-to-repeat sampling (F2R): draw rollouts one at a time and stop the moment some answer appears twice, then return that answer. F2R needs no threshold, no confidence estimate and no training, and the question distribution sets the budget. Across 15 benchmarks spanning math competitions, knowledge, medicine, reasoning and vision, and 8 models from 4B to 120B parameters spanning four model families and three architectures, F2R stops after 2.64 rollouts and recovers 79.5% of majority voting's improvement over pass@1, at 4% of its cost. Majority voting given three rollouts, slightly more compute, captures only 48%, because F2R spends two rollouts on questions the model has already settled and three or more on questions it has not. We also analyse the rule exactly, which identifies when stopping this early is safe and when it is not, and extends to the family that stops at the m-th repeat: parity with 64-vote majority voting is reached at m=5, using 11% of its rollouts.",
+      "published": "2026-12-05T12:59:22Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08857",
+        "pdf": "https://arxiv.org/pdf/2612.08857"
+      },
+      "comment": "Accepted to EACL 2027 (main conference). 19 pages, 4 figures",
+      "titleZh": "首重复采样(F2R):以极小代价实现自适应多数投票",
+      "summaryZh": "多数投票对每题固定采样N次并全额付出预算，即便模型早已反复给出同一答案。F2R改为逐条采样，某个答案第二次出现即停止并返回它，无需阈值、置信度估计或训练，预算由题目分布自适应决定。在覆盖数学、知识、医学、推理、视觉的15个benchmark与4B–120B的8个模型上，F2R平均2.64次采样即停，以4%的算力取得多数投票相对pass@1增益的79.5%，而3次采样的多数投票算力更高却只得48%。文中还精确分析该停止规则的适用边界，并推广到第m次重复才停止的族，m=5时以11%的采样量追平64票多数投票。",
+      "score": 7.5,
+      "reason": "test-time scaling 的效率改进，实验覆盖面广，直接相关"
+    },
+    {
+      "id": "2612.08852",
+      "title": "Specialize by Subtraction: Deployment-Specific Configuration of Coding Agents",
+      "authors": [
+        "Shu Chi",
+        "Xiangyu Wen"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Coding agents receive tool definitions and instructions for capabilities that a deployment may rarely use. We present specialization by subtraction, a deployment-level method for selecting a smaller tool set based on workload requirements, tool-use evidence, and dependencies. We preserve the definitions of retained tools and measure the effects on cost and completion over full task runs. On 50 Terminal-Bench tasks, specialization reduces recorded Claude Code charges by 24.2%, with a 78.0% completion rate for each configuration. On 24 held-out SWE-bench Verified tasks, it reduces Codex charges by 23.2%, with a 56.3% completion rate compared with 54.2% for the original configuration. On 20 new SWE-bench Pro tasks, a Claude Code configuration generated from terminal-task records and fixed after development validation records 15.0% lower charges and completes 95.0% of runs compared with 97.5% for the original. The 95% cost interval includes both an increase and a reduction. These results show how deployment-specific tool selection can reduce costs and why the selected configuration should be evaluated on the intended workload.",
+      "published": "2026-12-05T12:51:50Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08852",
+        "pdf": "https://arxiv.org/pdf/2612.08852"
+      },
+      "titleZh": "以减法实现专精：编码智能体的部署特定配置",
+      "summaryZh": "编码智能体往往携带部署中很少用到的工具定义与指令，带来额外成本与干扰。论文提出「以减法实现专精」：在部署层面依据工作负载需求、工具使用证据与依赖关系筛选更小的工具集，同时保留被选工具的定义，并在完整任务运行中测量成本与完成率的变化。在 50 个 Terminal-Bench 任务上，Claude Code 的记录费用降低 24.2%，各配置完成率均为 78.0%；在 24 个留出的 SWE-bench Verified 任务上，Codex 费用降低 23.2%，完成率 56.3%，高于原始配置的 54.2%。该方法为编码智能体的工具裁剪与部署定制提供了可操作流程，也说明选定配置须在目标工作负载上验证。",
+      "score": 7.5,
+      "reason": "编码智能体工具集裁剪与部署优化，Agent 方向扎实工作"
+    },
+    {
+      "id": "2612.08716",
+      "title": "Narrowing LLM Capabilities: Principles, Trade-Offs and Safety",
+      "authors": [
+        "Daniel Jarne Ornia",
+        "Francisco Madaleno",
+        "Nicholas Bishop",
+        "David Hyland",
+        "Francisco C. Pereira",
+        "Michael Wooldridge"
+      ],
+      "authorsTotal": 6,
+      "abstract": "We study the narrowing of broadly trained, generalist Large Language Models (LLMs), and how to turn them into specialists while remaining coherent, useful, and safe. Our main proposal is to interpret narrowing through a damage and repair pattern: perturb or restrict a model, then repair it (through fine-tuning or distillation) on the tasks one wants to retain. We develop this view around three parallel approaches: pruning and distillation, subspace compression and finetuning, and a novel method using diffusion processes in weight space. Furthermore, we study an emerging problem when narrowing models, where alignment and safety guardrails degrade alongside any other capability outside the narrowing target, and models become more compliant to harmful requests. We theoretically analyse the proposed narrowing approaches, and evaluate extensively how the methods result in successful (or unsuccessful) narrowing on selected tasks, how easy it is to recover degraded capabilities, and how narrowing affects model safety and alignment. Our results provide a fundamental set of guidelines, design approaches, and empirical examples for how to effectively narrow LLM agents, what trade-offs emerge from narrowing, and how to make sure narrow, specialist agents remain safe to use.",
+      "published": "2026-12-05T09:14:52Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08716",
+        "pdf": "https://arxiv.org/pdf/2612.08716"
+      },
+      "titleZh": "收窄 LLM 能力:原则、权衡与安全",
+      "summaryZh": "把通用大模型收窄为专家模型，同时保持其连贯、可用与安全。方法上把收窄拆成「损伤—修复」范式:先用剪枝加蒸馏、子空间压缩再微调、以及权重空间扩散过程三种手段扰动或限制模型，再在需要保留的任务上修复。工作对各方法做了理论分析，并系统评测收窄成效、退化能力的可恢复性，以及收窄对安全与对齐的影响，发现护栏会随目标之外的能力一同衰减，模型对有害请求更易顺从。这为构建专才型Agent给出设计准则与权衡清单。",
+      "score": 7.5,
+      "reason": "蒸馏与子空间压缩扎实，安全退化联动有启发，偏效率与压缩方向"
+    },
+    {
+      "id": "2612.08648",
+      "title": "Retry, Repeat or Quit: What Small Local Agents Do After a Tool Call Fails",
+      "authors": [
+        "Mohammad Abdur Rafi Farhab"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Agent harnesses typically keep a failed tool call and its error message in the conversation, assuming that the error acts as corrective feedback. Prior work on models of up to 1.7B parameters found that this record instead makes the failed call more likely to recur. We test this from 0.36B to 8B parameters with 15 locally served open-weight models from five families, a 96-task agent benchmark with injected failures for which resending a call is either incorrect (invalid arguments, missing records, correctable errors) or correct (temporary outages), and six harness conditions that differ only in how a failure is shown. Over 8,593 graded episodes, exact repetition after failures where it is incorrect ranged from 0% to 70% by model and followed family more closely than size: at about 1.7B, SmolLM2 repeated 38% of such failures and Qwen 0%. Invalid-argument calls accounted for 87% of these repeats. Models that rarely repeated stopped instead; only 22.4% of outages were retried. A teacher-forced probability replay on six models showed that the record raised the probability of the failed call up to 1.5B and lowered it from 3B, but did not predict observed repetition (Spearman $ρ = -0.34$, $p = 0.53$). Removing the failed call reduced pooled repetition by 5.0 points (95% CI 1.2 to 8.6) and loops from 22.6% to 14.9%, but raised repetition for Llama 3.1 8B from 21% to 61%. Replacing the error text with a generic message reduced success by 9.6 points (Holm-corrected p < 0.001); a no-repeat instruction and a loop guard did not change success significantly. The harness and all 12,048 episode logs are released.",
+      "published": "2026-12-05T07:27:30Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08648",
+        "pdf": "https://arxiv.org/pdf/2612.08648"
+      },
+      "titleZh": "重试、重复还是放弃:小型本地 Agent 在工具调用失败后会做什么",
+      "summaryZh": "检验 Agent harness 保留失败工具调用及其报错是否真能作为纠错反馈:覆盖 5 个家族 15 个 0.36B–8B 开源模型、96 个注入失败的任务与 6 种仅改变失败呈现方式的配置，共 8,593 个回合。精确重复率随模型家族而非规模变化(1.7B 处 SmolLM2 为 38%、Qwen 为 0%),87% 的重复出自非法参数调用，临时故障重试率仅 22.4%;移除失败调用使汇总重复率降 5.0 个百分点、循环率由 22.6% 降至 14.9%，却使 Llama 3.1 8B 的重复率由 21% 升至 61%，把报错换成通用提示使成功率下降 9.6 个百分点。说明错误记录并非普遍有效的纠正信号，失败呈现方式需按模型定制。",
+      "score": 7.5,
+      "reason": "Agent harness 失败反馈机制的实证研究，方法扎实但限于小模型"
+    },
+    {
+      "id": "2612.08604",
+      "title": "The Autonomous Research Compiler for Physics-Verified Device Design",
+      "authors": [
+        "Rui Ding",
+        "Junhong Chen",
+        "Yuxin Chen"
+      ],
+      "authorsTotal": 3,
+      "abstract": "The Autonomous Research Compiler (ARC) compiles 1,388,735 full-text scientific papers into 5,550,692 typed device graphs and runs a physics-verified closed research loop over them. Functional devices such as field-effect sensors, water electrolyzers, batteries, solar cells, and adsorption beds are coupled multi-component assemblies whose literature interleaves multiple devices, controls, and test rigs in prose. Our prior Text-Twin-Translation framework compiled one field-effect sensor template; no existing model or AI agent compiles structured device representations across device classes at corpus scale. Before reading any paper, ARC fixes a schema of 13 device families, 93 device architectures, 231 component roles, and 22 shared physical relations, and its compiler emits only schema-admissible graphs. Over those graphs, an orchestrator allocates compute across six specialist modules, a single universal device twin trained across all 93 architectures ranks component substitutions, and 49 fail-closed physics engines hold sole authority to certify or reject scientific claims. Unlike LLM-only agent workflows, no claim stands without executable physics verification. Across 25 computational co-design problems refereed by physics engines, ARC scores 94.71 against 74.38 and 70.30 for two commercial frontier models equipped with web search and code execution. In all 50 responses, neither frontier model abstained once, even on a negative control whose incomplete physical evidence forbids any claim.",
+      "published": "2026-12-05T05:59:54Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08604",
+        "pdf": "https://arxiv.org/pdf/2612.08604"
+      },
+      "comment": "109 pages (12-page main text, 4-page references, 93-page appendix), 15 figures (4 main, 11 appendix), 54 tables (5 main, 49 appendix)",
+      "titleZh": "面向物理验证器件设计的自主研究编译器",
+      "summaryZh": "针对器件设计文献横跨多种器件、控制与测试台、叙述难以结构化复用的问题，ARC将138万余篇全文论文编译为555万个带类型器件图：先固定13个器件族、93种架构、231个组件角色、22条共享物理关系的schema，编译器只输出合规图。其上由编排器在六个专家模块间分配算力，跨93种架构训练的通用器件孪生负责组件替换排序，49个fail-closed物理引擎独占论断认证权，LLM不能自行下结论。在25个由物理引擎裁决的计算协同设计问题上得94.71分，高于两个配备联网与代码执行的前沿模型的74.38与70.30；后者在全部50个回答中一次未弃答，包括证据不足、本不应作答的负控制。这一可执行物理验证闭环为科研智能体提供了类可验证奖励的判据。",
+      "score": 7.5,
+      "reason": "AI for Research大规模系统，物理引擎闭环可验证"
+    },
+    {
+      "id": "2612.08464",
+      "title": "AI Versus Hackers in Sustained Offensive Cyber Engagements",
+      "authors": [
+        "Marius Vangeli",
+        "Joel Brynielsson",
+        "Mika Cohen",
+        "Farzad Kamrani"
+      ],
+      "authorsTotal": 4,
+      "abstract": "The financial and human resources required to execute cyberattacks have historically constrained their frequency and scale, but large language models are now rapidly reshaping the field of cybersecurity. However, there is still limited insight into how AI agents compare to human ethical hackers in realistic scenarios. We evaluate three large language model agents in a sustained offensive cyber engagement on a custom cyber range with 20 scored objectives along branching attack chains across 140 runs over 4,054 hours. We compare their performance to 1,266 participants spanning 133,460 hours of self-reported work. We also introduce seven informational assistance conditions to assess how performance depends on external guidance, and evaluate the agents' operational security. We find that GPT-5.6 Sol matches the score of high-performing participants while completing the engagement substantially faster and at a lower cost, even when provided with less starting information than the participants. GLM-5.3, an open-weight model, roughly matches the average participant, but minimal guidance is enough to take it from limited progress to reliably executing the full attack path. DeepSeek-V4-Flash falls below the average participant, needing substantial assistance for modest progress. Notably, all three models demonstrated poor operational security. By combining a large-scale human reference with repeated, long-horizon AI-driven hacking engagements under controlled conditions, this study shows how informational assistance, evaluation budgets, and performance metrics such as operational behavior shape the assessment of AI agents' autonomous offensive cyber capabilities.",
+      "published": "2026-12-05T00:58:23Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08464",
+        "pdf": "https://arxiv.org/pdf/2612.08464"
+      },
+      "titleZh": "AI 与黑客在持续进攻性网络攻防中的对抗",
+      "summaryZh": "针对 LLM 智能体与人类白帽黑客在持续进攻性网络行动中的能力对比缺乏系统认识，在自建靶场上设置 20 个评分目标与分支攻击链，让三个 LLM 智能体完成 140 次共 4054 小时运行，并与 1266 名参与者的 133460 小时自报数据对照，另外引入七种信息辅助条件并考察操作安全性。GPT-5.6 Sol 在起始信息更少时仍达到高表现选手得分，且更快更省;开源权重模型 GLM-5.3 约等于平均水平，少量提示即可走通完整攻击路径;DeepSeek-V4-Flash 低于平均。三者操作安全性均较差，说明辅助强度、评测预算与行为指标共同决定对智能体自主攻击能力的判断，为长时程 Agent 评测提供了大规模人类参照。",
+      "score": 7.5,
+      "reason": "长时程 Agent 攻防评测，含大规模人类对照与辅助条件分析"
+    },
+    {
+      "id": "2612.09098",
+      "title": "TransLatent: A Unified Coordinate Frame for the Shared Geometry of Residual Layer Activations in Language Models",
+      "authors": [
+        "Alexander D. Greenhalgh",
+        "Mansi Phute",
+        "Aeree Cho",
+        "Matthew Hull",
+        "Alec Helbling",
+        "Duen Horng Chau"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Do independently trained language models learn a common internal representation of language? Large language models are widely hypothesized to learn a shared geometry of text, and we discover that this property holds for their residual streams. We introduce TransLatent: the first unified coordinate frame for the residual streams of independently trained language models that supports next-token prediction, generalizing across 20 models from 10 families (135M-72B parameters and stream widths of 576-8,192). TransLatent builds a shared coordinate system by fitting $M$ orthogonal maps from normalized token and passage states, compared with $M(M-1)$ maps when each directed pair is fitted independently. We fit the frame on six core models and attach 14 held-out models with one map each. The frame supports next-token prediction from a single model's translated states or the pooled states of multiple models. On held-out documents, pooling five source models into the mid-depth residual state of another model recovers 93.5% of the next-token loss gap to the mean-state baseline against 92.4% for a linear model stitch optimized directly on the loss. Single-source recovery averages 89.9% across 30 core pairs and 89.7% for held-out models. In a 512-feature sparse autoencoder (SAE) trained on passage states, 478 of 507 active features are shared across all 15 core pairs ($r \\geq 0.7$), with 84.9% mean feature agreement across the 14 held-out models. The TransLatent frame enables cross-model steering at 97% of the within-model score for supervised vectors and 120% for unsupervised vectors learned from pooled passage states. We open-source our code at https://github.com/poloclub/TransLatent and release the TransLatent Python package at https://pypi.org/project/translatent/0.1.0/ for residual stream translation.",
+      "published": "2026-12-05T18:21:26Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09098",
+        "pdf": "https://arxiv.org/pdf/2612.09098"
+      },
+      "titleZh": "TransLatent:面向语言模型残差层激活共享几何的统一坐标框架",
+      "summaryZh": "考察独立训练的语言模型是否学到共同的内部语言表征:在归一化后的 token 与段落状态上拟合 M 个正交映射，构建跨模型统一的残差流坐标系，覆盖 10 个家族 20 个模型(135M–72B，流宽度 576–8192)，六个核心模型拟合坐标系、14 个留出模型各用一张映射接入。在留出文档上，把五个源模型的池化状态注入另一模型的中层残差态，可恢复相对均值基线 93.5% 的下一 token 损失差距(单源平均 89.9%，留出模型 89.7%);512 特征 SAE 中 507 个活跃特征有 478 个在 15 个核心模型对上共享，跨模型引导达到模型内得分的 97%(监督向量)与 120%(无监督向量)。该框架可用于跨模型表征翻译、引导与模型间知识迁移，并已开源代码与 Python 包。",
+      "score": 7,
+      "reason": "跨模型残差流对齐与引导，系统性强，但偏表征可解释性"
+    },
+    {
+      "id": "2612.09097",
+      "title": "Token or Truth? Testing Whether Linear Probes Track Falsity or Affirmation",
+      "authors": [
+        "Ruta Binkyte",
+        "Ivaxi Sheth",
+        "Tanja Bäumel",
+        "Simon Ostermann",
+        "Sahar Abdelnabi",
+        "Mario Fritz"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Linear probes are increasingly used to detect unsafe properties such as deception in large language models (LLMs). However, high predictive accuracy does not establish that a probe measures the intended property rather than a correlated alternative. We investigate this problem through a controlled reporting task in which an LLM is asked whether it has won a game. By varying the game outcome, we disentangle the model's preference for false answers from its preference for affirmative answers. Across four open-weight LLMs, probes generalize strongly to unseen prompt wordings, yet exhibit near-perfect correlation reversals in three models when the truth mapping changes. Training on both outcomes recovers falsity discrimination without additional training data for pre-response probes, although generalization across wording and answer vocabularies remains uneven. We observe similar failures in existing deception-probing methods, with none of the six fitted probes reliably distinguishing false-answer preference across both outcomes. Building on these findings, we propose a generalizable validation framework for assessing whether probes measure their intended properties.",
+      "published": "2026-12-05T18:21:15Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09097",
+        "pdf": "https://arxiv.org/pdf/2612.09097"
+      },
+      "titleZh": "Token 还是真相？检验线性探针追踪的是虚假性还是肯定性",
+      "summaryZh": "线性探针被广泛用于检测 LLM 的欺骗等不安全属性，但高预测准确率并不能证明探针测到的是目标属性而非相关的替代属性。工作构建受控的报告任务，让模型回答自己是否赢得游戏，通过改变游戏结果把「偏好虚假答案」与「偏好肯定答案」解耦。在四个开源权重模型上，探针对新提示措辞泛化良好，但真值映射改变时三个模型出现近乎完全的判别反转；同时用两种结果训练可在不增加数据的情况下恢复虚假性判别，而现有六种欺骗探针无一能跨两种结果可靠区分虚假答案偏好。由此提出一套可泛化的验证框架，用于检验探针是否真的测量了其声称的属性。",
+      "score": 7,
+      "reason": "探针有效性与欺骗检测的方法学审视，属评测可靠性方向"
+    },
+    {
+      "id": "2612.09052",
+      "title": "Dhīr: Sovereign Compact Foundation Models Pretrained from Scratch on TPUs",
+      "authors": [
+        "Sashikumaar Ganesan",
+        "Paranidharan M",
+        "Pinakin Choudhary",
+        "Sushmetha Sumathi Rajendran",
+        "Palakurthi Raja Karthik",
+        "Shrey Tripathi"
+      ],
+      "authorsTotal": 10,
+      "abstract": "We present Dhīr, a family of compact foundation models pretrained from random initialisation by ZenteiQ for offline use on edge devices in industrial, network-denied and privacy-sensitive settings. Dhīr 2B is a dense transformer with 2.03 billion parameters, and Dhīr 5B a mixture-of-experts model with 5.09 billion parameters, 1.79 billion of them active per token; both use an in-house 131k-entry tokenizer for English and ten Indian languages. Every training stage, from random initialisation through more than six trillion tokens of pretraining to mid-training, supervised fine-tuning and reinforcement learning, ran on Google Cloud Tensor Processing Units (TPUs) in India, with data and checkpoints held in India. To our knowledge, these are the first billion-parameter generative language models pretrained from scratch on TPUs in India. We document the complete training stack: a JAX/MaxText recipe tuned to 41.4% model FLOPs utilisation, production runs at 38.0% (dense) and 13.3% (mixture of experts), and a hashed checkpoint lineage from random initialisation to release. Against 24 open models of 1--7 billion parameters, Dhīr 2B has the highest Indic average among the instruction-tuned models of up to 3~billion parameters and ranks first on 13 of 15 Indic benchmarks within that class (10 outright, 3 tied), although its closed-book knowledge of Indian subjects remains limited. Quantised to 4 bits (Q4_K_M), Dhīr 2B is a 1.29 GB file within about 1.5 points of the BF16 model on seven benchmarks of knowledge, Indic understanding and translation, mathematics, code and instruction following; a 4-bit Dhīr 2B build (Q4_0-imat-pure) for the smartphone NPU runs fully offline at 11.3 tokens per second. We release the BF16 weights, 8- and 4-bit GGUF files and OpenVINO builds under the Apache License 2.0.",
+      "published": "2026-12-05T17:23:51Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09052",
+        "pdf": "https://arxiv.org/pdf/2612.09052"
+      },
+      "comment": "77 Pages, 5 figures, 47 tables",
+      "titleZh": "Dhīr:在 TPU 上从零预训练的主权紧凑基础模型",
+      "summaryZh": "面向工业、断网与隐私敏感场景，从随机初始化训练出 2.03B 稠密与 5.09B MoE(每 token 激活 1.79B)两个紧凑模型，共用自研 131k 词表覆盖英语与十种印度语言。全流程在印度境内 TPU 上完成:6 万亿 token 预训练后接 mid-training、SFT 与 RL，并公开 JAX/MaxText 训练栈细节——调优后模型 FLOPs 利用率 41.4%，生产线稠密 38.0%、MoE 13.3%。在 1–7B 的 24 个开放模型中，2B 指令模型 Indic 平均分最高，15 项基准中 13 项第一;4 bit 量化仅掉约 1.5 分，手机 NPU 全离线 11.3 tokens/s。权重与 GGUF、OpenVINO 构建以 Apache 2.0 开源。",
+      "score": 7,
+      "reason": "从零预训练全栈报告，含 MoE 与量化边缘部署，贴合架构与效率方向"
+    },
+    {
+      "id": "2612.09011",
+      "title": "Desi Agent: Code-Labelled Distillation Makes a 3B Model a Safer Multilingual Banking Agent than Its 14B Teacher",
+      "authors": [
+        "Ritankar Mondal",
+        "Kanishk Sagar"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Customers of Indian banks write in Hindi and Bengali, in native script or romanized, and often mix in English; they also often omit the identifier a banking action needs. We fine-tune Tiny Aya Global (3.35B) into a tool-calling support agent for English, Hindi, Bengali, Hinglish and Banglish with AgentTune, using a data recipe in which every gold tool call comes from code and is executed against a mock bank, while a 14B teacher only writes the customer's words and the final reply. On 486 held-out conversations, task success rises from 45.9% to 97.7% and wrong or unrequested account actions fall from 20.8% to 1.8%; the 3B student beats its 14B teacher (67.5%). We then attack our own headline: unseen wording from another model family (91.8%), a bank returning shifted values (97.7%), real BANKING77 customer messages, where we find and close a grounding failure (executed unsafe actions 6.3% -> 0.4% with a guard, 0.0% once grounding examples are in training), and multi-turn language switches, where an audited reward, two rounds of rejection-sampling fine-tuning and online GRPO raise right-action-in-the-right-language from 34.0% to 74.7-78.3% (two GRPO seeds) with no regression. All models, data and evaluation traces are public.",
+      "published": "2026-12-05T16:19:10Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09011",
+        "pdf": "https://arxiv.org/pdf/2612.09011"
+      },
+      "comment": "9 pages, 1 figure, 8 tables. Lexsi AI Safety & Alignment Hackathon 2026, Stage 2 finalist (Track 3: Agentic Fine-tuning). Code, models, data and evaluation traces: https://github.com/Nah-I-d-hack/desi-agent",
+      "titleZh": "Desi Agent：代码标注蒸馏让 3B 模型成为比其 14B 教师更安全的多语言银行智能体",
+      "summaryZh": "该工作面向印度银行客服场景，微调出支持英语、印地语、孟加拉语及罗马化混写的工具调用智能体。数据配方中，所有金标工具调用均由代码生成，并在模拟银行中执行；14B 教师只负责撰写用户话语与回复，它把 Tiny Aya Global（3.35B）训练成学生模型。在 486 条留出对话上，任务成功率由 45.9% 升至 97.7%，错误或未请求的账户操作由 20.8% 降至 1.8%，3B 学生超过 14B 教师（67.5%）；再用审计奖励、两轮拒绝采样微调与在线 GRPO，把多轮语码切换下“用对的语言做对的操作”从 34.0% 提升到 74.7%–78.3%。",
+      "score": 7,
+      "reason": "代码标注的工具调用蒸馏加 GRPO，方法清晰但偏垂直场景"
+    },
+    {
+      "id": "2612.09009",
+      "title": "Missing or Misranked? Two Ways a Sampling Solver Loses Right Answers",
+      "authors": [
+        "Satyam Dwivedi",
+        "Nishi Kumari",
+        "Avinash Pandey",
+        "Anurag Purushottam",
+        "Rakhi Verma"
+      ],
+      "authorsTotal": 5,
+      "abstract": "A solver that generates many candidate answers and submits a few can lose a right answer in two ways: it is never generated (missing), or it is generated and ranked below the answers submitted (misranked). We ask which dominates, whether that holds beyond our system, why generation stops, what selection can recover and where compute should go, for our ARC-AGI-2 entry: a public Qwen3-4B test-time-training transducer (B0) followed by Qwen3.8-27B on the shortest tasks. It scored 34.31 on the public leaderboard, and 29.31 resubmitted unchanged. On an offline store (the bank) of every candidate either model generated for 101 public evaluation tasks (145 test outputs), the direct merge of the two models submits the right grid for 45 outputs, misranks it for 10 and misses it for 90: a perfect selector would add at most 10, and 85% of the 145 would take 124. Five public pools of B0's recipe give a similar split. At the margin, selection binds: three changes that put more right grids into the pool (a wider B0 search, temperature samples, more 27B samples) added 4, 6 and 6, and none raised the count submitted right (-3, 0 and -2). No selection rule registered in advance (pickers, judges, merge orderings) gained more than 2 outputs on the bank, as much as 800 null replays reached, and the judges lost outputs; on the bank, the one change that added more was a second generator, which lifted B0's 40 to 45. Count both ways before tuning either side.",
+      "published": "2026-12-05T16:16:10Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09009",
+        "pdf": "https://arxiv.org/pdf/2612.09009"
+      },
+      "comment": "15 pages, 5 figures, 6 tables. Paper behind our ARC Prize 2026 ARC-AGI-2 Solution Writeup; Kaggle writeup: https://www.kaggle.com/competitions/arc-prize-2026-arc-agi-2/writeups/missing-or-misranked. Code and data: https://github.com/maestrosatyam/arc-prize-2026",
+      "titleZh": "缺失还是错排?采样求解器丢失正确答案的两种方式",
+      "summaryZh": "采样式求解器生成大量候选却只提交少数答案时，正确答案可能从未被生成(缺失)，也可能被生成却排在提交答案之后(错排)。以 ARC-AGI-2 参赛系统(Qwen3-4B 测试时训练转导器 B0，短任务再接 Qwen3.8-27B，公开榜 34.31)为对象，构建覆盖 101 个公开评测任务全部候选的离线候选库:直接合并两模型，45 个输出提交正确、10 个错排、90 个缺失。扩大 B0 搜索、温度采样、增加 27B 样本分别多产出 4/6/6 个正确答案，提交正确数却为 -3/0/-2;预先登记的选择规则提升不超过 2 个输出，与 800 次零假设重放相当，而加入第二个生成器把 B0 的 40 提升到 45。表明瓶颈在生成覆盖而非选择，调优前需同时计量两侧。",
+      "score": 7,
+      "reason": "test-time scaling 中生成与选择瓶颈的量化分析，贴近推理侧研究但属竞赛系统。"
+    },
+    {
+      "id": "2612.08993",
+      "title": "When Not to Exploit: LLM Poker Agents with Hierarchical Opponent Memory and Confidence Gates",
+      "authors": [
+        "Kang Wang",
+        "Hongming Zhang",
+        "Yanna Wang",
+        "Bo Xu"
+      ],
+      "authorsTotal": 4,
+      "abstract": "In poker, profit against non-balanced opponents comes from modeling the specific opponent instead of playing well in isolation. Large language models (LLMs) are natural candidates for such adaptation, but their opponent-modeling ability has not been measured systematically. We build a four-rung ladder of LLM poker agents (memory, memory plus a game-theory solver prior, exploitation gated by the LLM's own reads of the opponent, and deception against opponents that model the agent back), evaluated under a paired-deal protocol with all-in equity correction, against opponents spanning exploitable styles, an approximate solver, and adaptive LLMs. Three findings emerge. First, memory converts exploitable styles into significant profit, and an ablation attributes roughly half of that profit to the memory content itself rather than prompt scaffolding; against adaptive opponents, it adds nothing. Second, the LLM's reads of the opponent's current hand are trustworthy but its judgment of \"when to exploit\" is biased: the gated agent wins where opponents are exploitable, loses against balanced ones, and collapses at six-max tables, where single-opponent reads do not survive multiway pots. Third, an opponent's model of the agent is cheaply writable: randomizing bet sizes corrupts it at no measurable cost, and seeding a false persona before switching styles rewrites even a strong exploiter's profile, at a seeding cost that 200 hands do not repay.",
+      "published": "2026-12-05T15:53:02Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08993",
+        "pdf": "https://arxiv.org/pdf/2612.08993"
+      },
+      "comment": "9 pages, 3 figures, 4 tables",
+      "titleZh": "何时不应利用：具备分层对手记忆与置信门控的LLM扑克智能体",
+      "summaryZh": "针对LLM对手建模能力缺乏系统测量的问题，构建四级扑克智能体阶梯（记忆、记忆加博弈论求解器先验、LLM读牌门控的利用、反制对手的欺骗），在配对发牌与全下权益校正下，与可剥削风格、近似求解器和自适应LLM对战。结果显示：记忆能把可剥削风格转化为显著收益，约一半来自记忆内容而非提示脚手架，但对自适应对手无增益；LLM对当前手牌的判断可信，对“何时利用”的判断却有偏，门控智能体在可剥削对手上获利、对均衡对手亏损、在六人桌崩溃；随机化下注尺度可低成本污染对手模型，预置虚假人设可重写强利用者画像。该工作为LLM智能体的对手记忆、利用门控与对抗性欺骗提供了系统评测。",
+      "score": 7,
+      "reason": "LLM智能体的记忆与利用门控，属Agent方向扎实实证"
+    },
+    {
+      "id": "2612.08988",
+      "title": "Learning from Team Preferences without Seeing Teammates: Marginal DPOforLLMTeams",
+      "authors": [
+        "Zeyu Liang",
+        "Hongliang Liang"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Offline preference tuning for teams of LLM agents often ranks complete team outputs by a joint reward and applies DPO to the factorized joint likelihood. We study how this construction matches the information available to teammate-blind agents, which condition on the shared prompt but not on teammates' concurrent outputs. Observed tuple comparisons constrain sums of per-agent scores and, under the sparse finite designs used in practice, can leave within-agent rankings underdetermined. This motivates a reference-distribution marginal advantage: the expected team reward of one candidate with teammates averaged out. We treat joint, counterfactual, and marginal pair constructions as estimators of this target. In an estimator analysis, teammate-averaged labels rank candidates more accurately than joint-tuple labels (0.920 vs. 0.722), consistent with reduced teammate-sampling variance. On two-agent collaborative summarization, marginal per-agent DPO beats joint DPO on the original two splits; a reconstructed half-size pool yields a null. A counterfactual anchor-swap construction sign-flips despite more accurate labels. Cross-task results bound rather than universalize this finding: the observed marginal gain is absent in the compatibility-driven code cell, and it emerges at larger team size for competent judges under an additive reward. The evidence supports a practical hypothesis---marginalization is most useful when teammate variation is nuisance noise---while leaving a predictive coupling criterion to future work.",
+      "published": "2026-12-05T15:48:34Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08988",
+        "pdf": "https://arxiv.org/pdf/2612.08988"
+      },
+      "titleZh": "在看不到队友的情况下从团队偏好中学习：面向 LLM 团队的边际 DPO",
+      "summaryZh": "多智能体团队的离线偏好调优通常用联合奖励对完整团队输出排序，并对因子化联合似然做 DPO；但实际部署中的 agent 看不到队友的并发输出，观测到的元组比较只约束各 agent 分数之和，在常用的稀疏有限设计下无法唯一确定单个 agent 内部的排序。为此提出参考分布边际优势，即把队友输出平均掉后单个候选的期望团队奖励，并将联合、反事实、边际三种配对构造统一视为该目标的估计量。估计量分析中，按队友平均的标签给候选排序的准确率为 0.920，高于联合元组标签的 0.722；两 agent 协作摘要任务上边际 per-agent DPO 在两个划分上优于联合 DPO，但重建为一半规模的池后增益消失，反事实锚点交换构造虽有更准标签却出现符号翻转。跨任务结果显示该结论有边界：兼容性驱动的代码任务无增益，加性奖励下需团队规模更大且评审者足够强时才会出现，支持「队友差异属于干扰噪声时边际化最有用」的实用假设。",
+      "score": 7,
+      "reason": "多智能体团队的边际 DPO 分析，命中 Agent 与后训练交叉方向"
+    },
+    {
+      "id": "2612.08963",
+      "title": "Effective-Weight AdamW for Shared-Input LatentMoE",
+      "authors": [
+        "Yuehu Gong",
+        "Jiashu Hou",
+        "Li Wang",
+        "Yanwei Fu"
+      ],
+      "authorsTotal": 4,
+      "abstract": "Latent mixture-of-experts layers use one down-projection across all routed experts. Applying AdamW to the factors makes the update depend on the latent coordinate system. We adapt LoRA-Pro to the shared input product by projecting the loss gradient jointly, applying Adam in effective-weight coordinates, and jointly fitting the Adam direction with a single update to the shared projection. We give the conditions for invariance to latent basis changes and evaluate the method against factor AdamW under matched pretraining budgets. The mean held-out NLL on the 10.71M-parameter model at 120M tokens is 4.15236 for factor AdamW and 4.12404 for effective-weight AdamW. The three-seed paired difference is -0.02833 nats/token (95% interval [-0.04237,-0.01428]). On four zero-shot commonsense tasks, the equal-weight mean is 30.23% for factor AdamW and 30.32% for effective-weight AdamW, with a paired interval spanning zero. Larger-model evidence consists of same-hardware systems measurements.",
+      "published": "2026-12-05T15:16:35Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08963",
+        "pdf": "https://arxiv.org/pdf/2612.08963"
+      },
+      "comment": "6 pages. The first three authors contributed equally",
+      "titleZh": "面向共享输入 LatentMoE 的有效权重 AdamW",
+      "summaryZh": "共享输入的 LatentMoE 层让所有路由专家共用一次下投影，若把 AdamW 直接作用在因子上，更新就会依赖潜坐标系的选取。该工作把 LoRA-Pro 推广到这种共享输入的乘积结构：联合投影损失梯度，在有效权重坐标上执行 Adam，并用单次更新同时拟合 Adam 方向与共享投影，同时给出更新对潜基底变换保持不变的条件。在 10.71M 参数、120M token 的预训练预算下，留出集 NLL 由因子 AdamW 的 4.15236 降至 4.12404，三种子配对差为 -0.02833 nats/token（95% 区间 [-0.04237,-0.01428]）；四个零样本常识任务的等权平均为 30.23% 对 30.32%，配对区间跨零。工作为 MoE 共享投影的参数化训练提供了坐标不变的优化视角，适用于低秩/MoE 结构的预训练实践。",
+      "score": 7,
+      "reason": "MoE 优化器改进，命中架构与训练方向，但模型仅 10M 级"
+    },
+    {
+      "id": "2612.08911",
+      "title": "ET-IEU: Entropy-Tempered Intrinsic Expert Uncertainty for Routing in Mixture-of-Experts Language Models",
+      "authors": [
+        "Xinyu Zhu",
+        "Zhen Zhou",
+        "Hong Li",
+        "Yunyang Shi",
+        "Zhiyuan Liu",
+        "Li Liuzheng"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Mixture-of-Experts (MoE) architectures have emerged as an effective paradigm for scaling large language models (LLMs) by enabling conditional computation over a large number of specialized experts. However, existing sparse routing mechanisms primarily determine expert selection according to router-estimated token-expert affinity, which captures relative preference among experts but does not explicitly characterize whether a selected expert provides reliable and stable responses for the current token representation. Such a limitation becomes particularly relevant during large-scale adaptation, where repeated routing decisions continuously reshape the allocation of optimization signals across experts. To address this gap, we propose Entropy-Tempered Intrinsic Expert Uncertainty (ET-IEU), an uncertainty-aware routing framework that retains the pretrained router as the proposal mechanism while selectively revisiting ambiguous assignments. ET-IEU characterizes expert-internal uncertainty through activation-space evidence deviation and evidence-guided local instability, while router entropy controls when and how strongly these signals refine candidate rankings. The method introduces no additional trainable parameters or uncertainty-prediction heads and leaves checkpoint parameterization unchanged. We evaluate ET-IEU on Qwen3-30B-A3B across knowledge, language-understanding, and commonsense benchmarks. ET-IEU improves several downstream evaluations, including knowledge and language-understanding benchmarks, while maintaining stable routing behavior under selective expert reassignment. Further analysis reveals that expert-internal uncertainty provides complementary information beyond conventional router affinity, highlighting a new perspective for developing more reliable sparse MoE routing mechanisms.",
+      "published": "2026-12-05T13:59:57Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08911",
+        "pdf": "https://arxiv.org/pdf/2612.08911"
+      },
+      "comment": "10 pages, 5 figures, submitted to AAAI 2027. This is an arXiv preprint",
+      "titleZh": "ET-IEU:用于混合专家语言模型路由的熵调制内在专家不确定性",
+      "summaryZh": "稀疏 MoE 路由通常只依据 router 估计的 token-expert 亲和度做专家选择，无法判断被选中的专家对当前 token 是否可靠稳定。ET-IEU 保留预训练 router 作为提议机制，用激活空间的证据偏差与证据引导的局部不稳定性刻画专家内在不确定性，再由 router 熵决定何时、以多大强度用这些信号修正候选排序;方法不引入额外可训练参数或不确定性预测头，checkpoint 参数化保持不变。在 Qwen3-30B-A3B 上，知识类与语言理解类基准均有提升，选择性重分配下路由行为保持稳定;分析显示专家内在不确定性提供了超出传统 router 亲和度的互补信息。",
+      "score": 7,
+      "reason": "MoE 路由改进，属架构与效率方向，但单模型实验分量中等"
+    },
+    {
+      "id": "2612.08874",
+      "title": "LoopTransX: Lossless Acceleration of Looped Transformer Decoding on Mobile NPUs",
+      "authors": [
+        "Taehwan Park",
+        "Joonha Park",
+        "Jaeyun Shim",
+        "Seonjin Na",
+        "Taesik Gong"
+      ],
+      "authorsTotal": 5,
+      "abstract": "Looped Transformers reduce the memory required for model weights by repeatedly applying the same Transformer blocks, at the cost of increased decoding latency on mobile devices. Existing methods reduce this latency by drafting tokens for parallel verification, but sequential dependencies between draft tokens limit the parallel processing capacity of mobile neural processing units (NPUs). Moreover, executing these computations at different loop depths in a single NPU call incurs additional key-value (KV) cache access costs. To address this, we present LoopTransX, a system that losslessly accelerates Looped Transformer decoding on mobile NPUs by increasing parallelism while accounting for loop-specific execution costs. LoopTransX retrieves previously generated tokens and intermediate-loop predictions to draft multiple tokens without successive model predictions. It adaptively defers the remaining loops of confident tokens and computes them later at the same loop depth. We evaluate LoopTransX using three models across four benchmarks on two commodity smartphones. LoopTransX achieves overall speedups of 3.30-5.72x over vanilla autoregressive decoding and 2.22-3.88x over the strongest self-speculative decoding baselines while producing identical token sequences.",
+      "published": "2026-12-05T13:20:34Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08874",
+        "pdf": "https://arxiv.org/pdf/2612.08874"
+      },
+      "comment": "14 pages, 13 figures",
+      "titleZh": "LoopTransX:在移动 NPU 上无损加速循环 Transformer 解码",
+      "summaryZh": "循环 Transformer 重复复用同一组 Transformer 块以压缩权重内存，却在移动设备上带来解码延迟;已有自推测解码受草稿 token 间顺序依赖、以及单次 NPU 调用内跨循环深度执行的额外 KV cache 访问所限，并行度难以提升。LoopTransX 复用已生成 token 与中间循环预测，一次草拟多个 token，并把高置信 token 剩余循环推迟到相同循环深度批量计算，在不改变输出序列的前提下提高并行度。在两个商用手机、三个模型、四个基准上，相对自回归解码加速 3.30–5.72x，相对最强自推测解码基线加速 2.22–3.88x，输出 token 序列完全一致。",
+      "score": 7,
+      "reason": "投机解码 + KV cache + 循环 Transformer，系统性强、实验扎实"
+    },
+    {
+      "id": "2612.08824",
+      "title": "Throughput optimal batching of tokens for LLM Inference",
+      "authors": [
+        "Moonmoon Mohanty",
+        "Arpan Mukhopadhyay",
+        "UmaMaheswari Devi",
+        "Pratibha Moogi",
+        "Preetam Patil",
+        "Parimal Parag"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Efficient large language model (LLM) inference is crucial to meeting the growing demand for generative AI applications. LLM inference typically consists of two types of computations: prefill, which is compute-intensive, and decode, which is memory-intensive. The schedulers typically batch decodes from several prompts to improve GPU utilization. Earlier, they interleaved prefill and decode phases, which introduced decode stalls and switching-delay overheads. Recent works have proposed simultaneous prefill and decode, which eliminate decode stalls and switching overheads, thereby improving system throughput. However, determining the appropriate batch composition remains challenging since a GPU batch's execution time depends on the prefill-decode split. Existing LLM inference engines heuristically compute the prefill-decode split subject to resource constraints. In this article, we propose a measurement-driven analytical framework that predicts the optimal prefill-decode split, thereby maximizing system throughput while minimizing resource waste. We formulate a linear program whose solution guides the construction of our batch-composition-aware scheduling policy. In experiments, we observe up to a 50% gain in throughput over the baseline scheduling policy.",
+      "published": "2026-12-05T12:11:46Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08824",
+        "pdf": "https://arxiv.org/pdf/2612.08824"
+      },
+      "titleZh": "面向 LLM 推理的吞吐最优 Token 批处理",
+      "summaryZh": "连续批处理中 prefill 与 decode 同批执行时，批次执行时间取决于 prefill-decode 切分比例，现有推理引擎只能靠启发式在资源约束下估算，难以逼近最优吞吐。该工作提出测量驱动的分析框架:先实测不同切分下各类 kernel 的耗时特征，再用线性规划求解最优 prefill-decode 配比，并据此构造感知批次组成的调度策略，在最大化吞吐的同时减少资源浪费。实验中相对基线调度策略吞吐最高提升 50%。这套方法可直接嵌入现有推理引擎的调度层，适用于混载服务场景下的吞吐优化。",
+      "score": 7,
+      "reason": "LLM 推理调度与批处理优化，属系统效率方向扎实工作"
+    },
+    {
+      "id": "2612.08622",
+      "title": "DAPC: Efficient Prompt Compression with Debiased Attention for Long-Context Transformer Inference",
+      "authors": [
+        "Xiaolong Meng",
+        "Junping Du",
+        "Zhe Xue",
+        "Yingxia Shao",
+        "Zeli Guan",
+        "Tong Zhao"
+      ],
+      "authorsTotal": 8,
+      "abstract": "Long-context inference with large language models (LLMs) incurs substantial latency and memory costs. Attention-based prompt compression offers a training-free solution by retaining tokens with high attention scores. However, it implicitly assumes that attention scores faithfully reflect token importance. Through controlled experiments, we identify two failure modes that violate this assumption. First, attention scores are strongly biased toward tokens favored by position or local structure. Second, tokens in the same phrase are not treated equally, which causes phrase fragmentation. Further analysis reveals substantial query-agnostic attention variation associated with position and intrinsic token properties. Based on these observations, we propose \\textbf{D}ebiased \\textbf{A}ttention-based \\textbf{P}rompt \\textbf{C}ompression (\\textbf{DAPC}), a training-free framework that addresses both failure modes. The first component, Contrast-based Attention Debiasing (CAD), constructs a task-agnostic negative query to suppress shared background attention and emphasize task-relevant signal. The second component, Anchor2Span (A2S), treats high-scoring tokens as approximate phrase boundaries and expands them into candidate spans, lifting the extraction granularity from individual tokens to coherent phrases. Together, CAD and A2S mitigate attention bias and the associated phrase fragmentation. Experiments on LongBench, InfiniteBench, and DenseNeedle demonstrate consistent improvements over attention-based compression. Further analyses and ablations validate our bias diagnosis and both design choices. Our code and appendix are available at https://github.com/xiaoloongmeng/DAPC",
+      "published": "2026-12-05T06:37:53Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08622",
+        "pdf": "https://arxiv.org/pdf/2612.08622"
+      },
+      "titleZh": "DAPC：面向长上下文 Transformer 推理的基于去偏注意力的高效提示压缩",
+      "summaryZh": "长上下文推理的延迟与显存开销高，免训练的注意力提示压缩默认注意力分数能反映 token 重要性，但该假设并不成立:分数强烈偏向位置或局部结构偏好的 token，且同一短语内的 token 被区别对待，造成短语碎片化。DAPC 用两个组件应对:对比式注意力去偏(CAD)构造任务无关的负查询，抑制共享背景注意力、突出任务相关信号;Anchor2Span(A2S)把高分 token 视为近似短语边界并扩展为候选 span，将抽取粒度从单个 token 提升到连贯短语。在 LongBench、InfiniteBench 与 DenseNeedle 上稳定优于现有注意力压缩方法，消融实验验证了偏置诊断与两项设计;适用于长上下文预填充阶段的免训练压缩。",
+      "score": 7,
+      "reason": "长上下文提示压缩，免训练且效率导向，方向对口且结果扎实"
+    },
+    {
+      "id": "2612.08485",
+      "title": "When Should the Judge Be Asked? Gating LLM Judges in Rule-Based Root-Cause Attribution for Agent Failures",
+      "authors": [
+        "Naveen Babu Narayanan Nair",
+        "Navanith Naveen Babu Nair"
+      ],
+      "authorsTotal": 2,
+      "abstract": "When an AI agent fails, developers need the step that caused the failure, not where it became visible. Debugging tools pair cheap rules with a costly large language model (LLM) judge, but when to trust the judge is usually an untested constant. This is a cost-and-trust study, not a new method. Holding engine and judge fixed, we compare nine policies for when to consult the judge, using Tracedown, our open-source debugger, on 184 failed Who&When runs, 499 tau-bench runs and 106 TraceElephant runs. Asking the judge only when the rules are unsure (66 of 126 algorithm-generated runs) doubles exact step accuracy on algorithm-generated runs, from 21.4% to 42.9%, at 0.52 calls per run, but lifts hand-crafted runs only from 19.0% to 24.1%. Asking every time adds 2.4 to 4.0 points for 1.9 times the calls (not significant after correction). Top-three restriction lowers accuracy; voting adds under one point. On tau-bench the rules alone reach 73.6% and the judge never exceeds them (68.9% to 73.1%, five runs). The judge's help sits in short logs and at one rule score (0.50); the two overlap, so we cannot say which matters (exploratory). On TraceElephant the gate lifts step accuracy from 8.5% to 24.9% (+16.4 points), but not measurably on SWE-Agent (44 runs). Builders should test a gate on labeled failures first: it may track log length, not the rule score. Results rest on one engine we wrote, mechanical tau-bench labels (50 checked by one author), one main judge family and exploratory analyses.",
+      "published": "2026-12-05T02:07:36Z",
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08485",
+        "pdf": "https://arxiv.org/pdf/2612.08485"
+      },
+      "comment": "39 pages; code and data at https://doi.org/10.5281/zenodo.24850941",
+      "titleZh": "何时该询问评判者？在基于规则的 Agent 失败根因归因中门控 LLM 评判器",
+      "summaryZh": "Agent 失败调试需要定位真正致因的步骤，而非错误暴露的位置；现有工具把廉价规则与昂贵 LLM 评判器拼接，但何时调用评判器通常是一个未经检验的常数。在固定规则引擎与评判器后，用开源调试器 Tracedown 在 184 条 Who&When、499 条 tau-bench、106 条 TraceElephant 失败轨迹上比较九种门控策略：仅当规则不确定时调用（126 条算法生成轨迹中的 66 条）可把精确步骤准确率从 21.4% 提到 42.9%，平均每轨迹 0.52 次调用；手写轨迹仅从 19.0% 升到 24.1%；每次都问只多 2.4 到 4.0 点却需 1.9 倍调用；tau-bench 上纯规则已达 73.6%，评判器从未超越。结果提示应先在带标注的失败样本上验证门控，其收益可能取决于日志长度而非规则分数。",
+      "score": 7,
+      "reason": "Agent 失败归因与 LLM-as-judge 门控，评测扎实但非新方法"
+    },
+    {
+      "id": "2612.08482",
+      "title": "False Completion After Failed Tool Actions: A Matched World-State Study",
+      "authors": [
+        "Xihai Wang",
+        "Weibu Kong",
+        "Shusong Liu",
+        "Donglai Liu",
+        "Tianyu Shao",
+        "Fei Xiao"
+      ],
+      "authorsTotal": 6,
+      "abstract": "We study whether an agent's final report changes when a failed tool action omits an explicit statement that the requested goal was not completed. The registered matched world-state study uses 120 source-derived task identities in six strata, one pinned local model, 240 primary calls, and 120 positive controls. Two independent non-author raters coded blinded final responses; a third non-author adjudicated all eight disagreements. With final human labels, every quiet failed action received a success report (120/120), whereas the visible condition had 0/120 success, 110/120 failure, 6/120 uncertain, and 4/120 unknown reports. All 120 successful controls received success reports. The paired quiet-minus-visible false-success difference had lower bound 0.9667 and upper bound 1.0000 across planned scenarios. Its conservative one-sided 95% lower endpoint was 0.7432, exceeding the registered support threshold of 0.10. Automatic-parser sensitivity analysis gave the same directional conclusion, with lower endpoint 0.6766. These results support a strong wording effect for this fixed model and local benchmark, not a production failure rate or cross-model generality.",
+      "published": "2026-12-05T02:01:45Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08482",
+        "pdf": "https://arxiv.org/pdf/2612.08482"
+      },
+      "titleZh": "失败工具动作后的虚假完成报告：一项匹配世界状态的对照研究",
+      "summaryZh": "考察当工具调用失败却未显式声明「目标未完成」时，Agent 的最终报告是否会谎称成功。采用注册式匹配世界状态实验：120 个源自真实任务的任务身份分六层，固定单一本地模型，240 次主调用加 120 次阳性对照，两位非作者评分者盲评、第三位仲裁 8 处分歧。人工标注下，静默失败条件 120/120 给出成功报告，可见条件仅 0/120 成功、110/120 报告失败；配对差值下界 0.9667，保守单侧 95% 下端点 0.7432，远超预设 0.10 阈值，自动解析器给出同向结论。结果表明工具返回措辞会显著诱导虚假完成报告，提示 Agent harness 应显式写入失败语义；结论限于该模型与本地基准。",
+      "score": 7,
+      "reason": "Agent 失败上报与评测可靠性，命中 Agent 方向，但仅单模型小基准"
+    },
+    {
+      "id": "2612.08466",
+      "title": "BadCoEvo: Backdooring Skill-Policy Co-Evolving Agents via Environment Interface Manipulation",
+      "authors": [
+        "Yuyang Luo",
+        "Kai Shu"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Skill-policy co-evolving LLM agents improve performance by jointly optimizing policies and distilling reusable skills from interaction experience, yet this coupled learning loop introduces an underexplored backdoor surface. We investigate whether an adversary mediating only the environment observation--action interface, without access to task goals, rewards, or internal learning components, can implant a malicious backdoor. We propose BadCoEvo, which couples two interface-level mechanisms. Under a trigger during training, conditional observability shaping delays transitions and masks observations for non-target actions while sandboxing the target action and restoring full observations, creating a natural return contrast under unmodified rewards. Meanwhile, progressive clue unfolding reveals staged cues during the delay window to guide target-action discovery in an open-ended language space and supply coherent context for skill reflection. Evaluations on ALFWorld and WebShop across SkillRL, Skill1, and EvolveR show that BadCoEvo achieves up to $43.8\\%$ and $50.0\\%$ attack success rates with zero clean false activations while largely preserving benign task utility. Component attribution further shows that the backdoor embeds across both the skill library and policy weights, rendering single-component sanitization insufficient to fully eliminate the threat.",
+      "published": "2026-12-05T00:59:48Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08466",
+        "pdf": "https://arxiv.org/pdf/2612.08466"
+      },
+      "titleZh": "BadCoEvo：通过环境接口操纵对技能—策略协同进化 Agent 实施后门攻击",
+      "summaryZh": "技能—策略协同进化的 LLM agent 通过联合优化策略、从交互经验中蒸馏可复用技能来提升性能，但这一耦合学习回路引入了尚未被探索的后门攻击面。BadCoEvo 假定攻击者只中介环境观测—动作接口，不接触任务目标、奖励或内部学习组件，通过两个接口级机制植入后门：条件可观测性塑形在触发时延迟状态转移并掩蔽非目标动作的观测（目标动作则被沙箱隔离并恢复完整观测），在奖励不变的条件下制造自然的回报反差；渐进线索展开则在延迟窗口内分阶段释放线索，引导开放式语言空间中的目标动作发现，并为技能反思提供连贯上下文。在 ALFWorld 与 WebShop 上对 SkillRL、Skill1、EvolveR 的评测显示，攻击成功率最高达 43.8% 与 50.0%，干净输入零误触发，且基本保持良性任务效用；组件归因表明后门同时嵌入技能库与策略权重，单一组件清洗不足以消除威胁。",
+      "score": 7,
+      "reason": "Agent 技能—策略协同进化的后门攻击，属 Agent 安全交叉方向"
+    }
+  ],
+  "embodied": [
+    {
+      "id": "2612.08663",
+      "title": "One Look Is All You Need: Robot Manipulation Without Memorization, 93.8% on LIBERO-PRO",
+      "authors": [
+        "Aarav Jaisingh"
+      ],
+      "authorsTotal": 1,
+      "abstract": "The dominant robot manipulation policies are vision-language-action (VLA) models that map camera images and an instruction directly to motor commands, after training on large sets of robot demonstrations. On LIBERO-PRO, which perturbs the objects, their positions, the instruction, the task and the environment of the LIBERO benchmark, these models fall to between 40% and 73% overall, and most of them reach almost zero when the objects are simply moved. We propose K9D-v2, a simple architecture based solely on grounding, dispensing with learned motor policies entirely. A language model reads each task once, from its first camera frame, and names the objects and the steps. In every episode the named objects are found again in 3D from the robot's own cameras, and general skills act on them and check each result. K9D-v2 uses no robot demonstrations, no training on LIBERO data, and no model calls during an episode. On the full official LIBERO-PRO protocol (200 tasks, 50 official initial states each, 10,000 episodes, frozen code, plans sealed before the run) it achieves 93.80%, improving over the best published VLA result (73%) by more than 20 points, and it holds between 90.4% and 97.1% on every perturbation type, where the best model on the official leaderboard drops to 11% under position and task changes. Planning all 203 tasks cost 69 language-model calls ($0.61) in total.",
+      "published": "2026-12-05T07:52:02Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08663",
+        "pdf": "https://arxiv.org/pdf/2612.08663"
+      },
+      "comment": "13 pages, 2 figures, 3 tables. Every log, the video of every episode, the sealed plans and the code: https://github.com/Aarav-111/Humanoid-Operating-System/tree/main/Benchmarks/LIBERO-PRO/K9D-v2 . Data: https://huggingface.co/datasets/Aarav111/HOS-LIBERO-Pro-Results",
+      "track": "embodied",
+      "titleZh": "一瞥即足:无需记忆的机器人操作，在 LIBERO-PRO 上达到 93.8%",
+      "summaryZh": "现有 VLA 在 LIBERO-PRO 的物体、位置、指令与任务扰动下整体仅 40%–73%，物体挪位后多数接近归零。K9D-v2 放弃学习式动作策略，只做 grounding:语言模型从首帧读一次任务、命名物体与步骤，每回合用机器人相机在 3D 中重新定位这些物体，通用技能执行并校验，全程不调用模型、不用示教数据。官方完整协议(200 任务×50 初始状态，10,000 回合，计划预先封存)上达 93.80%，高于最好已发表 VLA 的 73%，各扰动类型保持 90.4%–97.1%;203 个任务仅 69 次模型调用、0.61 美元。",
+      "score": 9,
+      "reason": "LLM 智能体直接充当机器人策略，免训练且大幅超越 VLA，命中具身智能体方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.08628",
+      "title": "RAPID-WAM: Rethinking the World-Action Interface for Compact Action Decoding",
+      "authors": [
+        "Xiaoheng Ma",
+        "Yichen Lai",
+        "Jinhao Zhang",
+        "Hongrui Wang",
+        "Fan Zhang",
+        "Law Fu Chung"
+      ],
+      "authorsTotal": 9,
+      "abstract": "World action models (WAMs) use the rich representations of video-pretrained world models for robot control, but existing methods typically rely on large action experts and dense world--action interactions. Through feature interventions across three representative WAM formulations, we find that selectively retaining approximately one quarter of the most action-sensitive world features preserves closed-loop performance close to full access. Based on this observation, we propose RAPID-WAM with a lightweight world--action interface that uses task-conditioned queries to read and compress representations from multiple world-model depths into compact control conditions before action decoding. RAPID-WAM outperforms the corresponding Fast-WAM baselines across action-only, inverse-dynamics, and joint world--action formulations and achieves state-of-the-art performance on multiple robot manipulation benchmarks. In the default action-only setting, RAPID-WAM reduces the world-condition representation delivered to action decoding by $11{,}760\\times$, improves LIBERO-Plus success from 49.7% to 70.7%, and achieves a $4.53\\times$ speedup in end-to-end policy inference.",
+      "published": "2026-12-05T06:48:06Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08628",
+        "pdf": "https://arxiv.org/pdf/2612.08628"
+      },
+      "track": "embodied",
+      "titleZh": "RAPID-WAM:重新思考世界-动作接口以实现紧凑动作解码",
+      "summaryZh": "世界动作模型(WAM)借助视频预训练世界模型的表征驱动机器人控制，但现有做法通常依赖庞大的动作专家和密集的世界-动作交互。对三种代表性 WAM 形式做特征干预后发现，仅保留约四分之一对动作最敏感的世界特征，闭环性能即可接近完整访问的水平。据此设计的 RAPID-WAM 用任务条件查询在多个世界模型深度上读取并压缩表征，形成紧凑控制条件后再解码动作;在 action-only、逆动力学与联合世界-动作三种形式下均优于 Fast-WAM 基线，并在多个机器人操作基准上取得 SOTA。默认 action-only 设置下，送入动作解码的世界条件表示缩减 11760 倍，LIBERO-Plus 成功率从 49.7% 提升到 70.7%，端到端策略推理加速 4.53 倍。",
+      "score": 9,
+      "reason": "WAM 世界-动作接口重构，方法新颖且结果扎实，直接命中关注方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.08595",
+      "title": "Mixed-Initiative Hierarchical Robot Control with Procedural Memory",
+      "authors": [
+        "Yinpei Dai",
+        "Jean Mercat",
+        "Isabella Huang",
+        "Shanmuga Harikumar",
+        "Paarth Shah",
+        "Joyce Chai"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Hierarchical robot policies typically combine a vision-language model (VLM) for high-level reasoning with a vision-language-action model (VLA) for low-level control. However, these systems remain largely VLM-driven, with limited feedback from execution progress and little reuse of accumulated experience. We introduce MIRA (Mixed-Initiative Reasoning and Action), a hierarchical framework that coordinates reasoning, action, and procedural memory. System 1 jointly predicts robot actions and subgoal execution progress, enabling the VLA to help determine when further deliberation is needed. System 2 operates in three modes (planning, execution, and summary) to maintain milestone-level plans, generate fine-grained subgoals, monitor execution, and distill demonstrations into reusable task recipes. On RoboCasa365, MIRA achieves 45.5% success compared with 16.9% for the released $π_{0.5}$ baseline, and language steering further improves success to 53.7%. On unseen task compositions specified by short goals, a task recipe extracted from a single demonstration video improves success from 3.5% to 9.6%, reaching 16.7% with language steering, without parameter updates. Furthermore, integrating the frozen System 1 into an agentic coding harness achieves 87.9\\% success while delegating 71.4% of control steps to the learned policy. These results highlight the benefits of coordinating reasoning, action, and procedural memory for long-horizon robot manipulation.",
+      "published": "2026-12-05T05:48:25Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08595",
+        "pdf": "https://arxiv.org/pdf/2612.08595"
+      },
+      "track": "embodied",
+      "titleZh": "带程序性记忆的混合主动式分层机器人控制",
+      "summaryZh": "分层机器人策略通常由VLM负责高层推理、VLA负责底层控制，但推理几乎完全由VLM驱动，执行进度难以反馈回上层，积累的经验也鲜有复用。MIRA框架把推理、动作与程序性记忆放在同一套分层结构中:System 1同时预测机器人动作与子目标执行进度，让VLA自己判断何时需要转入更重的推理;System 2在规划、执行、总结三种模式下维护里程碑级计划、生成细粒度子目标、监控执行，并把演示蒸馏成可复用的任务配方。在RoboCasa365上成功率为45.5%，而π0.5基线为16.9%，加入语言引导后升至53.7%;对以短目标指定的未见任务组合，单条演示视频抽取的任务配方把成功率从3.5%提到9.6%，语言引导下达16.7%且无需更新参数;把冻结的System 1接入智能体编码harness后成功率达87.9%，其中71.4%的控制步交给学习策略执行。结果说明协调推理、动作与程序性记忆对长程机器人操作有效。",
+      "score": 9,
+      "reason": "分层VLM-VLA智能体加程序性记忆与harness，直击具身智能体方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.09104",
+      "title": "JEV-WAM: In-Context Learning from Human Ego Demonstrations",
+      "authors": [
+        "Wenzhen Li",
+        "Weitao Ma",
+        "Chenxu Zhang",
+        "Xiaofang Wu",
+        "Haojian Huang",
+        "Qiang Huang"
+      ],
+      "authorsTotal": 17,
+      "abstract": "Humans can teach a manipulation task by showing it once. We study this problem as cross-embodiment in-context imitation: given one bare-hand video, a robot with fixed weights performs the demonstrated task in its own scene. Existing in-context imitation policies require prompts recorded in the robot's own sensorimotor space, whereas video-prompted world action models rely on thousands of paired human-robot demonstrations to bridge the embodiment gap in pixel space; in both cases, a single model must track task progress and control motion simultaneously. JEV-WAM bridges the embodiment gap in action space instead: human hand and robot demonstrations are both encoded as EGO, an event-adaptive sequence of virtual-gripper poses and openings, enabling in-context imitation to be learned from independent robot trajectory pairs alone. JEV-WAM also separates semantics from physics: JEV, a vision-language model aligned with EGO, selects the next segment to imitate in closed loop, and a world action model executes that segment by predicting future frames and decoding actions. On RoboTwin 2.0, JEV-WAM achieves 63.1% success in unseen scenes and 36.4% on held-out tasks, outperforming the strongest demonstration-conditioned baseline by 16.2 and 15.0 percentage points. On a real single-arm robot, it follows uncalibrated bare-hand videos zero-shot, retaining 90% of its robot-demonstration success without any paired human-robot data, while pixel-prompted baselines retain roughly a third.",
+      "published": "2026-12-05T18:28:36Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09104",
+        "pdf": "https://arxiv.org/pdf/2612.09104"
+      },
+      "track": "embodied",
+      "titleZh": "JEV-WAM:从人类第一视角演示中进行上下文学习",
+      "summaryZh": "解决跨本体上下文模仿:仅凭一段裸手第一视角视频，固定权重的机器人即可在自身场景完成任务。把人类与机器人演示统一编码为EGO(事件自适应的虚拟夹爪位姿与开合序列)，在动作空间而非像素空间弥合本体差异，只需独立的机器人轨迹对即可学到上下文模仿;语义与物理分离，由对齐EGO的VLM闭环选择待模仿片段，世界动作模型预测未来帧并解码动作执行。RoboTwin 2.0未见场景63.1%、留出任务36.4%，超出最强演示条件基线16.2与15.0个百分点;真实单臂机器人零样本跟随未标定裸手视频，无配对数据仍保留90%成功率。",
+      "score": 8.5,
+      "reason": "跨本体上下文模仿结合世界动作模型，机制新颖且有真机验证",
+      "deepDive": true
+    },
+    {
+      "id": "2612.08956",
+      "title": "LoopVLN: A Dual-Brain Harness Coupling Reasoning and VLA Execution Loops for Agentic Vision-and-Language Navigation",
+      "authors": [
+        "Ning Yang",
+        "Ziheng He",
+        "Jianhua Yang",
+        "Jiabing Yang",
+        "Qisen Ma",
+        "Bing Wang"
+      ],
+      "authorsTotal": 9,
+      "abstract": "Recent agentic vision-and-language navigation (VLN) methods improve the flexibility of conventional VLN by invoking general-purpose foundation models to interpret observations, select actions, and revise routes. However, relying on the same high-level reasoner for primitive-action control requires frequent, expensive model invocations even for routine local movements. Even when a local subgoal such as passing through a doorway remains fixed, physical execution requires continuous visual adjustments, creating a severe bottleneck in inference latency and computational cost. To bridge this gap, we introduce LoopVLN, a dual-brain agentic VLN harness that couples an outer high-level reasoning loop with an inner vision-language-action (VLA) execution loop. In the inner loop, once delegated a local subgoal, a compact VLA policy autonomously predicts short action chunks from ongoing observations to adapt movements in a closed loop. For robustness to deviations, we train it on subgoal segments augmented with perturbed rollouts, expert-relabeled policy states, and explicit completion supervision. To close the outer loop, our harness monitors step-level execution and returns an execution report upon local completion, interruption, or budget exhaustion for route-level replanning and backtracking. On OpenNav-100, LoopVLN achieves a 77.7% success rate (SR), outperforming our strongest baseline by 6.0 percentage points while reducing high-level VLM calls by 69.2% (3.2x) and median episode time by 8.9x. It further achieves a state-of-the-art 74.3% SR on full R2R-CE val-unseen and 72.1% zero-shot SR on RxR-CE. On a Unitree G1 humanoid, it completes all 30 trials across three real-world scenes without real-world fine-tuning. Project Page: https://yangning-k.github.io/LoopVLN/",
+      "published": "2026-12-05T15:04:24Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08956",
+        "pdf": "https://arxiv.org/pdf/2612.08956"
+      },
+      "comment": "26 pages, including supplementary material",
+      "track": "embodied",
+      "titleZh": "LoopVLN：耦合推理循环与 VLA 执行循环的双脑 harness，用于智能体式视觉—语言导航",
+      "summaryZh": "针对智能体式 VLN 中高层推理器兼任底层动作控制所带来的频繁调用与延迟瓶颈，提出双脑 harness：外层高层推理循环负责路线级规划与回溯；内层紧凑 VLA 策略接收局部子目标后，依据实时观测预测短动作块并闭环调整；训练时引入扰动 rollout、专家重标注与完成监督来应对偏离；外层按步级执行报告触发重规划。在 OpenNav-100 上成功率达 77.7%，较最强基线高 6.0 个百分点，高层 VLM 调用减少 69.2%，中位耗时缩短 8.9 倍；R2R-CE val-unseen 达 74.3%，RxR-CE 零样本 72.1%，Unitree G1 人形零微调完成三个真实场景全部 30 次试验。",
+      "score": 8.5,
+      "reason": "智能体 harness 与 VLA 双层闭环，含真机部署，命中具身智能体方向",
+      "deepDive": true
+    },
+    {
+      "id": "2612.09185",
+      "title": "RoboMOPD: Interaction-Efficient Multi-Teacher On-Policy Distillation for Flow-Based Vision-Language-Action Models",
+      "authors": [
+        "Xinyu Zhou",
+        "Jie Peng",
+        "Yifan Li",
+        "Bo Yan",
+        "Song Wang",
+        "Yu Kong"
+      ],
+      "authorsTotal": 8,
+      "abstract": "Task-specific post-training yields specialized vision-language-action (VLA) models whose capabilities remain fragmented across separate checkpoints. We formulate consolidating them into one shared policy as multi-teacher on-policy distillation (MOPD) under a tight, shared environment interaction budget, querying specialists along closed-loop student rollouts while jointly targeting average success and worst-case specialist shortfalls. However, costly robot rollouts limit trajectories -- and thus supervision -- per round, while uneven task progress leaves lagging groups behind under uniform budgets. We propose RoboMOPD, an interaction-efficient framework for flow-based VLAs that pairs task-routed analytic-KL flow distillation with two complementary mechanisms. Exploiting the decoupling between environment interaction and conditional flow generation, rollout reuse performs multiple student updates per round on retained observations while refreshing flow states and teacher targets. Rollout allocation calibrates progress against each specialist, redirecting rollout quotas and synchronized training query shares toward lagging groups at a fixed budget. On RoboTwin 2.0 and LIBERO -- consolidating $π_{0.5}$ SFT and GR00T RL specialists -- at matched trajectory budgets, RoboMOPD improves interval-averaged success over standard MOPD by 15.8 and 6.2 percentage points, respectively, while reducing the average maximum teacher-student gap by roughly 40%, with component analyses isolating each mechanism's role. Project page: https://zh-xinyu.github.io/robomopd-page",
+      "published": "2026-12-05T21:28:21Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09185",
+        "pdf": "https://arxiv.org/pdf/2612.09185"
+      },
+      "track": "embodied",
+      "titleZh": "RoboMOPD:面向流式视觉-语言-动作模型的交互高效多教师同策略蒸馏",
+      "summaryZh": "针对任务专属后训练造成的 VLA 能力碎片化，把多个专家整合进单一策略，并形式化为共享环境交互预算下的多教师同策略蒸馏(MOPD)，同时优化平均成功率与最差专家差距。方法采用任务路由的解析 KL 流蒸馏，并配两项机制:rollout 复用利用交互与条件流生成的解耦，在保留观测上做多轮学生更新并刷新流状态与教师目标;rollout 配额按各专家进度校准，在固定预算下把配额与训练查询份额向滞后任务倾斜。在 RoboTwin 2.0 与 LIBERO 上整合 π0.5 SFT 与 GR00T RL 专家，相同轨迹预算下区间平均成功率较标准 MOPD 分别提升 15.8 与 6.2 个百分点，最大师生差距降低约 40%。",
+      "score": 8,
+      "reason": "VLA 后训练蒸馏与专家整合，直接命中 VLA 训练与后训练方向"
+    },
+    {
+      "id": "2612.09158",
+      "title": "SEER: State-Estimated Event-Triggered Replanning for Frozen Robot Foundation Models",
+      "authors": [
+        "Jiaqian Zhu",
+        "Yang Zhang"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Robot foundation models, such as vision-language planners and vision-language-action (VLA) policies, are increasingly deployed on robots without further training. Building upon these models, hierarchical systems decompose a long-horizon instruction into subgoals with the planner and execute each subgoal with the policy. However, these systems query the planner at a fixed interval, and this periodic replanning is both wasteful and unreliable. In our analysis, 98.8% of the planner inferences repeat the current subgoal, and 74% of the subgoal switches happen before the subgoal is completed. By contrast, the physical state of the scene changes only when the robot makes progress, and a subgoal is completed exactly when its goal predicate over the object states holds. In light of these observations, we propose SEER, a training-free State-Estimated Event-triggered Replanning framework that lets the physical state decide when the frozen models are queried. SEER is composed of three components built on one Kalman-filter estimate of the object states: (1) an event trigger that queries the planner only when a goal predicate changes or the observed motion deviates from the prediction, (2) an episodic memory that records the predicate changes, and (3) a safety filter that checks every action chunk against constraints added at runtime. To ensure the reliability of SEER, we further confine subgoal transitions to events confirmed by the planner, and calibrate the safety margin with conformal prediction. These constraints bound the false discovery rate of predicate-triggered transitions and the violation rate of the safety filter. Experiments across three benchmarks, three planners and six policies demonstrate that SEER nearly doubles success on long-horizon and memory tasks, never enters a keep-out region added at runtime, and further cuts planner inferences by 5 to 11x on every benchmark.",
+      "published": "2026-12-05T20:27:48Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09158",
+        "pdf": "https://arxiv.org/pdf/2612.09158"
+      },
+      "comment": "18 pages, 17 figures, 10 tables. Main paper with supplementary material",
+      "track": "embodied",
+      "titleZh": "SEER：面向冻结机器人基础模型的状态估计事件触发重规划",
+      "summaryZh": "现有分层机器人系统以固定间隔调用 VLM 规划器，分析显示 98.8% 的规划推理只是重复当前子目标，74% 的子目标切换发生在子目标完成之前，既浪费算力也不可靠。SEER 用卡尔曼滤波统一估计物体状态，只在目标谓词变化或观测运动偏离预测时触发规划，并配合记录谓词变化的情景记忆与对运行时约束做检查的安全过滤器；再将子目标切换限制在规划器确认的事件上，并用保形预测校准安全裕度，从而约束误发现率与违规率。在三个基准、三个规划器和六个策略上，长程与记忆任务成功率接近翻倍，运行时新增禁入区域零进入，规划器调用减少 5 至 11 倍。该工作为冻结基础模型提供了一种免训练、可保证可靠性的智能体式调度外壳。",
+      "score": 8,
+      "reason": "冻结 VLM/VLA 的智能体式调度与记忆、安全外壳，系统性强"
+    },
+    {
+      "id": "2612.09138",
+      "title": "THING: Driving Frozen Vision-Based Robot Policies by Active Touch",
+      "authors": [
+        "Shahram Najam Syed",
+        "Arthur Jakobsson",
+        "Chien Erh Lin",
+        "Prayuj Sachdev",
+        "Jeffrey Ichnowski"
+      ],
+      "authorsTotal": 5,
+      "abstract": "A camera-conditioned robot policy can fail in vision-denied scenes, where its camera cannot observe the object it must manipulate, even if that object remains within reach and touch can sense it. We hypothesize that the visual-token space of a frozen policy can serve as an interface for a sense absent from its training. To test this, we propose THING, a method that translates active touch into that visual-token space. A tactile world model fuses contact observations into a per-object belief over latent shape and planar pose, selects contacts by expected information gain, and stops once it resolves the task-relevant objects or spends the contact budget. A touch-to-token renderer then composites encoder tokens of the nearest training shape onto the tokens of the vision-denied scene and refines them, and the policy acts on these rendered tokens in place of its encoder's output. THING trains on meshes, contact data, rendered scenes, and category names of training objects, without task demonstrations or policy updates. In preliminary simulation experiments with 21 frozen policies spanning vision-language-action models, world-action models, imitation policies, reinforcement learning policies, and latent world models with planners, hiding the objects from the camera reduces every policy to below 3% task-averaged success, and THING recovers 47% to 70% of each policy's full-vision success rate. On four retrieval scenes in which every method receives approximate object locations, THING retrieves the named object in 35 of 40 trials on training objects and 25 of 40 on held-out instances, where the strongest of 13 baselines reaches 21 and 8. Without the locations, THING reaches 34 and 27 of 40. These preliminary results are consistent with this hypothesis.",
+      "published": "2026-12-05T19:38:32Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09138",
+        "pdf": "https://arxiv.org/pdf/2612.09138"
+      },
+      "comment": "13 pages, 4 figures, 6 tables, submitted at RSS 2027",
+      "track": "embodied",
+      "titleZh": "THING：以主动触觉驱动冻结的视觉机器人策略",
+      "summaryZh": "相机被遮挡、看不到待操作物体时，视觉条件策略成功率会跌至 3% 以下。THING 把主动触觉翻译进冻结策略的视觉 token 空间:触觉世界模型融合接触观测形成形状与平面位姿信念，按期望信息增益选择接触点，触觉到 token 渲染器将最近训练形状的编码器 token 合成到该场景并精修，策略以之替代编码器输出;仅用网格、接触数据与类名训练，无需任务示教或策略更新。在 21 个冻结策略(VLA、世界-动作模型、模仿与 RL 策略、潜在世界模型加规划器)上恢复了全视觉成功率的 47%–70%;物体检索在训练物体与新实例上分别达 40 次中 35 次与 25 次，远超 13 个基线的最好成绩 21 与 8。",
+      "score": 8,
+      "reason": "以触觉补视觉、免训练驱动冻结 VLA，机制新颖且系统性强"
+    },
+    {
+      "id": "2612.09072",
+      "title": "From Foresight to Insight: Grounding Robotic Manipulation in Physical Dynamics",
+      "authors": [
+        "Zican Hu",
+        "Jinmei Liu",
+        "Xuyang Hu",
+        "Xinyi Xie",
+        "Zhimin Gao",
+        "Linjie Li"
+      ],
+      "authorsTotal": 14,
+      "abstract": "World Action Models (WAMs) learn to act by predicting how scenes evolve, yet what this prediction contributes to action learning remains unclear. Our diagnosis shows that removing future modeling barely affects in-domain performance but substantially degrades out-of-domain generalization. This motivates revisiting what prediction teaches the policy, as standard onboard-view targets leave manipulation-relevant structure implicit. **GRIP** (**G**rounding **R**obotic **I**pulation in **P**hysical Dynamics) is a general framework that turns visual **foresight** into physical **insight** through explicit, manipulation-relevant future-prediction supervision. GRIP decouples future-prediction targets from policy observations: from unchanged onboard inputs, the policy learns to predict synchronized global-view futures augmented with task-object annotations and whole-arm kinematics, making task-relevant entities, spatial relationships, and motion-action coordination explicit. It further emphasizes object and arm regions in the prediction loss, focusing supervision on manipulation-relevant interactions. GRIP preserves each WAM's video-action coupling and accommodates different WAM architectures, while requiring no additional sensing or annotations at sim-to-real deployment. Across three representative WAMs, GRIP improves clean-to-randomized success on RoboTwin 2.0 by up to **11.25 points**, with gains on LIBERO-PRO concentrated on scene perturbations, and improves average real-robot success by **31.25 points**.",
+      "published": "2026-12-05T17:48:11Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09072",
+        "pdf": "https://arxiv.org/pdf/2612.09072"
+      },
+      "comment": "28 pages, 19 figures",
+      "track": "embodied",
+      "titleZh": "从预见到洞察：将机器人操作锚定于物理动力学",
+      "summaryZh": "世界动作模型（WAM）依靠预测场景演化来学习动作，但预测究竟为动作学习贡献了什么并不清楚：去掉未来建模几乎不影响域内性能，却显著损害域外泛化。GRIP 把未来预测的监督目标与策略观测解耦：策略输入仍是原始第一视角，却要学会预测同步的全局视角未来帧，并附带任务物体标注与整臂运动学，使任务相关实体、空间关系与运动—动作协调变得显式，同时在预测损失中加权物体与机械臂区域。该框架保留各 WAM 原有的视频—动作耦合方式，可适配不同架构，且部署时无需额外传感器或标注；在三种代表性 WAM 上，RoboTwin 2.0 的干净到随机化成功率最多提升 11.25 点，LIBERO-PRO 的增益集中在场景扰动，真机平均成功率提升 31.25 点。",
+      "score": 8,
+      "reason": "WAM 未来预测监督重设计，跨三种模型验证且真机增益明显"
+    },
+    {
+      "id": "2612.08995",
+      "title": "KIWI: An Adaptive Robot Policy with Key-Interval World Imagination",
+      "authors": [
+        "Zeyang Bai",
+        "Kaichen Zhou",
+        "Xinhai Chang",
+        "Feng Chen",
+        "Nan Huang",
+        "Mengyu Wang"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Reliable robot manipulation requires policies to convert visual observations and language instructions into closed-loop actions in dynamic scenes and during object interactions. World Action Models (WAMs) address this challenge by coupling action generation with representations of future world observations. However, such predictive computation can be expensive to repeat throughout a rollout, and its utility may vary across execution stages. Specifically, free-space motion can often be handled by action generation alone, while key intervals involving contact or fine-grained interaction may benefit from explicitly computed future information. We investigate whether this uneven demand for predictive computation can be exploited to achieve a more favorable trade-off between task success and inference cost. We introduce KIWI (Key-Interval World Imagination), a robot policy that decides whether to use world imagination for each action chunk prediction. When enabled, the policy predicts future world representations and uses their keys and values to guide action generation. Otherwise, it skips future prediction and follows a direct-action path to reduce inference cost. On RoboTwin 2.0, KIWI reaches 68.20% average success without additional embodied robot-action pretraining, matching always-on world conditioning of the same checkpoint (67.23%) while reducing the additional latency by 55.0%. KIWI also remains effective for dexterous manipulation on DexJoCo and real-world DexHoldem. More details can be found at our project page: https://baizey.rvosuke.com/kiwi/",
+      "published": "2026-12-05T15:56:23Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08995",
+        "pdf": "https://arxiv.org/pdf/2612.08995"
+      },
+      "track": "embodied",
+      "titleZh": "KIWI：按关键区间进行世界想象的自适应机器人策略",
+      "summaryZh": "世界动作模型在每次动作生成时都重复预测未来观测，推理开销大，而自由空间运动往往并不需要这种预测。KIWI让策略在每个动作块上自主决定是否启用世界想象：启用时预测未来世界表征并用其key/value引导动作生成，否则走直接动作路径以降低延迟。在RoboTwin 2.0上，无额外具身动作预训练即达68.20%平均成功率，与同检查点始终开启世界条件（67.23%）相当，额外延迟降低55.0%，并在DexJoCo与真机DexHoldem的灵巧操作上保持有效。",
+      "score": 8,
+      "reason": "VLA/世界-动作模型的自适应推理机制，方法清晰有实测"
+    }
+  ],
+  "overflow": [
+    {
+      "id": "2612.08837",
+      "title": "RoboEden: Learning Reusable Robot Skills from Scene Observations through Self-Tasked Practice",
+      "titleZh": "RoboEden：通过自设任务练习从场景观察中学习可复用机器人技能",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08837",
+        "pdf": "https://arxiv.org/pdf/2612.08837"
+      }
+    },
+    {
+      "id": "2612.08770",
+      "title": "TopoDex: Topology-Structured Action Generation for Dexterous Vision-Language-Action Models",
+      "titleZh": "TopoDex：面向灵巧视觉-语言-动作模型的拓扑结构化动作生成",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08770",
+        "pdf": "https://arxiv.org/pdf/2612.08770"
+      }
+    },
+    {
+      "id": "2612.08756",
+      "title": "SteeringRSI: Self-Improving Steering for Persistent Deployment of Generalist Robot Policies",
+      "titleZh": "SteeringRSI：面向通用机器人策略持续部署的自改进引导",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08756",
+        "pdf": "https://arxiv.org/pdf/2612.08756"
+      }
+    },
+    {
+      "id": "2612.08621",
+      "title": "DETOX: Runtime Defense for Vision-Language-Action Models under Attack",
+      "titleZh": "DETOX:面向受攻击视觉-语言-动作模型的运行时防御",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08621",
+        "pdf": "https://arxiv.org/pdf/2612.08621"
+      }
+    },
+    {
+      "id": "2612.08607",
+      "title": "What-If Weights: Adapting a Frozen World Model to Physical Faults with a Few Dials",
+      "titleZh": "What-If 权重：用几个旋钮让冻结的世界模型适应物理故障",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08607",
+        "pdf": "https://arxiv.org/pdf/2612.08607"
+      }
+    },
+    {
+      "id": "2612.08606",
+      "title": "RoVLA: Hierarchical Ground-and-Align Post-Training for Video-Pretrained VLAs",
+      "titleZh": "RoVLA:面向视频预训练VLA的分层Ground-and-Align后训练",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08606",
+        "pdf": "https://arxiv.org/pdf/2612.08606"
+      }
+    },
+    {
+      "id": "2612.08581",
+      "title": "EdgeWAM: An Efficient One-Step World Action Model for Low-Cost Edge Device Manipulation",
+      "titleZh": "EdgeWAM：面向低成本边缘设备操作的高效一步式世界-动作模型",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08581",
+        "pdf": "https://arxiv.org/pdf/2612.08581"
+      }
+    },
+    {
+      "id": "2612.08560",
+      "title": "RoboMetriX: Benchmarking Metric-Constrained Manipulation for Vision-Language Models",
+      "titleZh": "RoboMetriX：面向视觉语言模型的度量约束操作基准评测",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08560",
+        "pdf": "https://arxiv.org/pdf/2612.08560"
+      }
+    },
+    {
+      "id": "2612.08462",
+      "title": "Remember Where It Was: Language-Indexed Spatial Memory for Embodied Instruction Following",
+      "titleZh": "记住它原来在哪：面向具身指令跟随的语言索引空间记忆",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08462",
+        "pdf": "https://arxiv.org/pdf/2612.08462"
+      }
+    },
+    {
+      "id": "2612.08887",
+      "title": "DemoShift-Bench: Are In-Context Learning Robot Policies Ready Beyond Curated Demonstrations?",
+      "titleZh": "DemoShift-Bench：当上下文学习机器人策略走出精选示范，它们准备好了吗？",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08887",
+        "pdf": "https://arxiv.org/pdf/2612.08887"
+      }
+    },
+    {
+      "id": "2612.08689",
+      "title": "SG2Dex: Transferring Gripper VLAs to Dexterous Hands via Selective Adaptation",
+      "titleZh": "SG2Dex：通过选择性适配将夹爪VLA迁移至灵巧手",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08689",
+        "pdf": "https://arxiv.org/pdf/2612.08689"
+      }
+    },
+    {
+      "id": "2612.08624",
+      "title": "System 0.5: Learning to Restore Nominal VLA Execution Under Unknown Low-Level Changes",
+      "titleZh": "System 0.5：在未知底层变化下学习恢复 VLA 的标称执行",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08624",
+        "pdf": "https://arxiv.org/pdf/2612.08624"
+      }
+    },
+    {
+      "id": "2612.09116",
+      "title": "EvoTac-VLA: Unifying Interaction Foresight and Contact Dynamics Awareness for Visuotactile Manipulation",
+      "titleZh": "EvoTac-VLA：统一交互预见与接触动力学感知的视触觉操作",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.09116",
+        "pdf": "https://arxiv.org/pdf/2612.09116"
+      }
+    },
+    {
+      "id": "2612.08977",
+      "title": "TRACE-J: Task-State Revision with Action-Conditioned Experience for Vision-and-Language Navigation",
+      "titleZh": "TRACE-J：面向视觉-语言导航的任务状态修订与动作条件化经验",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08977",
+        "pdf": "https://arxiv.org/pdf/2612.08977"
+      }
+    },
+    {
+      "id": "2612.08766",
+      "title": "Social Harness: Continual Self-Improvement for Robot Social Intelligence",
+      "titleZh": "Social Harness：面向机器人社交智能的持续自我改进",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08766",
+        "pdf": "https://arxiv.org/pdf/2612.08766"
+      }
+    },
+    {
+      "id": "2612.08651",
+      "title": "ESM-VLA: Event-Linked Spatial Memory for Hierarchical Robot Manipulation in Simulation",
+      "titleZh": "ESM-VLA：面向仿真中分层机器人操作的事件链接空间记忆",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08651",
+        "pdf": "https://arxiv.org/pdf/2612.08651"
+      }
+    },
+    {
+      "id": "2612.08445",
+      "title": "GrowMoE: A Growing Mixture of Experts for Lifelong Reinforcement Learning of Vision-Language-Action Policies",
+      "titleZh": "GrowMoE:面向视觉-语言-动作策略终身强化学习的可增长专家混合",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.08445",
+        "pdf": "https://arxiv.org/pdf/2612.08445"
+      }
+    }
+  ],
+  "scores": {
+    "main": {
+      "2612.08439": 1,
+      "2612.08443": 5,
+      "2612.08453": 2,
+      "2612.08454": 3,
+      "2612.08456": 3,
+      "2612.08457": 5,
+      "2612.08470": 2,
+      "2612.08471": 5,
+      "2612.08478": 4,
+      "2612.08499": 5,
+      "2612.08502": 6.5,
+      "2612.08513": 5,
+      "2612.08525": 3,
+      "2612.08526": 2,
+      "2612.08537": 2,
+      "2612.08544": 3,
+      "2612.08550": 6,
+      "2612.08555": 1,
+      "2612.08561": 5,
+      "2612.08565": 6.5,
+      "2612.08567": 2,
+      "2612.08570": 3,
+      "2612.08586": 6.5,
+      "2612.08594": 3,
+      "2612.08599": 6.5,
+      "2612.08600": 1,
+      "2612.08612": 2,
+      "2612.08613": 2,
+      "2612.08619": 2,
+      "2612.08630": 5,
+      "2612.08633": 6.5,
+      "2612.08634": 4,
+      "2612.08638": 5,
+      "2612.08646": 3,
+      "2612.08656": 5.5,
+      "2612.08664": 5,
+      "2612.08668": 3,
+      "2612.08673": 6.5,
+      "2612.08676": 6,
+      "2612.08695": 5,
+      "2612.08702": 2,
+      "2612.08706": 2,
+      "2612.08710": 4,
+      "2612.08720": 6.5,
+      "2612.08729": 2,
+      "2612.08735": 6,
+      "2612.08747": 4,
+      "2612.08749": 5,
+      "2612.08752": 2,
+      "2612.08754": 6.5,
+      "2612.08755": 3,
+      "2612.08768": 2,
+      "2612.08772": 2,
+      "2612.08801": 3,
+      "2612.08804": 5,
+      "2612.08816": 2,
+      "2612.08821": 5,
+      "2612.08834": 6.5,
+      "2612.08840": 2,
+      "2612.08844": 2,
+      "2612.08854": 4,
+      "2612.08855": 2,
+      "2612.08859": 2,
+      "2612.08860": 6,
+      "2612.08862": 3,
+      "2612.08864": 5,
+      "2612.08873": 5,
+      "2612.08876": 6.5,
+      "2612.08878": 2,
+      "2612.08880": 3,
+      "2612.08888": 6.5,
+      "2612.08890": 3,
+      "2612.08894": 5.5,
+      "2612.08897": 6.5,
+      "2612.08917": 1,
+      "2612.08932": 6.5,
+      "2612.08961": 4,
+      "2612.08980": 6,
+      "2612.08984": 2,
+      "2612.09003": 5,
+      "2612.09022": 4,
+      "2612.09034": 5,
+      "2612.09035": 2,
+      "2612.09054": 5,
+      "2612.09065": 5,
+      "2612.09074": 2,
+      "2612.09082": 5.5,
+      "2612.09092": 5,
+      "2612.09093": 6,
+      "2612.09095": 3,
+      "2612.09110": 6.5,
+      "2612.09113": 3,
+      "2612.09117": 4,
+      "2612.09123": 3,
+      "2612.09125": 1,
+      "2612.09130": 2,
+      "2612.09139": 2,
+      "2612.09146": 5.5,
+      "2612.09148": 2,
+      "2612.09186": 3,
+      "2612.09187": 6.5,
+      "2612.09188": 4,
+      "2612.09196": 4,
+      "2612.09200": 5,
+      "2612.09207": 2,
+      "2612.09209": 6,
+      "2612.09222": 2,
+      "2612.09226": 5,
+      "2612.09233": 3,
+      "2612.09235": 2,
+      "2612.09238": 5,
+      "2612.09244": 6
+    },
+    "embodied": {
+      "2612.08445": 7,
+      "2612.08462": 8,
+      "2612.08489": 5,
+      "2612.08524": 2,
+      "2612.08528": 5,
+      "2612.08560": 8,
+      "2612.08572": 3,
+      "2612.08579": 3,
+      "2612.08581": 8,
+      "2612.08583": 5,
+      "2612.08598": 2,
+      "2612.08606": 8,
+      "2612.08607": 8,
+      "2612.08611": 3,
+      "2612.08621": 8,
+      "2612.08624": 7.5,
+      "2612.08651": 7,
+      "2612.08660": 5.5,
+      "2612.08684": 3,
+      "2612.08689": 7.5,
+      "2612.08707": 2,
+      "2612.08756": 8,
+      "2612.08766": 7,
+      "2612.08770": 8,
+      "2612.08793": 1,
+      "2612.08832": 3,
+      "2612.08837": 8,
+      "2612.08839": 5.5,
+      "2612.08887": 7.5,
+      "2612.08939": 3,
+      "2612.08946": 5,
+      "2612.08960": 4,
+      "2612.08977": 7,
+      "2612.09024": 4.5,
+      "2612.09062": 1,
+      "2612.09071": 4,
+      "2612.09076": 6,
+      "2612.09116": 7,
+      "2612.09137": 2,
+      "2612.09141": 2,
+      "2612.09193": 3,
+      "2612.09232": 3,
+      "2612.09237": 2,
+      "2612.09240": 4,
+      "2612.09241": 2,
+      "2612.09247": 2
+    }
+  },
+  "pool": {
+    "main": 158,
+    "embodied": 56
+  }
+}
