@@ -820,7 +820,7 @@
     }
   ],
   "arxivStatus": "complete",
-  "generatedAt": "2026-12-11T03:23:17.917071+00:00",
+  "generatedAt": "2026-12-11T10:05:28.429005+00:00",
   "arxiv": [
     {
       "id": "2612.11484",
@@ -1373,6 +1373,30 @@
       "summaryZh": "如何让模型从看似无意义、不暴露目标的数据中学到特定的复杂行为？论文把这一问题形式化为约束式合成数据生成（CSDG）：用指定函数刻画目标行为，并通过贯穿整个训练过程求元梯度来反向优化训练数据。作者给出该框架下的一族通用方法，并在「阈下迁移」任务上验证：多种行为成功率超过 90%，在已有方法迁移率近乎为零的设定下依然有效；某一场景中基线仅在 1% 的 prompt 上植入猫头鹰偏好，该方法达到 98%。这表明精心设计的训练数据能大幅改变模型行为，并支持对精确、复杂行为的定向控制。",
       "score": 8,
       "reason": "从数据侧做后训练，用元梯度优化训练数据，直接命中训练数据设计方向"
+    },
+    {
+      "id": "2612.11906",
+      "title": "LLM Evaluation Discrepancies and How to Prevent Them",
+      "authors": [
+        "Stylianos Psychias",
+        "Hanna Hubarava",
+        "Juri Opitz",
+        "Pius von Däniken",
+        "Andrianos Michail"
+      ],
+      "authorsTotal": 5,
+      "abstract": "A benchmark score means little without the procedure that produced it. Yet as scores are reproduced, republished, and cited across public sources, the procedures behind them are often lost. We harmonize 46,559 evaluation records from 12 public sources, covering 7,398 models and 1,954 benchmarks, and audit what procedural information they retain. The most consequential fields are also among the least documented: no source records the scoring mode as a field, and none of the ten leaderboard interfaces identifies the evaluation harness. This missing information makes score discrepancies across sources difficult to interpret. Only 0.69% of model-benchmark pairs are reported by more than one source, and most of those disagree, in some cases by over 30 percentage points, without enough information to explain why. In one such case, a leaderboard ranks fixed answer choices, while the model report scores answers generated with step-by-step reasoning. Both scores are reproducible, but do not measure the same thing. A further issue is that some evaluation reports reuse scores, creating the appearance of independent measurement. Controlled experiments show the influence of deviating protocols: on the math-reasoning benchmark GSM8K, prompt format alone explained 27% of score variance, whereas sampling temperature accounted for less than 1%. Based on these gaps, we introduce EvalSpec, a minimum reporting specification of the fields needed to interpret and compare benchmark scores.",
+      "published": "2026-12-07T19:00:05Z",
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.11906",
+        "pdf": "https://arxiv.org/pdf/2612.11906"
+      },
+      "comment": "EACL2027 Findings",
+      "titleZh": "LLM 评测差异及其防范",
+      "summaryZh": "跨来源复现与引用的 benchmark 分数往往丢失了产生它的评测流程，导致分数不可比却难以察觉。工作统一了 12 个公开来源的 46,559 条评测记录(覆盖 7,398 个模型、1,954 个 benchmark)，审计其保留的过程信息，发现评分模式、评测 harness 等最关键的字段几乎无人记录，仅 0.69% 的模型-benchmark 对有多来源报告，且多数互相矛盾，个别差距超过 30 个百分点。控制实验显示，在 GSM8K 上仅 prompt 格式一项就解释了 27% 的分数方差，采样温度贡献不足 1%。据此提出最小报告规范 EvalSpec，用于判断两个分数是否真正可比。",
+      "score": 8,
+      "reason": "大规模评测可靠性审计加报告规范，直击评测方法学方向"
     },
     {
       "id": "2612.11878",
@@ -1932,26 +1956,6 @@
       "summaryZh": "paraphrases 间的一致性是语言模型评测常用标准，常被当作稳健规则行为的证据，但一致与正确可能分离。作者构建覆盖 39 类事实与逻辑变换、共 10,843 个等价组的基准，并提出语义敏感性（SS）与矛盾率（CR）两项诊断指标。八个模型上呈现稳定的事实—逻辑分野：事实改写可靠，否定、逆否、量词辖域等逻辑变换系统性失败；微调后出现“深度锚定”，在未见深度上 SS 与 CR 接近零却准确率随机，错误答案被稳定复制。",
       "score": 8,
       "reason": "提出一致性≠正确性的评测方法学与新失败模式，直击评测可靠性方向"
-    },
-    {
-      "id": "2612.11061",
-      "title": "DecompilAI: Training LLM Decompilers on Behaviour, Not Tests",
-      "authors": [
-        "Shreyas Avadhoot Gosavi"
-      ],
-      "authorsTotal": 1,
-      "abstract": "Large language models (LLMs) now rewrite decompiler output into readable C, and they are trained and evaluated by whether that C compiles and passes a function's shipped tests. We show that this signal is weak: on HumanEval-Decompile, 8-33% of the outputs of five open models that pass every shipped test still behave differently from the original function on other inputs. We present DecompilAI, a test-free behaviour checker that uses no predefined or human-written test cases. It runs the original and the candidate side by side on seeded, type-aware inputs and a coverage-guided corpus, under sanitizers, and compares return values, written memory, reachable heap objects and printed output. Finding no divergence is evidence of agreement on the inputs tried, not a proof of equivalence. Comparing each of 164 functions with itself raises no false alarm, and the checker finds 41% of the injected bugs that the shipped tests miss. A cheap setting of the same checker is fast enough to serve as a reinforcement learning reward; of the outputs it accepts, 0.86-2.2% are rejected by the full setting. Using it as the only reward, six hours of GRPO with LoRA on a single L4 GPU raise Decaf-Gen-1.3B from 27.1% to 41.2% of the 656 HumanEval-Decompile prompts with no divergence found (+14.1 points; +13.6 after removing six evaluation functions found copied into the training data). The share of test-passing outputs that diverge falls from 33% to 11%. A second run with a different seed and prompt order reaches 41.8%. On FreshCode, a new set of 227 C functions (908 prompts) from repositories created after the evaluated models were released, the trained model goes from 13.4% to 25.8%. With options for structs and callees, added after these experiments, the checker can check 67% of 5,000 real functions from AnghaBench (65% against their gcc -O2 binaries), up from 2.8%. We release the checker under Apache-2.0.",
-      "published": "2026-12-07T13:32:39Z",
-      "primaryCategory": "cs.SE",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11061",
-        "pdf": "https://arxiv.org/pdf/2612.11061"
-      },
-      "comment": "Code: https://github.com/Shreyas652/DecompilAI",
-      "titleZh": "DecompilAI:以行为而非测试训练 LLM 反编译器",
-      "summaryZh": "现有 LLM 反编译工作以\"生成的 C 能编译并通过函数自带测试\"作为训练与评测信号，但在 HumanEval-Decompile 上，五个开源模型中通过全部自带测试的输出仍有 8-33% 在其他输入上与原函数行为不一致。DecompilAI 提出免测试的行为等价检查器:在种子化、类型感知的输入与覆盖率引导语料上并行运行原函数与候选实现，结合 sanitizer 比较返回值、写入内存、可达堆对象与打印输出，自比对 164 个函数无误报，并能找出自带测试漏掉的 41% 注入缺陷。以其作为唯一奖励，单张 L4 上 LoRA + GRPO 训练六小时使 Decaf-Gen-1.3B 在 656 条 HumanEval-Decompile 提示上的无分歧率从 27.1% 升至 41.2%，测试通过但行为分歧的输出占比由 33% 降至 11%;在训练后新仓库构成的 FreshCode 上从 13.4% 升至 25.8%。工作给出了可验证奖励用于代码任务的落地路径，适用于反编译与程序语义等价的强化学习训练。",
-      "score": 8,
-      "reason": "代码智能与可验证奖励 RL 结合，机制清晰、实验充分"
     }
   ],
   "embodied": [
@@ -2054,6 +2058,27 @@
       "reason": "VLA 自进化闭环，模型无关且含真机验证，直击后训练方向"
     },
     {
+      "id": "2612.11851",
+      "title": "WorldTruth: Benchmarking Failure Fidelity in Robotic World Models",
+      "authors": [
+        "WorldMind Team"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Robotic world models simulate action consequences for planning and policy evaluation. When they simulate successful outcomes for failed robot actions, this success hallucination obscures risks and leads to overly optimistic policy assessments. To address this problem, we introduce a benchmark for evaluating whether world models faithfully simulate robot action failures. We propose a failure mode taxonomy comprising approach and localization failures, contact and grasping failures, motion and bimanual coordination failures, and placement failures. Scenarios cover object handling, bimanual manipulation, and other tabletop operations. Building on this taxonomy, an agent-driven harness constructs and reviews robot executions through iterative task-program refinement, yielding a benchmark of 506 task-specific failure-mode templates. We then establish an evaluation framework covering visual fidelity, temporal stability, action consistency, physical consistency, and failure-event consistency. We evaluate text-conditioned and action-conditioned world models on our benchmark alongside successful scenarios for comparison, and analyze the limitations of existing world models.",
+      "published": "2026-12-07T09:12:11Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.11851",
+        "pdf": "https://arxiv.org/pdf/2612.11851"
+      },
+      "comment": "Project page: https://worldtruth-benchmark.github.io/",
+      "track": "embodied",
+      "titleZh": "WorldTruth:评测机器人世界模型对失败模拟的保真度",
+      "summaryZh": "机器人世界模型在动作执行失败时仍可能模拟出成功结果，这种“成功幻觉”掩盖风险，并使策略评估过于乐观。为此构建 WorldTruth 基准，检验世界模型能否忠实模拟动作失败:提出涵盖接近与定位失败、接触与抓取失败、运动与双臂协调失败、放置失败的分类法，场景覆盖物体操作、双臂操作等桌面任务，并由智能体驱动的 harness 通过迭代式任务程序精炼构建与审核执行，得到 506 个任务特定失败模式模板。评估框架包含视觉保真度、时序稳定性、动作一致性、物理一致性与失败事件一致性，对文本条件与动作条件世界模型在失败场景与成功场景下进行对比评测，并分析现有模型的局限。",
+      "score": 8.5,
+      "reason": "具身评测新基准，直击世界模型失败模拟的可靠性"
+    },
+    {
       "id": "2612.11656",
       "title": "UniWAVE: Unifying World as Video for Embodied Intelligence",
       "authors": [
@@ -2123,11 +2148,11 @@
         "abs": "https://arxiv.org/abs/2612.10561",
         "pdf": "https://arxiv.org/pdf/2612.10561"
       },
-      "track": "embodied",
       "titleZh": "RoboDeliberator：交互式具身任务中的智能体认知能力基准评测",
       "summaryZh": "整体任务成功率无法说明具身失败源于基础交互、单项能力短板还是多步协调，RoboDeliberator在BEHAVIOR仿真中以人形机器人构建240个交互任务，分L0基础交互、L1单能力受控任务、L2跨步骤协同三级，覆盖主动信息获取、记忆、物理推理、验证与恢复四项能力；智能体仅凭自我中心视觉与执行反馈行动，无特权仿真状态，经共享中层动作接口屏蔽底层控制。24种配置的评测中，GPT-6 Astra配合Codex在L1达85.0%，与人类均值持平；20个L2任务成功率60.0%，人类为93.3%。轨迹显示智能体常重复受阻动作、误认目标、不核验完成，可用于细粒度能力诊断。",
       "score": 8.5,
-      "reason": "具身智能体认知能力评测基准，直接命中评测与方法学方向"
+      "reason": "具身智能体认知能力评测基准，直接命中评测与方法学方向",
+      "track": "embodied"
     },
     {
       "id": "2612.10533",
@@ -2177,1178 +2202,479 @@
       "summaryZh": "现有 VLM 机器人评测多停留在孤立的视觉问答或端到端任务成功率上，难以定位感知、理解、规划、状态跟踪与执行各环节的失效点。e2RUA 构建了涵盖 24 项双臂操作任务的基准，覆盖分布内、视觉、语义、行为偏移与失败恢复，将任务对齐的视觉问答与在线执行交错，并把能力得分与环境落地的任务进度结合。对五个 VLM 的评测显示「理解远强于执行」：基础感知、理解与规划全部答对的回合仍会失败，准确的 2D 指向也无法转化为可抓取的 3D 定位。其智能体式评测器在固定执行器与协议的前提下，依据能力画像与执行轨迹改写执行 harness，五轮迭代使三个执行器的任务进度提升 13.8–18.9 点、成功率从 0% 升至 11–19%，且在未参与改进的任务上同样有效。",
       "score": 8.5,
       "reason": "具身评测基准＋harness 自进化，正对具身智能体方向"
-    },
-    {
-      "id": "2612.10357",
-      "title": "CARIO: Coding Agents for Long-Horizon Mobile Manipulation",
-      "authors": [
-        "Honglei Jin",
-        "Haoyang Yu",
-        "Wenshuo Chen",
-        "Haozhe Jia",
-        "Cheng Liu",
-        "Changyuan Wang"
-      ],
-      "authorsTotal": 13,
-      "abstract": "Coding agents built on multimodal large models pursue a goal over many turns by inspecting state, calling tools, and writing programs. Robot systems that use such agents usually add extra structure around them, such as staged workflows, skill libraries, or separate agents that build tools, and it remains unclear how far a general coding agent can go on its own. We study a design we call simple agent, strong tools and present CARIO (Coding Agents with Robotic Interfaces for Operations), in which a general-purpose coding agent serves as the high-level closed-loop policy for long-horizon mobile manipulation. Support for the robot is placed in the tools, which provide visual observation, queries of scene geometry and robot posture, motion control, and execution feedback. In a persistent session, the agent chooses its next observation, action, or Python program based on execution results. Without demonstrations or robot-specific model training, CARIO reaches mean task progress of 0.681 on 50 BEHAVIOR episodes, compared with 0.520 for a baseline coding agent that uses the same model and hand-written task procedures. With identical tools, it also outperforms a fixed write-execute-debug workflow. On a real wheeled dual-arm robot, the same agent completes a multi-stage collection-and-delivery task in each of three runs, and it also handles a simulated restaurant. These results suggest that, with suitable robot tools, a general coding agent can carry out long-horizon mobile manipulation. Project page: https://www.dstarai.com/cario/",
-      "published": "2026-12-07T05:10:58Z",
-      "primaryCategory": "cs.RO",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10357",
-        "pdf": "https://arxiv.org/pdf/2612.10357"
-      },
-      "track": "embodied",
-      "titleZh": "CARIO：面向长程移动操作的编码智能体",
-      "summaryZh": "考察通用编码智能体在无额外流程编排时能独立走多远，提出「简单智能体、强工具」设计：将视觉观测、场景几何与机器人位姿查询、运动控制、执行反馈封装为工具，通用编码智能体在持久会话中依据执行结果自主选择下一次观测、动作或 Python 程序，无需示教数据与机器人专用模型训练。在 50 个 BEHAVIOR 回合上平均任务进度 0.681，高于同模型配手工任务流程基线的 0.520，也优于工具相同但固定「写—执行—调试」流程的方案；在真实轮式双臂机器人上三次运行均完成多阶段取送任务，并适用于仿真餐厅场景。",
-      "score": 8.5,
-      "reason": "编码智能体直接充当机器人闭环策略，命中具身智能体方向"
     }
   ],
   "overflow": [
     {
-      "id": "2612.12095",
-      "title": "Rehearse, Then Act: Safe, Constrained Long-Horizon Manipulation with a Digital Twin",
-      "titleZh": "先排练，再行动：基于数字孪生的安全、受约束长程操作",
+      "id": "2612.10357",
+      "title": "CARIO: Coding Agents for Long-Horizon Mobile Manipulation",
+      "titleZh": "CARIO：面向长程移动操作的编码智能体",
+      "score": 8.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.10357",
+        "pdf": "https://arxiv.org/pdf/2612.10357"
+      }
+    },
+    {
+      "id": "2612.11989",
+      "title": "HumanoidDojo: A Comprehensive Humanoid Loco-Manipulation Benchmark for Whole-Body Coordination and Long-Horizon Tasks",
+      "titleZh": "HumanoidDojo:面向全身协调与长时程任务的人形移动操作综合基准",
       "score": 8,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.12095",
-        "pdf": "https://arxiv.org/pdf/2612.12095"
+        "abs": "https://arxiv.org/abs/2612.11989",
+        "pdf": "https://arxiv.org/pdf/2612.11989"
       }
     },
     {
-      "id": "2612.12064",
-      "title": "RoboCommons: Open, Evolving Evaluation for Generalist Robot Policies",
-      "titleZh": "RoboCommons：面向通用机器人策略的开放式可演化评测",
+      "id": "2612.11964",
+      "title": "PhysQuant: A Study of Quantitative Physical Understanding, Control, and Planning in Vision-Language-Action Models",
+      "titleZh": "PhysQuant：视觉-语言-动作模型中定量物理理解、控制与规划的研究",
       "score": 8,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.12064",
-        "pdf": "https://arxiv.org/pdf/2612.12064"
+        "abs": "https://arxiv.org/abs/2612.11964",
+        "pdf": "https://arxiv.org/pdf/2612.11964"
       }
     },
     {
-      "id": "2612.11606",
-      "title": "Short Hops, Long Plans: Training-Free Long-Horizon Planning with JEPA World Models",
-      "titleZh": "短跳，长规划:用 JEPA 世界模型做免训练长程规划",
+      "id": "2612.11911",
+      "title": "Watching the Demo, or Ignoring It? Demonstration-Faithful In-Context Imitation for World Action Models",
+      "titleZh": "看演示，还是无视演示？面向世界动作模型的忠实于演示的上下文模仿",
       "score": 8,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11606",
-        "pdf": "https://arxiv.org/pdf/2612.11606"
+        "abs": "https://arxiv.org/abs/2612.11911",
+        "pdf": "https://arxiv.org/pdf/2612.11911"
       }
     },
     {
-      "id": "2612.11498",
-      "title": "Humanoid World: A Comprehensive Benchmark for Humanoid Loco-Manipulation from Simulation to the Real World",
-      "titleZh": "Humanoid World：从仿真到真实世界的人形移动操作综合基准",
+      "id": "2612.11628",
+      "title": "SpaVLA: From Explicit 3D Spatial Understanding to Robotic Manipulation",
+      "titleZh": "SpaVLA：从显式三维空间理解到机器人操作",
       "score": 8,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11498",
-        "pdf": "https://arxiv.org/pdf/2612.11498"
+        "abs": "https://arxiv.org/abs/2612.11628",
+        "pdf": "https://arxiv.org/pdf/2612.11628"
       }
     },
     {
-      "id": "2612.11226",
-      "title": "ELLSA-Bench: Towards Omnimodal Benchmarking of Closed-Loop Human-Scene-Robot Interaction",
-      "titleZh": "ELLSA-Bench：面向人—场景—机器人闭环交互的全模态基准测试",
+      "id": "2612.11564",
+      "title": "GEAR-Nav: Geometric Energy-Guided Aggregation and Refinement for Vision-Language Navigation",
+      "titleZh": "GEAR-Nav:几何能量引导的聚合与细化，用于视觉语言导航",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.11564",
+        "pdf": "https://arxiv.org/pdf/2612.11564"
+      }
+    },
+    {
+      "id": "2612.11061",
+      "title": "DecompilAI: Training LLM Decompilers on Behaviour, Not Tests",
+      "titleZh": "DecompilAI:以行为而非测试训练 LLM 反编译器",
+      "score": 8,
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.11061",
+        "pdf": "https://arxiv.org/pdf/2612.11061"
+      }
+    },
+    {
+      "id": "2612.11019",
+      "title": "CATS: Evaluating Agentic LLMs Without Rollouts via Capability-Aware Trajectory Scoring",
+      "titleZh": "CATS：通过能力感知轨迹评分在无 rollout 情况下评估 Agentic LLM",
       "score": 8,
       "primaryCategory": "cs.AI",
-      "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11226",
-        "pdf": "https://arxiv.org/pdf/2612.11226"
+        "abs": "https://arxiv.org/abs/2612.11019",
+        "pdf": "https://arxiv.org/pdf/2612.11019"
       }
     },
     {
-      "id": "2612.11135",
-      "title": "AnyWM: One World Model Reads Any VLA's Trajectory to Anticipate Hidden Motion",
-      "titleZh": "AnyWM：一个世界模型读取任意 VLA 的轨迹，预判被遮挡的运动",
+      "id": "2612.10848",
+      "title": "Folio: Retractable Nogoods and Shared Lemmas for Multi-Branch LLM Reasoning",
+      "titleZh": "Folio：面向多分支 LLM 推理的可撤回 nogood 与共享引理",
       "score": 8,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
+      "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11135",
-        "pdf": "https://arxiv.org/pdf/2612.11135"
+        "abs": "https://arxiv.org/abs/2612.10848",
+        "pdf": "https://arxiv.org/pdf/2612.10848"
       }
     },
     {
-      "id": "2612.11069",
-      "title": "RoboWorld100: Learning and Evaluating Robot World Models from Diverse Play",
-      "titleZh": "RoboWorld100:从多样化玩耍数据中学习与评估机器人世界模型",
+      "id": "2612.10817",
+      "title": "Verifying and Repairing LLM Reasoning When Step Dependencies Are Uncertain",
+      "titleZh": "当步骤依赖不确定时，验证并修复 LLM 推理",
       "score": 8,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
+      "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11069",
-        "pdf": "https://arxiv.org/pdf/2612.11069"
+        "abs": "https://arxiv.org/abs/2612.10817",
+        "pdf": "https://arxiv.org/pdf/2612.10817"
       }
     },
     {
-      "id": "2612.11053",
-      "title": "Cross-model Refusal Transfer to Unaligned LLMs",
-      "titleZh": "跨模型拒答迁移",
+      "id": "2612.10785",
+      "title": "RSI4S-Bench: Benchmarking Recursive Self-Improvement for Science",
+      "titleZh": "RSI4S-Bench：面向科学的递归自我改进基准测试",
       "score": 8,
       "primaryCategory": "cs.AI",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11053",
-        "pdf": "https://arxiv.org/pdf/2612.11053"
+        "abs": "https://arxiv.org/abs/2612.10785",
+        "pdf": "https://arxiv.org/pdf/2612.10785"
       }
     },
     {
-      "id": "2612.11048",
-      "title": "Contrastive Influence Score for Improving Midtraining on Multimodal Understanding",
-      "titleZh": "对比影响分数：改进多模态理解的中训练",
+      "id": "2612.10690",
+      "title": "Errors Have Dependents, Not Successors: Dependency-Preserving Repair for Verifier-Guided LLM Reasoning",
+      "titleZh": "错误有依赖项，而非后继:面向验证器引导的LLM推理的依赖保持修复",
+      "score": 8,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.10690",
+        "pdf": "https://arxiv.org/pdf/2612.10690"
+      }
+    },
+    {
+      "id": "2612.10513",
+      "title": "LoopSeer: Budgeted Forest Verification for Looped Mixture-of-Experts Language Models",
+      "titleZh": "LoopSeer:面向循环混合专家(Looped MoE)语言模型的预算化森林验证",
+      "score": 8,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.10513",
+        "pdf": "https://arxiv.org/pdf/2612.10513"
+      }
+    },
+    {
+      "id": "2612.10488",
+      "title": "Style, Not Capability: Question-Type Invariance Reveals What Distillation Transfers",
+      "titleZh": "风格而非能力：问题类型不变性揭示蒸馏究竟传递了什么",
+      "score": 8,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.10488",
+        "pdf": "https://arxiv.org/pdf/2612.10488"
+      }
+    },
+    {
+      "id": "2612.10449",
+      "title": "Teaching through Trajectories: Shaping Student Reasoning with On-Policy Distillation",
+      "titleZh": "通过轨迹教学:用同策略蒸馏塑造学生的推理能力",
       "score": 8,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11048",
-        "pdf": "https://arxiv.org/pdf/2612.11048"
+        "abs": "https://arxiv.org/abs/2612.10449",
+        "pdf": "https://arxiv.org/pdf/2612.10449"
       }
     },
     {
-      "id": "2612.11030",
-      "title": "Remembering Is Not Being Right: Long-Horizon Agents Hold State but Do Not Check It",
-      "titleZh": "记住不等于正确:长程 Agent 持有状态却不做校验",
-      "score": 8,
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11030",
-        "pdf": "https://arxiv.org/pdf/2612.11030"
-      }
-    },
-    {
-      "id": "2612.11015",
-      "title": "W-MoE: Predictive World-Model-Grounded Routing for Residual Flow Skill Experts",
-      "titleZh": "W-MoE：基于预测世界模型的路由，面向残差流技能专家",
-      "score": 8,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11015",
-        "pdf": "https://arxiv.org/pdf/2612.11015"
-      }
-    },
-    {
-      "id": "2612.10995",
-      "title": "One Model, Every Size: Training-Free Compression with Weight Tiles as Random Points",
-      "titleZh": "一个模型，所有尺寸：把权重块当作随机点的免训练压缩",
-      "score": 8,
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10995",
-        "pdf": "https://arxiv.org/pdf/2612.10995"
-      }
-    },
-    {
-      "id": "2612.10955",
-      "title": "CrossReplay: Prefix Caching Across Hybrid Language Models",
-      "titleZh": "CrossReplay：跨混合语言模型的前缀缓存",
-      "score": 8,
+      "id": "2612.12159",
+      "title": "Decision Models Are Fast but Lenient Judges",
+      "titleZh": "决策模型：判断快，却是宽松的评判者",
+      "score": 7.5,
       "primaryCategory": "cs.AI",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10955",
-        "pdf": "https://arxiv.org/pdf/2612.10955"
+        "abs": "https://arxiv.org/abs/2612.12159",
+        "pdf": "https://arxiv.org/pdf/2612.12159"
       }
     },
     {
-      "id": "2612.10940",
-      "title": "OneExo: From One Demonstration to Generalizable Humanoid Loco-Manipulation with Exocentric Imagination",
-      "titleZh": "OneExo:从单次演示到可泛化的人形移动操作——基于外视角想象",
-      "score": 8,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10940",
-        "pdf": "https://arxiv.org/pdf/2612.10940"
-      }
-    },
-    {
-      "id": "2612.10937",
-      "title": "JudgeFolio: Weighting LLM Judges Like a Portfolio with Training Priors Across Labeling Budgets",
-      "titleZh": "JudgeFolio：像投资组合一样为 LLM 评委加权，跨标注预算引入训练先验",
-      "score": 8,
+      "id": "2612.12138",
+      "title": "LLM Capability Is Not a Scalar: Measuring the Shape of Reasoning-Model Behavior with Path Consistency and Sampling Fingerprints",
+      "titleZh": "LLM能力不是标量:用路径一致性与采样指纹度量推理模型行为的形状",
+      "score": 7.5,
       "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10937",
-        "pdf": "https://arxiv.org/pdf/2612.10937"
+        "abs": "https://arxiv.org/abs/2612.12138",
+        "pdf": "https://arxiv.org/pdf/2612.12138"
       }
     },
     {
-      "id": "2612.10927",
-      "title": "When Momentum Becomes Stale: Avoidable Forgetting in Muon at Language Model Data Switches",
-      "titleZh": "当动量变得陈旧:语言模型数据切换中 Muon 的可避免遗忘",
-      "score": 8,
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10927",
-        "pdf": "https://arxiv.org/pdf/2612.10927"
-      }
-    },
-    {
-      "id": "2612.10884",
-      "title": "DejaVuBench: Do Agents Learn from Experience over Ultra-Long Horizons?",
-      "titleZh": "DejaVuBench:智能体能在超长时程上从经验中学习吗?",
-      "score": 8,
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10884",
-        "pdf": "https://arxiv.org/pdf/2612.10884"
-      }
-    },
-    {
-      "id": "2612.10782",
-      "title": "How Much Should a Verifier Read at Once? Reliability-Aware Interval Search for Errors in Long Reasoning Traces",
-      "titleZh": "验证器一次该读多少？面向长推理链错误的可靠性感知区间搜索",
-      "score": 8,
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10782",
-        "pdf": "https://arxiv.org/pdf/2612.10782"
-      }
-    },
-    {
-      "id": "2612.10781",
-      "title": "The Illusion of Success: Why Valid Demonstrations Break Visuomotor Policies",
-      "titleZh": "成功的错觉:为何有效的示范会让视觉运动策略失效",
-      "score": 8,
+      "id": "2612.12116",
+      "title": "WrenchVLA: Learning Direct Wrench Control from Motion Demonstrations",
+      "titleZh": "WrenchVLA：从运动示范中学习直接的力旋量控制",
+      "score": 7.5,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10781",
-        "pdf": "https://arxiv.org/pdf/2612.10781"
+        "abs": "https://arxiv.org/abs/2612.12116",
+        "pdf": "https://arxiv.org/pdf/2612.12116"
       }
     },
     {
-      "id": "2612.10620",
-      "title": "Make Each Mistake Only Once: Certified Lifting of Reasoning Nogoods across Problems",
-      "titleZh": "让每个错误只犯一次：跨问题推理 nogood 的认证式提升",
-      "score": 8,
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10620",
-        "pdf": "https://arxiv.org/pdf/2612.10620"
-      }
-    },
-    {
-      "id": "2612.10458",
-      "title": "Patch, Don't Retrain: Can LLM Agents Program the Weights of a Complex Robot Policy?",
-      "titleZh": "打补丁而非重训：LLM 智能体能否直接为复杂机器人策略编写权重？",
-      "score": 8,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10458",
-        "pdf": "https://arxiv.org/pdf/2612.10458"
-      }
-    },
-    {
-      "id": "2612.10457",
-      "title": "MXI-PhysICL: Adapting Robotic Manipulation to Unseen Physics from Routine Interactions",
-      "titleZh": "MXI-PhysICL：从日常交互中适应未见物理特性的机器人操作",
-      "score": 8,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10457",
-        "pdf": "https://arxiv.org/pdf/2612.10457"
-      }
-    },
-    {
-      "id": "2612.10445",
-      "title": "Anydev-Auto: A Self-Improving System for AI Inference, from Human-in-the-Loop to Fully Automatic",
-      "titleZh": "Anydev-Auto：一个面向 AI 推理的自改进系统，从人类在环到全自动",
-      "score": 8,
+      "id": "2612.12108",
+      "title": "A Write-Path Reconciliation Leak in Shared Agent Memory",
+      "titleZh": "共享 Agent 记忆中的写路径协调泄漏",
+      "score": 7.5,
       "primaryCategory": "cs.AI",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10445",
-        "pdf": "https://arxiv.org/pdf/2612.10445"
+        "abs": "https://arxiv.org/abs/2612.12108",
+        "pdf": "https://arxiv.org/pdf/2612.12108"
       }
     },
     {
-      "id": "2612.10381",
-      "title": "VM-VLA: Viewpoint-Robust Monocular Vision-Language-Action Model via Multi-View Representation Learning",
-      "titleZh": "VM-VLA：通过多视角表征学习实现视角鲁棒的单目视觉-语言-动作模型",
-      "score": 8,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10381",
-        "pdf": "https://arxiv.org/pdf/2612.10381"
-      }
-    },
-    {
-      "id": "2612.10360",
-      "title": "A Memory You Can't Recall Is No Memory at All: MEMENTO for Query-Agnostic KV Cache Compression in Multi-Turn Inference",
-      "titleZh": "「无法回忆的记忆不算记忆」:MEMENTO，面向多轮推理的查询无关 KV Cache 压缩",
-      "score": 8,
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10360",
-        "pdf": "https://arxiv.org/pdf/2612.10360"
-      }
-    },
-    {
-      "id": "2612.10354",
-      "title": "Nanolize Code with Agents",
-      "titleZh": "用 Agent 精简代码（Nanolize Code with Agents）",
-      "score": 8,
+      "id": "2612.12067",
+      "title": "DeciderGraph: Efficient Execution of Multi-step Agentic Tasks with Decision Models and Procedural Graphs",
+      "titleZh": "DeciderGraph:用决策模型与过程图高效执行多步 Agent 任务",
+      "score": 7.5,
       "primaryCategory": "cs.AI",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10354",
-        "pdf": "https://arxiv.org/pdf/2612.10354"
+        "abs": "https://arxiv.org/abs/2612.12067",
+        "pdf": "https://arxiv.org/pdf/2612.12067"
       }
     },
     {
-      "id": "2612.10340",
-      "title": "Bridge-WAM: Bridging Predictive World Modeling and One-Step Vision-Language-Action Control",
-      "titleZh": "Bridge-WAM:连接预测式世界建模与单步视觉-语言-动作控制",
-      "score": 8,
+      "id": "2612.11961",
+      "title": "Debugging Tools for Reward Misalignment",
+      "titleZh": "面向奖励错位的调试工具",
+      "score": 7.5,
       "primaryCategory": "cs.AI",
-      "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10340",
-        "pdf": "https://arxiv.org/pdf/2612.10340"
+        "abs": "https://arxiv.org/abs/2612.11961",
+        "pdf": "https://arxiv.org/pdf/2612.11961"
       }
     },
     {
-      "id": "2612.10332",
-      "title": "Code as DAgger: Teaching Robot Policies to Recover through Agentic Coding",
-      "titleZh": "Code as DAgger:通过智能体式编程教机器人策略学会恢复",
-      "score": 8,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10332",
-        "pdf": "https://arxiv.org/pdf/2612.10332"
-      }
-    },
-    {
-      "id": "2612.10326",
-      "title": "From Editable Task Rules to Robot Videos: A Spatiotemporal Code World Model",
-      "titleZh": "从可编辑任务规则到机器人视频:一种时空代码世界模型",
-      "score": 8,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10326",
-        "pdf": "https://arxiv.org/pdf/2612.10326"
-      }
-    },
-    {
-      "id": "2612.10285",
-      "title": "Strategy of Inquiry: Operationalizing Discourse Theory for Learning to Ask",
-      "titleZh": "探究策略：将话语理论操作化，教智能体学会提问",
-      "score": 8,
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10285",
-        "pdf": "https://arxiv.org/pdf/2612.10285"
-      }
-    },
-    {
-      "id": "2612.10221",
-      "title": "Full Visibility Makes Agent Swarms Converge Prematurely",
-      "titleZh": "完全可见性使 Agent 群体过早收敛",
-      "score": 8,
-      "primaryCategory": "cs.MA",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10221",
-        "pdf": "https://arxiv.org/pdf/2612.10221"
-      }
-    },
-    {
-      "id": "2612.11470",
-      "title": "One Character at a Time: Frustratingly Simple and Cost-Efficient Black-Box Model Equality Testing",
-      "titleZh": "一次一个字符：极其简单且高性价比的黑盒模型等同性测试",
+      "id": "2612.11879",
+      "title": "Task Vector Reuse Along Pre-Training Trajectories: Predicting and Accelerating Post-Training Evaluation",
+      "titleZh": "沿预训练轨迹复用任务向量：预测并加速后训练评估",
       "score": 7.5,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11470",
-        "pdf": "https://arxiv.org/pdf/2612.11470"
+        "abs": "https://arxiv.org/abs/2612.11879",
+        "pdf": "https://arxiv.org/pdf/2612.11879"
       }
     },
     {
-      "id": "2612.11416",
-      "title": "VLX-Decide: A System One Model for Multimodal Agents across Digital and Physical Environments",
-      "titleZh": "VLX-Decide：面向数字与物理环境多模态智能体的 System 1 模型",
-      "score": 7.5,
-      "primaryCategory": "cs.CL",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11416",
-        "pdf": "https://arxiv.org/pdf/2612.11416"
-      }
-    },
-    {
-      "id": "2612.11103",
-      "title": "RUAcc-3D: Toward Practical Robot-Use Agents via Chip and Harness Co-Design",
-      "titleZh": "RUAcc-3D：以芯片与Harness协同设计迈向实用的机器人使用智能体",
-      "score": 7.5,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11103",
-        "pdf": "https://arxiv.org/pdf/2612.11103"
-      }
-    },
-    {
-      "id": "2612.11007",
-      "title": "ReEmbody: Cross-Embodiment Robot Learning via Zero-Shot Data Transfer",
-      "titleZh": "ReEmbody：通过零样本数据迁移的跨本体机器人学习",
-      "score": 7.5,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11007",
-        "pdf": "https://arxiv.org/pdf/2612.11007"
-      }
-    },
-    {
-      "id": "2612.10984",
-      "title": "NavRelay: Knowing When to Switch Skills in Compositional Navigation",
-      "titleZh": "NavRelay：组合式导航中何时切换技能的判断",
-      "score": 7.5,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10984",
-        "pdf": "https://arxiv.org/pdf/2612.10984"
-      }
-    },
-    {
-      "id": "2612.10844",
-      "title": "IPD: Iterative-Prompt Distillation for Online Domain Adaptation",
-      "titleZh": "IPD:面向在线域适应的迭代式提示蒸馏",
+      "id": "2612.11873",
+      "title": "A Survey of Expectation-Maximization Methods for Policy Optimization in Deep Reinforcement Learning",
+      "titleZh": "深度强化学习中策略优化的期望最大化方法综述",
       "score": 7.5,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10844",
-        "pdf": "https://arxiv.org/pdf/2612.10844"
+        "abs": "https://arxiv.org/abs/2612.11873",
+        "pdf": "https://arxiv.org/pdf/2612.11873"
       }
     },
     {
-      "id": "2612.10698",
-      "title": "TutelaBench: Evaluating the Safety of LLM Planners for Care Robots Among Simulated Humans",
-      "titleZh": "TutelaBench:在模拟人类环境中评估护理机器人 LLM 规划器的安全性",
-      "score": 7.5,
-      "primaryCategory": "cs.AI",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10698",
-        "pdf": "https://arxiv.org/pdf/2612.10698"
-      }
-    },
-    {
-      "id": "2612.10638",
-      "title": "Student-Aware Distillation for Retrieval-Augmented Generation via Joint Fine-Tuning",
-      "titleZh": "面向检索增强生成的学生感知蒸馏：通过联合微调实现",
+      "id": "2612.11852",
+      "title": "Errors Cascade but Answers Survive: Self-Exciting Error Dynamics in Mathematical Chain-of-Thought Reasoning",
+      "titleZh": "错误会级联，但答案能存活：数学链式思维推理中的自激励错误动力学",
       "score": 7.5,
       "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10638",
-        "pdf": "https://arxiv.org/pdf/2612.10638"
+        "abs": "https://arxiv.org/abs/2612.11852",
+        "pdf": "https://arxiv.org/pdf/2612.11852"
       }
     },
     {
-      "id": "2612.10605",
-      "title": "Same Noise, Different Step: Coupled Counterfactual Probes for Choosing Where Language Models Branch",
-      "titleZh": "同样的噪声，不同的步：用耦合反事实探测选择语言模型的分支位置",
+      "id": "2612.10794",
+      "title": "When Do Agents Go Wrong: A Failure-Centric Evaluation of Agentic Systems",
+      "titleZh": "Agent 何时出错：以失败为中心的 Agent 系统评测",
       "score": 7.5,
       "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10605",
-        "pdf": "https://arxiv.org/pdf/2612.10605"
+        "abs": "https://arxiv.org/abs/2612.10794",
+        "pdf": "https://arxiv.org/pdf/2612.10794"
       }
     },
     {
-      "id": "2612.10548",
-      "title": "From Rest to Rotation: Antisymmetric Attention Creates Rotating Steady States in Mean-Field Transformer Dynamics",
-      "titleZh": "从静止到旋转：反对称注意力在平均场 Transformer 动力学中产生旋转稳态",
-      "score": 7.5,
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10548",
-        "pdf": "https://arxiv.org/pdf/2612.10548"
-      }
-    },
-    {
-      "id": "2612.10320",
-      "title": "Different Strokes for Different Folks: Memory Transformation Routing for LLM Agents",
-      "titleZh": "因人而异：面向 LLM Agent 的记忆变换路由",
+      "id": "2612.10703",
+      "title": "MetaWriter: Turning Survey Generation from an Opaque Pipeline into a Governable Process",
+      "titleZh": "MetaWriter：将综述生成从黑箱流程转变为可治理过程",
       "score": 7.5,
       "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10320",
-        "pdf": "https://arxiv.org/pdf/2612.10320"
+        "abs": "https://arxiv.org/abs/2612.10703",
+        "pdf": "https://arxiv.org/pdf/2612.10703"
       }
     },
     {
-      "id": "2612.10255",
-      "title": "Fitting Execution Length to Inference Time for Asynchronous Visuomotor Policies",
-      "titleZh": "为异步视觉运动策略将执行长度匹配至推理时间",
-      "score": 7.5,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10255",
-        "pdf": "https://arxiv.org/pdf/2612.10255"
-      }
-    },
-    {
-      "id": "2612.10249",
-      "title": "HERA: High Effective Rank Adaptation via Kronecker-Structured Bases for Parameter-Efficient Fine-Tuning",
-      "titleZh": "HERA：通过 Kronecker 结构化基底实现高有效秩适配的参数高效微调",
-      "score": 7.5,
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10249",
-        "pdf": "https://arxiv.org/pdf/2612.10249"
-      }
-    },
-    {
-      "id": "2612.10240",
-      "title": "Sisyphus Never Stops: Task-Agnostic Object Reset Toward Unattended Real-Robot Manipulation",
-      "titleZh": "西西弗斯永不停歇:面向无人值守真机操作的任任务无关物体复位",
-      "score": 7.5,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10240",
-        "pdf": "https://arxiv.org/pdf/2612.10240"
-      }
-    },
-    {
-      "id": "2612.10226",
-      "title": "OntologyBench: Benchmarking How Agents Construct, Utilize, and Refine Ontologies for Enterprise Data",
-      "titleZh": "OntologyBench:评测智能体如何为企业数据构建、利用与精炼本体",
-      "score": 7.5,
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10226",
-        "pdf": "https://arxiv.org/pdf/2612.10226"
-      }
-    },
-    {
-      "id": "2612.10210",
-      "title": "Towards Multidimensional Span-Level Summarization Evaluation",
-      "titleZh": "迈向多维跨度级摘要评估",
+      "id": "2612.10623",
+      "title": "HARLEY: Measuring single-turn misalignment under user pressure with matched controls",
+      "titleZh": "HARLEY：用匹配对照测量用户施压下的单轮失配行为",
       "score": 7.5,
       "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.10210",
-        "pdf": "https://arxiv.org/pdf/2612.10210"
+        "abs": "https://arxiv.org/abs/2612.10623",
+        "pdf": "https://arxiv.org/pdf/2612.10623"
       }
     },
     {
-      "id": "2612.10186",
-      "title": "DexWavelet: Wavelet-Domain Action Refinement for Dexterous Embodied Policies",
-      "titleZh": "DexWavelet：面向灵巧具身策略的小波域动作精修",
-      "score": 7.5,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10186",
-        "pdf": "https://arxiv.org/pdf/2612.10186"
-      }
-    },
-    {
-      "id": "2612.10184",
-      "title": "GraphToolBench: Benchmarking LLMs for Sequential Graph Comprehension and Conflict Identification in Tool Learning",
-      "titleZh": "GraphToolBench：面向工具学习中顺序图理解与冲突识别的 LLM 基准测试",
-      "score": 7.5,
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10184",
-        "pdf": "https://arxiv.org/pdf/2612.10184"
-      }
-    },
-    {
-      "id": "2612.10178",
-      "title": "Prefill Does Not Need the Full FFN",
-      "titleZh": "Prefill无需完整FFN",
-      "score": 7.5,
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10178",
-        "pdf": "https://arxiv.org/pdf/2612.10178"
-      }
-    },
-    {
-      "id": "2612.11641",
-      "title": "The Trace of a Lucky Answer: Measuring Confidence on Chain-Following Tasks",
-      "titleZh": "幸运答案的痕迹：在链式跟随任务上测量置信度",
-      "score": 7,
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11641",
-        "pdf": "https://arxiv.org/pdf/2612.11641"
-      }
-    },
-    {
-      "id": "2612.11636",
-      "title": "Many Benign Errors are Better than A Few Severe Ones: Evaluating Hallucination Severity",
-      "titleZh": "许多良性错误胜于少数严重错误：评估幻觉严重程度",
+      "id": "2612.12195",
+      "title": "Label-Free Crosslingual Alignment for Visual Question Answering",
+      "titleZh": "面向视觉问答的无标签跨语言对齐",
       "score": 7,
       "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11636",
-        "pdf": "https://arxiv.org/pdf/2612.11636"
+        "abs": "https://arxiv.org/abs/2612.12195",
+        "pdf": "https://arxiv.org/pdf/2612.12195"
       }
     },
     {
-      "id": "2612.11604",
-      "title": "AnyContrast: Representing Anything with General-Purpose Contrastive Supervision",
-      "titleZh": "AnyContrast：用通用对比监督表征一切",
+      "id": "2612.12091",
+      "title": "BRIDGE: A Bias Register-Integrated Dataset for Generalized Evaluation of LLM Bias Detection",
+      "titleZh": "BRIDGE:一个集成偏置登记的数据集，用于广义评估 LLM 偏置检测",
       "score": 7,
-      "primaryCategory": "cs.AI",
+      "primaryCategory": "cs.CL",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11604",
-        "pdf": "https://arxiv.org/pdf/2612.11604"
+        "abs": "https://arxiv.org/abs/2612.12091",
+        "pdf": "https://arxiv.org/pdf/2612.12091"
       }
     },
     {
-      "id": "2612.11518",
-      "title": "A Unified Merge Calculus for Learning-Rate Scaling on Neural Computation Graphs",
-      "titleZh": "神经计算图上学习率缩放的统一归并演算",
+      "id": "2612.12081",
+      "title": "Spartan: An IO-Aware Block-Sparse Kernel for Transformer MLP Inference on A100 and H100",
+      "titleZh": "Spartan:面向 A100 与 H100 上 Transformer MLP 推理的 IO 感知块稀疏内核",
       "score": 7,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11518",
-        "pdf": "https://arxiv.org/pdf/2612.11518"
+        "abs": "https://arxiv.org/abs/2612.12081",
+        "pdf": "https://arxiv.org/pdf/2612.12081"
       }
     },
     {
-      "id": "2612.11502",
-      "title": "Correcting AdamW Momentum with Feed-Forward Output Displacements",
-      "titleZh": "用前馈输出位移校正 AdamW 动量",
+      "id": "2612.12066",
+      "title": "Fully On-Board: Real-Time Multimodal VLA Navigation on Embedded Hardware",
+      "titleZh": "完全端侧：嵌入式硬件上的实时多模态VLA导航",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12066",
+        "pdf": "https://arxiv.org/pdf/2612.12066"
+      }
+    },
+    {
+      "id": "2612.12011",
+      "title": "Hierarchical Capability Diagnosis: Threshold-Free Diagnosis of Multimodal LLMs from a Single Image",
+      "titleZh": "分层能力诊断：从单张图像出发对多模态 LLM 进行无阈值诊断",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12011",
+        "pdf": "https://arxiv.org/pdf/2612.12011"
+      }
+    },
+    {
+      "id": "2612.10530",
+      "title": "Strict Stability Limits Reliable Counting with Test-Time Gradient Updates",
+      "titleZh": "严格稳定性限制了基于测试时梯度更新的可靠计数",
       "score": 7,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.11502",
-        "pdf": "https://arxiv.org/pdf/2612.11502"
-      }
-    },
-    {
-      "id": "2612.11474",
-      "title": "Make no mistakes: Autonomous companies in the wild",
-      "titleZh": "不要犯错：真实市场中的自主公司",
-      "score": 7,
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11474",
-        "pdf": "https://arxiv.org/pdf/2612.11474"
-      }
-    },
-    {
-      "id": "2612.11385",
-      "title": "From Hesitation to Decision: Guiding Robotic Actions through Introspective Attention Dynamics",
-      "titleZh": "从犹豫到决策:用自省式注意力动态引导机器人动作",
-      "score": 7,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11385",
-        "pdf": "https://arxiv.org/pdf/2612.11385"
-      }
-    },
-    {
-      "id": "2612.11042",
-      "title": "TAIL: Efficient Task-Specific Fine-Tuning Data Selection via Token-Level Attention-Guided In-Context Learning",
-      "titleZh": "TAIL：基于Token级注意力引导上下文学习的高效任务特定微调数据选择",
-      "score": 7,
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.11042",
-        "pdf": "https://arxiv.org/pdf/2612.11042"
-      }
-    },
-    {
-      "id": "2612.10980",
-      "title": "Echo Distillation: Language Model Self-Improvement with Repeated Teacher Prompts",
-      "titleZh": "回声蒸馏：借助重复教师提示的语言模型自我改进",
-      "score": 7,
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10980",
-        "pdf": "https://arxiv.org/pdf/2612.10980"
-      }
-    },
-    {
-      "id": "2612.10747",
-      "title": "How Smooth Can Real-Time Action Chunking Be? Success--Smoothness Trade-offs of Inference-Time Guidance",
-      "titleZh": "实时动作分块能有多平滑?推理时引导的成功—平滑性权衡",
-      "score": 7,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10747",
-        "pdf": "https://arxiv.org/pdf/2612.10747"
-      }
-    },
-    {
-      "id": "2612.10702",
-      "title": "EMBODY: From Egocentric Human Demonstrations to Whole-Body Humanoid Loco-Manipulation",
-      "titleZh": "EMBODY：从第一视角人类演示到全身人形机器人移动操作",
-      "score": 7,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10702",
-        "pdf": "https://arxiv.org/pdf/2612.10702"
-      }
-    },
-    {
-      "id": "2612.10606",
-      "title": "AgentDexSpan: Spanning Dexterous Manipulation via Agent-Explored Skill Bases",
-      "titleZh": "AgentDexSpan：用智能体自主探索的技能基座跨越灵巧操作任务",
-      "score": 7,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10606",
-        "pdf": "https://arxiv.org/pdf/2612.10606"
-      }
-    },
-    {
-      "id": "2612.10557",
-      "title": "Setting, Topic, Target, and Goal: Modeling Contextual Applicability for Preference Memory Retrieval in LLM Agents",
-      "titleZh": "Setting、Topic、Target 与 Goal：为 LLM Agent 中的偏好记忆检索建模上下文适用性",
-      "score": 7,
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10557",
-        "pdf": "https://arxiv.org/pdf/2612.10557"
-      }
-    },
-    {
-      "id": "2612.10487",
-      "title": "Where Should the Next Sample Go? A Marginal-Gain Policy for Budgeted Self-Consistency",
-      "titleZh": "下一个样本该采在哪里?预算受限自洽性的边际增益策略",
-      "score": 7,
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10487",
-        "pdf": "https://arxiv.org/pdf/2612.10487"
-      }
-    },
-    {
-      "id": "2612.10404",
-      "title": "RAIL: Rational- and Human-Anchored Inspection of Cognitive Bias in LLM Multi-Agent Systems",
-      "titleZh": "RAIL：基于理性锚定与人类参照的 LLM 多智能体系统认知偏差检视框架",
-      "score": 7,
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10404",
-        "pdf": "https://arxiv.org/pdf/2612.10404"
-      }
-    },
-    {
-      "id": "2612.10401",
-      "title": "KPE-AC: Kinetic Path Energy for Adaptive Chunking in Vision-Language-Action Models",
-      "titleZh": "KPE-AC：面向视觉-语言-动作模型自适应分块的动能路径能量",
-      "score": 7,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10401",
-        "pdf": "https://arxiv.org/pdf/2612.10401"
-      }
-    },
-    {
-      "id": "2612.10364",
-      "title": "Aligning LLMs with Strategic Human Feedback: Truthful Aggregation without Monetary Incentives",
-      "titleZh": "对齐LLM与策略性人类反馈：无金钱激励下的真实偏好聚合",
-      "score": 7,
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10364",
-        "pdf": "https://arxiv.org/pdf/2612.10364"
-      }
-    },
-    {
-      "id": "2612.10306",
-      "title": "Compositional Scene-Task Transfer for Multi-Task Multi-Scene Robot Learning",
-      "titleZh": "多任务多场景机器人学习中的组合式场景—任务迁移",
-      "score": 7,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10306",
-        "pdf": "https://arxiv.org/pdf/2612.10306"
-      }
-    },
-    {
-      "id": "2612.10286",
-      "title": "Beyond the Verdict: Measuring the Effect of Semantic Factorization of Safety Judgment",
-      "titleZh": "超越裁决:衡量安全判断语义分解的影响",
-      "score": 7,
-      "primaryCategory": "cs.CL",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10286",
-        "pdf": "https://arxiv.org/pdf/2612.10286"
-      }
-    },
-    {
-      "id": "2612.10245",
-      "title": "CodeRouteBench: A Quality-Constrained Benchmark for Cost-Optimal Model Routing in Coding Assistants",
-      "titleZh": "CodeRouteBench：面向编程助手中成本最优模型路由的质量约束基准",
-      "score": 7,
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10245",
-        "pdf": "https://arxiv.org/pdf/2612.10245"
-      }
-    },
-    {
-      "id": "2612.10187",
-      "title": "Acting Without Knowing: Multimodal Models Do Not Yet Understand the Consequences of Their Actions",
-      "titleZh": "行动而不知:多模态模型尚不理解自身行为的后果",
-      "score": 7,
-      "primaryCategory": "cs.AI",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10187",
-        "pdf": "https://arxiv.org/pdf/2612.10187"
-      }
-    },
-    {
-      "id": "2612.10185",
-      "title": "Compressed Yet More Agreeable? Evaluating and Understanding Impact of Quantization on Sycophancy in Large Language Models",
-      "titleZh": "压缩后更讨喜？评估与理解量化对大型语言模型谄媚行为的影响",
-      "score": 7,
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.10185",
-        "pdf": "https://arxiv.org/pdf/2612.10185"
+        "abs": "https://arxiv.org/abs/2612.10530",
+        "pdf": "https://arxiv.org/pdf/2612.10530"
       }
     }
   ],
   "scores": {
     "main": {
-      "2612.10152": 6,
-      "2612.10157": 3,
-      "2612.10158": 3,
-      "2612.10174": 2,
-      "2612.10178": 7.5,
-      "2612.10184": 7.5,
-      "2612.10185": 7,
-      "2612.10190": 2,
-      "2612.10208": 6.5,
-      "2612.10210": 7.5,
-      "2612.10211": 6.5,
-      "2612.10220": 1,
-      "2612.10221": 8,
-      "2612.10226": 7.5,
-      "2612.10231": 3,
-      "2612.10243": 6,
-      "2612.10245": 7,
-      "2612.10249": 7.5,
-      "2612.10267": 2,
-      "2612.10274": 4,
-      "2612.10285": 8,
-      "2612.10286": 7,
-      "2612.10303": 2,
-      "2612.10304": 2,
-      "2612.10318": 2,
-      "2612.10320": 7.5,
-      "2612.10327": 2,
-      "2612.10330": 5,
-      "2612.10336": 2,
-      "2612.10341": 2,
-      "2612.10342": 5,
-      "2612.10350": 2,
-      "2612.10352": 3,
-      "2612.10354": 8,
-      "2612.10360": 8,
-      "2612.10364": 7,
-      "2612.10377": 3,
-      "2612.10384": 2,
-      "2612.10386": 6,
-      "2612.10393": 2,
-      "2612.10394": 2,
-      "2612.10399": 2,
-      "2612.10404": 7,
-      "2612.10410": 3,
-      "2612.10411": 1,
-      "2612.10421": 4,
-      "2612.10422": 2,
-      "2612.10429": 2,
-      "2612.10430": 5,
-      "2612.10445": 8,
-      "2612.10447": 6,
-      "2612.10452": 5,
-      "2612.10454": 3,
-      "2612.10475": 2,
-      "2612.10478": 5,
-      "2612.10480": 3,
-      "2612.10481": 6,
-      "2612.10485": 2,
-      "2612.10487": 7,
-      "2612.10494": 2,
-      "2612.10511": 6,
-      "2612.10515": 5.5,
-      "2612.10520": 3,
-      "2612.10526": 2,
-      "2612.10537": 6.5,
-      "2612.10545": 3,
-      "2612.10548": 7.5,
-      "2612.10557": 7,
-      "2612.10564": 6,
-      "2612.10569": 2,
-      "2612.10588": 6.5,
-      "2612.10600": 5,
-      "2612.10605": 7.5,
-      "2612.10613": 5,
-      "2612.10620": 8,
-      "2612.10629": 4,
-      "2612.10635": 3,
-      "2612.10638": 7.5,
-      "2612.10670": 3,
-      "2612.10672": 3,
-      "2612.10677": 5,
-      "2612.10683": 4,
-      "2612.10684": 6.5,
-      "2612.10685": 5.5,
-      "2612.10686": 2,
-      "2612.10689": 2,
-      "2612.10697": 5,
-      "2612.10705": 2,
-      "2612.10707": 3,
-      "2612.10714": 2,
-      "2612.10715": 5,
-      "2612.10718": 4,
-      "2612.10737": 6.5,
-      "2612.10746": 6.5,
-      "2612.10749": 6.5,
-      "2612.10753": 3,
-      "2612.10763": 2,
-      "2612.10772": 3,
-      "2612.10774": 2,
-      "2612.10778": 3,
-      "2612.10782": 8,
-      "2612.10809": 6.5,
-      "2612.10827": 2,
-      "2612.10833": 1,
-      "2612.10844": 7.5,
-      "2612.10858": 1,
-      "2612.10859": 2,
-      "2612.10870": 3,
-      "2612.10880": 5,
-      "2612.10884": 8,
-      "2612.10891": 4,
-      "2612.10893": 3,
-      "2612.10898": 3,
-      "2612.10909": 2,
-      "2612.10911": 5,
-      "2612.10914": 4,
-      "2612.10920": 5.5,
-      "2612.10921": 4,
-      "2612.10927": 8,
-      "2612.10937": 8,
-      "2612.10949": 6,
-      "2612.10955": 8,
-      "2612.10961": 6.5,
-      "2612.10964": 4,
-      "2612.10971": 3,
-      "2612.10972": 5,
-      "2612.10975": 4,
-      "2612.10977": 2,
-      "2612.10980": 7,
-      "2612.10981": 5,
-      "2612.10995": 8,
-      "2612.11004": 4,
-      "2612.11008": 5.5,
-      "2612.11016": 2,
-      "2612.11017": 3,
-      "2612.11022": 5,
-      "2612.11029": 3,
-      "2612.11030": 8,
-      "2612.11033": 4,
-      "2612.11037": 5.5,
-      "2612.11041": 5,
-      "2612.11042": 7,
-      "2612.11048": 8,
-      "2612.11051": 3,
-      "2612.11053": 8,
-      "2612.11059": 2,
-      "2612.11072": 2,
-      "2612.11081": 5,
-      "2612.11086": 2,
-      "2612.11087": 2,
-      "2612.11095": 5,
-      "2612.11099": 5,
-      "2612.11115": 2,
-      "2612.11125": 4,
-      "2612.11134": 5,
-      "2612.11146": 4,
-      "2612.11150": 4,
-      "2612.11153": 3,
-      "2612.11158": 3,
-      "2612.11187": 5,
-      "2612.11190": 5,
-      "2612.11198": 3,
-      "2612.11203": 5,
-      "2612.11233": 1,
-      "2612.11236": 3,
-      "2612.11244": 5,
-      "2612.11247": 3,
-      "2612.11252": 2,
-      "2612.11256": 4,
-      "2612.11257": 2,
-      "2612.11262": 5,
-      "2612.11274": 1,
-      "2612.11277": 6.5,
-      "2612.11281": 4,
-      "2612.11284": 5,
-      "2612.11286": 5.5,
-      "2612.11297": 2,
-      "2612.11303": 4,
-      "2612.11310": 5,
-      "2612.11321": 6.5,
-      "2612.11327": 2,
-      "2612.11336": 3,
-      "2612.11346": 4,
-      "2612.11364": 3,
-      "2612.11366": 5,
-      "2612.11367": 4,
-      "2612.11378": 4,
-      "2612.11381": 2,
-      "2612.11400": 2,
-      "2612.11401": 3,
-      "2612.11406": 3,
-      "2612.11428": 1,
-      "2612.11437": 5.5,
-      "2612.11450": 3,
-      "2612.11455": 3,
-      "2612.11456": 3,
-      "2612.11470": 7.5,
-      "2612.11474": 7,
-      "2612.11476": 2,
-      "2612.11488": 2,
-      "2612.11493": 3,
-      "2612.11502": 7,
-      "2612.11518": 7,
-      "2612.11526": 5,
-      "2612.11532": 5.5,
-      "2612.11547": 6,
-      "2612.11563": 6.5,
-      "2612.11568": 6.5,
-      "2612.11576": 3,
-      "2612.11579": 3,
-      "2612.11580": 2,
-      "2612.11592": 6,
-      "2612.11601": 4,
-      "2612.11604": 7,
-      "2612.11612": 2,
-      "2612.11624": 2,
-      "2612.11625": 1,
-      "2612.11626": 4,
-      "2612.11630": 2,
-      "2612.11636": 7,
-      "2612.11641": 7,
-      "2612.11651": 5,
-      "2612.11657": 3,
-      "2612.11660": 5,
-      "2612.11664": 2,
-      "2612.11667": 4,
-      "2612.11675": 6.5,
-      "2612.11676": 1,
-      "2612.11677": 5.5,
-      "2612.11681": 2,
-      "2612.11687": 6,
-      "2612.11704": 3
+      "2612.10449": 8,
+      "2612.10488": 8,
+      "2612.10513": 8,
+      "2612.10530": 7,
+      "2612.10623": 7.5,
+      "2612.10690": 8,
+      "2612.10703": 7.5,
+      "2612.10785": 8,
+      "2612.10794": 7.5,
+      "2612.10817": 8,
+      "2612.10848": 8,
+      "2612.11019": 8,
+      "2612.11061": 8,
+      "2612.11847": 2,
+      "2612.11849": 3,
+      "2612.11852": 7.5,
+      "2612.11857": 3,
+      "2612.11860": 2,
+      "2612.11863": 5,
+      "2612.11873": 7.5,
+      "2612.11879": 7.5,
+      "2612.11929": 1,
+      "2612.11932": 3,
+      "2612.11933": 5.5,
+      "2612.11961": 7.5,
+      "2612.11962": 2,
+      "2612.11965": 6,
+      "2612.11972": 1,
+      "2612.11983": 6,
+      "2612.11986": 6.5,
+      "2612.11987": 3,
+      "2612.12003": 3,
+      "2612.12011": 7,
+      "2612.12016": 5,
+      "2612.12026": 2,
+      "2612.12036": 3,
+      "2612.12051": 5.5,
+      "2612.12052": 3,
+      "2612.12055": 3,
+      "2612.12062": 2,
+      "2612.12067": 7.5,
+      "2612.12081": 7,
+      "2612.12091": 7,
+      "2612.12107": 4,
+      "2612.12108": 7.5,
+      "2612.12111": 4,
+      "2612.12118": 5.5,
+      "2612.12124": 2,
+      "2612.12125": 3,
+      "2612.12130": 6,
+      "2612.12131": 5,
+      "2612.12138": 7.5,
+      "2612.12143": 5,
+      "2612.12149": 3,
+      "2612.12150": 5,
+      "2612.12155": 2,
+      "2612.12159": 7.5,
+      "2612.12168": 6.5,
+      "2612.12176": 1,
+      "2612.12179": 3,
+      "2612.12185": 5,
+      "2612.12195": 7,
+      "2612.12196": 5,
+      "2612.12201": 1,
+      "2612.12206": 5.5,
+      "2612.12207": 3,
+      "2612.12209": 6,
+      "2612.12212": 4,
+      "2612.12214": 3,
+      "2612.12218": 4
     },
     "embodied": {
-      "2612.10136": 4,
-      "2612.10181": 3,
-      "2612.10186": 7.5,
-      "2612.10187": 7,
-      "2612.10240": 7.5,
-      "2612.10251": 5,
-      "2612.10255": 7.5,
-      "2612.10264": 2,
-      "2612.10297": 6.5,
-      "2612.10306": 7,
-      "2612.10326": 8,
-      "2612.10332": 8,
-      "2612.10335": 5,
-      "2612.10340": 8,
-      "2612.10347": 2,
-      "2612.10381": 8,
-      "2612.10390": 2,
-      "2612.10401": 7,
-      "2612.10438": 5,
-      "2612.10453": 5,
-      "2612.10457": 8,
-      "2612.10458": 8,
-      "2612.10470": 6.5,
-      "2612.10473": 5,
-      "2612.10500": 5,
-      "2612.10538": 2,
-      "2612.10540": 2,
-      "2612.10550": 6.5,
-      "2612.10577": 1,
-      "2612.10606": 7,
-      "2612.10615": 3,
-      "2612.10646": 6.5,
-      "2612.10698": 7.5,
-      "2612.10702": 7,
-      "2612.10739": 2,
-      "2612.10747": 7,
-      "2612.10781": 8,
-      "2612.10783": 2,
-      "2612.10786": 5,
-      "2612.10801": 2,
-      "2612.10819": 1,
-      "2612.10919": 3,
-      "2612.10940": 8,
-      "2612.10984": 7.5,
-      "2612.11007": 7.5,
-      "2612.11015": 8,
-      "2612.11025": 2,
-      "2612.11069": 8,
-      "2612.11084": 3,
-      "2612.11085": 2,
-      "2612.11098": 2,
-      "2612.11103": 7.5,
-      "2612.11135": 8,
-      "2612.11178": 2,
-      "2612.11204": 2,
-      "2612.11214": 2,
-      "2612.11216": 2,
-      "2612.11226": 8,
-      "2612.11283": 2,
-      "2612.11304": 4,
-      "2612.11313": 2,
-      "2612.11355": 4,
-      "2612.11385": 7,
-      "2612.11416": 7.5,
-      "2612.11451": 2,
-      "2612.11458": 4,
-      "2612.11498": 8,
-      "2612.11530": 1,
-      "2612.11540": 1,
-      "2612.11549": 2,
-      "2612.11606": 8,
-      "2612.11631": 3,
-      "2612.11634": 4,
-      "2612.11650": 3,
-      "2612.11668": 2,
-      "2612.11671": 3,
-      "2612.11683": 6,
-      "2612.11705": 4,
-      "2612.12064": 8,
-      "2612.12095": 8
+      "2612.10357": 8.5,
+      "2612.11564": 8,
+      "2612.11628": 8,
+      "2612.11864": 3,
+      "2612.11911": 8,
+      "2612.11964": 8,
+      "2612.11969": 1,
+      "2612.11970": 6.5,
+      "2612.11989": 8,
+      "2612.12009": 3,
+      "2612.12040": 4,
+      "2612.12046": 2,
+      "2612.12058": 2,
+      "2612.12066": 7,
+      "2612.12086": 4,
+      "2612.12106": 5.5,
+      "2612.12116": 7.5,
+      "2612.12126": 3,
+      "2612.12146": 4,
+      "2612.12156": 3
     }
   },
   "pool": {
-    "main": 282,
-    "embodied": 90
+    "main": 120,
+    "embodied": 30
   }
 }
