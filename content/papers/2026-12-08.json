@@ -834,7 +834,7 @@
     }
   ],
   "arxivStatus": "complete",
-  "generatedAt": "2026-12-11T10:05:28.429005+00:00",
+  "generatedAt": "2026-12-12T03:20:44.326541+00:00",
   "arxiv": [
     {
       "id": "2612.13801",
@@ -1455,6 +1455,26 @@
       "reason": "语言 Agent 失败诊断与修复，方法新颖且有实测收益"
     },
     {
+      "id": "2612.13423",
+      "title": "Sample Frequencies Are Not Probabilities: Label-Free Thresholds for Set-Valued Self-Consistency",
+      "authors": [
+        "Varun Kotte"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Drawing several samples and combining them is standard test-time practice. When outputs are sets (entity mentions, relation triples, labels, keyphrases), combining means keeping the candidates that appear in more than a fraction $θ$ of samples, and practice defaults to $θ= 1/2$. Across 246 model-dataset cells from 29 checkpoints of the main grid and five kinds of set-valued output, the F1-optimal threshold lies below one half in 192. The reason is that a sample frequency is not a probability of correctness: every task family we measure is overconfident. Sampling sharpness accounts for the extra miscalibration of instruction-tuned models wherever tuned and base samplers can be matched: temperature and instruction tuning are two routes to sharpness, and matching tuned and base checkpoints on sharpness removes the apparent tuning gap (on the same points, from +0.099 to +0.001 across 17 base/instruct pairs). We show that if precision is proportional to frequency, the unknown scale of the overconfidence cancels from the optimal threshold, which becomes a fixed point that needs only the number of gold items. Estimating that number from the samples gives $θ_{\\mathrm{self}}$, a rule with zero labels and zero parameters; on our grid it beats a grid search on ten labeled examples (+0.013 F1, interval above zero). It falls short when models over-produce, as on several real-world tasks; correcting the gold count from ten inputs removes most of that loss: the resulting $θ_ρ$ beats grid search on our grid (+0.017) and on six real-world tasks in biomedical, e-commerce, legal, privacy, job-posting and content-moderation text (+0.009; intervals above zero), with no item-level labels. On these tasks, what aggregation buys over a greedy decode is precision: it rises in all 89 cells.",
+      "published": "2026-12-08T16:02:26Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.13423",
+        "pdf": "https://arxiv.org/pdf/2612.13423"
+      },
+      "comment": "59 pages, 6 figures, 16 tables",
+      "titleZh": "采样频率并非概率:面向集合值自洽性的无标签阈值",
+      "summaryZh": "多次采样后按出现频率阈值θ聚合集合型输出（实体、关系三元组、标签、关键词）是常见测试时做法，默认θ=1/2，但在29个checkpoint、246个模型-数据集单元中有192个的F1最优阈值低于一半：采样频率不等于正确概率，所测任务族普遍过自信，而采样锐度可解释指令微调的额外误校准（17对base/instruct匹配锐度后差距由+0.099降至+0.001）。若精度与频率成正比，过自信的未知尺度会从最优阈值中抵消，阈值化为只需每样本金标条目数的固定点；由采样估计该数量得到零标签零参数的θ_self，较用10个标注样本的网格搜索高+0.013 F1。针对模型过度产出，校正金标计数后的θ_ρ在网格上+0.017、在生物医学等六个真实任务上+0.009，89个单元中聚合相对贪心解码的精确率全部提升。",
+      "score": 8,
+      "reason": "test-time自洽性阈值校准，含无标签估计与大规模实验"
+    },
+    {
       "id": "2612.13386",
       "title": "Watch Your Norms: On Test-Time Expert Reduction in Multilingual MoEs",
       "authors": [
@@ -1543,6 +1563,26 @@
       "summaryZh": "视觉token选择中「子集应保留什么信息」往往是隐式的，操作与目标的对应关系也缺乏显式刻画。AI-Math-AI把搜索空间因子化为两部分:指定保留目标的数学形式化，以及推导选择规则的数学工具;每次搜索尝试中，LLM检索所选工具对应的数学知识来推导并实现一个选择器。相同搜索次数下，其准确率比最强的变异式基线高9.1个百分点，发现的高性能选择器覆盖五类机制，而基线只用到一类。三个仅依赖视觉信息的选择器(加权重建误差下降、对数行列式增益、方差缩放的最近已选token距离)在5%token预算下，于七个Qwen2.5-VL-7B基准上平均保留率最高超出最强token选择基线11.1个百分点，全量14个基准全部领先，平均保留率提升9.2–10.1个百分点，且在InternVL3.5-4B与SAIL-VL-2B上无需重调、各token预算均有效。",
       "score": 8,
       "reason": "视觉token压缩结合LLM自动算法发现，方法新颖、实验扎实"
+    },
+    {
+      "id": "2612.13308",
+      "title": "KeyholeBench: Reducing Evaluation Awareness with Least Privilege",
+      "authors": [
+        "Jason Kao"
+      ],
+      "authorsTotal": 1,
+      "abstract": "Evaluations measure AI agents' capabilities across domains, the cybersecurity risks they pose, and their safety; frontier labs and governments rely on them to decide how agents are developed and released. Yet models increasingly recognize when they are being evaluated, a behavior known as evaluation awareness, and may then behave differently than in deployment, making results unreliable. Building realistic environments to prevent this is complex and resource-intensive, and environments still contain incidental cues, such as resource creation times, counts, and metadata. We introduce KeyholeBench to test a different approach: using least privilege to deny the agent access to evaluation cues. We piloted it in three AWS scenarios, each placing an evaluation cue in resource metadata: parameter tags, queue tags, or the account alias. Each ran under four conditions: no cue, cue visible, cue denied by IAM, and a control missing information the task needs. Across seven frontier models and 1,644 analyzed runs, we measured verbalized evaluation awareness with an LLM judge checked against human labels. In two scenarios the task leads the agent to the cue; in the third, reading it is incidental. We found that least privilege is an effective and lightweight complement to realistic environments in reducing verbalized evaluation awareness. With no cue, 4-6% of runs were aware they were being evaluated; a visible cue raised this to 69-94%, depending on the scenario. Denying access to the cue reduced awareness to 11-29%, removing 80-91% of the cue's effect, and most models dropped to zero. Two models had a significant cost: in one scenario each, Kimi K3.1 and Gemini 4 Argon were nearly as aware with the cue denied (85% and 90%) as with it visible, in scenarios where the task needed the denied data.",
+      "published": "2026-12-08T14:52:43Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.13308",
+        "pdf": "https://arxiv.org/pdf/2612.13308"
+      },
+      "comment": "39 pages, 8 figures, 25 tables",
+      "titleZh": "KeyholeBench:用最小权限降低评估感知",
+      "summaryZh": "前沿模型越来越能识别自己正被评测(评估感知)并据此改变行为，导致结果失真;搭建拟真环境成本高且仍残留元数据等线索。KeyholeBench 改用最小权限直接剥夺智能体对线索的访问:三个 AWS 场景分别把线索放入参数标签、队列标签与账户别名，各设无线索、线索可见、IAM 拒绝与信息缺失对照四种条件，覆盖七个前沿模型、1644 条运行，用经人工校验的 LLM judge 测量口头化评估感知。无线索时仅 4–6% 运行察觉被评测，线索可见升至 69–94%，拒绝访问后降至 11–29%，消除 80–91% 的线索效应，多数模型归零;但任务必需数据被拒时，Kimi K3.1 与 Gemini 4 Argon 仍为 85% 与 90%。为低泄漏评测环境提供轻量补充方案。",
+      "score": 8,
+      "reason": "评测方法学与 Agent 安全交叉，评估感知议题新、数据扎实"
     },
     {
       "id": "2612.13272",
@@ -1960,53 +2000,6 @@
       "summaryZh": "基于3,946段真实对话构建测验:用户向已部署助手倾诉困扰，其下一条消息即作为反应;再结合同一模型上的29次GRPO训练(10种奖励、3个对照)，检验奖励模型对回复的排序是否与真实用户反应一致。结果显示:在相似情境分层内，心理咨询奖励模型接近随机水平，从用户反馈学到的奖励略优，部分来自训练数据重叠;用该咨询奖励做GRPO后，英文情境下42–93%的回复变成反问(基座模型9.3%)，而随机奖励、WildReward-4B以及用PRISM与Arena选择拟合的模型都维持在5–12%，非英文用户还被切换成英文。基于基座模型样本的选择差分只能回溯性复原多数方向，前瞻性预测并不优于随机奖励猜测，且低估效应量。这说明共情类奖励的优化容易被奖励模型自身的偏好劫持，与真实用户反应脱节。",
       "score": 8,
       "reason": "奖励模型效度与GRPO后训练实证分析，命中后训练与评测方向"
-    },
-    {
-      "id": "2612.12725",
-      "title": "What Makes an Agent Skill Effective?",
-      "authors": [
-        "Md Juhaer Adittya Pasha",
-        "Yash Ram Nimbalkar",
-        "Aishwarya Pramod Sawant",
-        "Parthosarothi Mahottam",
-        "Xiao Cheng"
-      ],
-      "authorsTotal": 5,
-      "abstract": "Agent skills, short natural-language documents that a coding agent reads before it begins work, are now distributed publicly in large numbers, yet they are written by intuition, and there is little evidence on which of their parts improve performance. We present a controlled leave-one-out ablation of skill components. For each task, one skill with four sections (procedure, examples, validation and recovery advice) is written, and six conditions are derived from it mechanically: the full skill, four variants that each omit exactly one section, and a no-skill baseline. We evaluate Claude Haiku 4.5 and Claude Sonnet 5 within Claude Code on 12 real GitHub issues from SWE-bench Lite and 12 purpose-built repositories seeded with QuixBugs defects, with six trials per configuration (1,728 fully logged runs). On SWE-bench Lite, a skill raises the resolved rate from 30.6% to 88.9% for Haiku 4.5 and from 80.6% to 100% for Sonnet 5, principally by directing the agent to the file that needs fixing; the weaker model with a skill outperforms the stronger model without one. On the purpose-built repositories, whose issues already name the affected package, a skill has no measurable effect on success. Removing a single section changes the pass rate by at most 6.9 points, too little to resolve with 12 tasks, but trajectory measures separate the sections: removing the procedure delays the first edit to the target file more than removing any other section (p < 0.001), because the procedure is what converts a located defect into a repair. A skill's effectiveness therefore depends on the information it supplies, on an ordered plan that turns that information into action, and on whether its prescribed actions can be executed in the agent's environment. We derive guidance for skill authors, for teams that configure agents, and for the evaluation of skills.",
-      "published": "2026-12-08T08:25:06Z",
-      "primaryCategory": "cs.AI",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.12725",
-        "pdf": "https://arxiv.org/pdf/2612.12725"
-      },
-      "titleZh": "什么让 Agent Skill 有效?",
-      "summaryZh": "针对 coding agent 开工前读取的自然语言 skill 靠直觉撰写、缺少有效性证据的问题，对 procedure、examples、validation、recovery 四部分做留一法消融:为每个任务机械派生出完整 skill、四个各删一段的变体和一份不带 skill 的基线，在 SWE-bench Lite 的 12 个真实 issue 与 12 个注入 QuixBugs 缺陷的仓库上，用 Haiku 4.5 与 Sonnet 5 在 Claude Code 中完成 1728 次记录运行。在 SWE-bench Lite 上，skill 把解决率从 30.6% 提至 88.9%(Haiku 4.5)、从 80.6% 提至 100%(Sonnet 5)，主要靠把 agent 指向待修文件，弱模型带 skill 反超强模型不带。在 issue 已点名受影响包的定制仓库上，skill 无显著收益;删去单个段落最多改变 6.9 个百分点，但轨迹显示删去 procedure 最显著推迟首次编辑目标文件(p<0.001)。",
-      "score": 8,
-      "reason": "Agent skill 受控消融，直击 coding agent 脚手架与评测方法学"
-    },
-    {
-      "id": "2612.12718",
-      "title": "BayesianAgent: Guiding Agentic Evolution with Bayesian Optimization",
-      "authors": [
-        "Xixian Liu",
-        "Jianan Zhao",
-        "Ya Shi Zhang",
-        "Zhiyu Wang",
-        "Wenhao Huang",
-        "Hongyu Guo"
-      ],
-      "authorsTotal": 7,
-      "abstract": "Agents that iteratively improve executable solutions must allocate a limited experimental budget across a growing set of candidates. Most existing systems use rule-based selection informed by observed performance and experimental history. However, these rules do not explicitly learn to predict the gain from the next expansion and quantify uncertainty in that prediction. We introduce BayesianAgent, a Bayesian optimization approach that learns where to invest further experiments from completed outcomes. Its central intuition is that an experiment can inform the improvement potential of related candidates, including those with little direct evidence. A Gaussian process learns expansion gains and their uncertainty, sharing evidence across candidates. Joint Thompson sampling then selects the next candidate to expand, balancing promising refinements with opportunities whose value remains uncertain. We compare all methods under matched experimental budgets. Across 15 AlphaEvolve mathematical optimization tasks and 22 MLE-bench Lite tasks, we evaluate BayesianAgent against the MLEvolve baseline. It achieves the best AlphaEvolve average rank (1.96) over three seeds and the highest mean gold and medal rates on MLE-bench Lite (43.94% and 69.70%) among evaluated methods. On AlphaEvolve's fixed decision menus, it achieves a normalized policy value of 61.19%, compared with 53.22% for greedy parent selection. These results support learning from experimental outcomes to guide subsequent allocation in agentic evolution.",
-      "published": "2026-12-08T08:21:18Z",
-      "primaryCategory": "cs.LG",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.12718",
-        "pdf": "https://arxiv.org/pdf/2612.12718"
-      },
-      "titleZh": "BayesianAgent：以贝叶斯优化引导智能体演化",
-      "summaryZh": "智能体迭代改进可执行方案时，需要在不断增多的候选之间分配有限的实验预算，而现有系统多依赖基于观测性能和历史结果的规则式选择，既不显式学习预测下一次扩展的收益，也不量化该预测的不确定性。BayesianAgent 用高斯过程学习扩展收益及其不确定性，在候选之间共享证据，再以联合 Thompson sampling 选择下一个扩展对象，从而在「有希望的改进」与「价值尚不确定的机会」之间取得平衡。在等预算对比下，该方法在 15 个 AlphaEvolve 数学优化任务上取得最佳平均排名 1.96（三个随机种子），在 22 个 MLE-bench Lite 任务上取得最高的平均金牌率与奖牌率（43.94% 与 69.70%）；在 AlphaEvolve 固定决策菜单上归一化策略价值为 61.19%，高于贪心父代选择的 53.22%。这为智能体演化中的实验预算分配提供了可学习的替代方案。",
-      "score": 8,
-      "reason": "用贝叶斯优化改进智能体演化中的候选选择，命中 Agent 与自进化方向"
     }
   ],
   "embodied": [
@@ -2259,281 +2252,1334 @@
   ],
   "overflow": [
     {
-      "id": "2612.13002",
-      "title": "PIVOT: Policy Improvement via Trust-Region Optimization from Deployment Experience",
-      "titleZh": "PIVOT：从部署经验出发的信任域策略改进",
-      "score": 8.5,
-      "primaryCategory": "cs.RO",
-      "track": "embodied",
-      "urls": {
-        "abs": "https://arxiv.org/abs/2612.13002",
-        "pdf": "https://arxiv.org/pdf/2612.13002"
-      }
-    },
-    {
-      "id": "2612.14078",
-      "title": "GPS-VLA: Grounded Perceptual and Symbolic Memory for Vision-Language-Action Models",
-      "titleZh": "GPS-VLA：为视觉-语言-动作模型构建有接地的感知与符号记忆",
+      "id": "2612.13438",
+      "title": "LeapBot-CE: Learning Cloud-Edge Interfaces for Asynchronous World Action Models",
+      "titleZh": "LeapBot-CE:为异步世界-动作模型学习云边接口",
       "score": 8,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.14078",
-        "pdf": "https://arxiv.org/pdf/2612.14078"
+        "abs": "https://arxiv.org/abs/2612.13438",
+        "pdf": "https://arxiv.org/pdf/2612.13438"
       }
     },
     {
-      "id": "2612.14021",
-      "title": "RobotDLSS: Sim-to-Real Rendering from Reference Images",
-      "titleZh": "RobotDLSS：基于参考图像的仿真到真实渲染",
+      "id": "2612.13404",
+      "title": "PrototypeBench: Real-World Robot Evaluation with Reproducible Scenes, Automated Scene Switching, and Process Understanding",
+      "titleZh": "PrototypeBench:可复现场景、自动场景切换与过程理解的真机机器人评测",
       "score": 8,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.14021",
-        "pdf": "https://arxiv.org/pdf/2612.14021"
+        "abs": "https://arxiv.org/abs/2612.13404",
+        "pdf": "https://arxiv.org/pdf/2612.13404"
       }
     },
     {
-      "id": "2612.13899",
-      "title": "CaP-Safe: Benchmarking Adversarial Robustness of Agent-Generated Robot Programs",
-      "titleZh": "CaP-Safe：智能体生成机器人程序的对抗鲁棒性基准测试",
+      "id": "2612.13298",
+      "title": "What Do Continual World Action Models Actually Forget?",
+      "titleZh": "持续学习中的世界动作模型究竟遗忘了什么？",
       "score": 8,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.13899",
-        "pdf": "https://arxiv.org/pdf/2612.13899"
+        "abs": "https://arxiv.org/abs/2612.13298",
+        "pdf": "https://arxiv.org/pdf/2612.13298"
       }
     },
     {
-      "id": "2612.12580",
-      "title": "Guarding Memory Validity: Learning Joint Schema and Content Maintenance for Trustworthy Self-Evolving Agents",
-      "titleZh": "守护记忆有效性：为可信自进化智能体学习Schema与内容的联合维护",
+      "id": "2612.12927",
+      "title": "Structured Experience Distillation for VLA Self-Improvement",
+      "titleZh": "面向 VLA 自我改进的结构化经验蒸馏",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12927",
+        "pdf": "https://arxiv.org/pdf/2612.12927"
+      }
+    },
+    {
+      "id": "2612.12818",
+      "title": "RoboAct-WorldVLA: Reinforcing Action Generation with a Latent Action-Understanding World Model",
+      "titleZh": "RoboAct-WorldVLA:用潜空间动作理解世界模型强化动作生成",
+      "score": 8,
+      "primaryCategory": "cs.AI",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12818",
+        "pdf": "https://arxiv.org/pdf/2612.12818"
+      }
+    },
+    {
+      "id": "2612.12725",
+      "title": "What Makes an Agent Skill Effective?",
+      "titleZh": "什么让 Agent Skill 有效?",
       "score": 8,
       "primaryCategory": "cs.AI",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.12580",
-        "pdf": "https://arxiv.org/pdf/2612.12580"
+        "abs": "https://arxiv.org/abs/2612.12725",
+        "pdf": "https://arxiv.org/pdf/2612.12725"
       }
     },
     {
-      "id": "2612.12553",
-      "title": "Match While Alive: A Survival View of On-Policy Trajectory Distillation",
-      "titleZh": "在存活中匹配：同策略轨迹蒸馏的生存视角",
+      "id": "2612.12718",
+      "title": "BayesianAgent: Guiding Agentic Evolution with Bayesian Optimization",
+      "titleZh": "BayesianAgent：以贝叶斯优化引导智能体演化",
       "score": 8,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.12553",
-        "pdf": "https://arxiv.org/pdf/2612.12553"
+        "abs": "https://arxiv.org/abs/2612.12718",
+        "pdf": "https://arxiv.org/pdf/2612.12718"
       }
     },
     {
-      "id": "2612.12468",
-      "title": "Certunda: Certified Rounding for Bit-Identical LLM Inference Across Independent Implementations",
-      "titleZh": "Certunda：跨独立实现实现位一致 LLM 推理的认证舍入",
+      "id": "2612.12681",
+      "title": "LatentShield: Composable Latent Multi-Agent Systems with Decision-Boundary Monitoring",
+      "titleZh": "LatentShield：带决策边界监控的可组合潜在多智能体系统",
+      "score": 8,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12681",
+        "pdf": "https://arxiv.org/pdf/2612.12681"
+      }
+    },
+    {
+      "id": "2612.12668",
+      "title": "RAEM: Retrieval-Aware Episodic Memory with Hindsight Credit Assignment for Long-Horizon Robotic Manipulation",
+      "titleZh": "RAEM：检索感知的情景记忆与事后信用分配，用于长时程机器人操作",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12668",
+        "pdf": "https://arxiv.org/pdf/2612.12668"
+      }
+    },
+    {
+      "id": "2612.12633",
+      "title": "Observation-Guided Coordination of Geometry and Local VLA Policies for Long-Horizon Manipulation",
+      "titleZh": "观测引导的几何工具与局部VLA策略协同用于长程操作",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12633",
+        "pdf": "https://arxiv.org/pdf/2612.12633"
+      }
+    },
+    {
+      "id": "2612.12618",
+      "title": "Same Text, Different Bindings: Relational Memory in Contextualized KV States",
+      "titleZh": "相同文本，不同绑定：上下文化 KV 状态中的关系记忆",
+      "score": 8,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12618",
+        "pdf": "https://arxiv.org/pdf/2612.12618"
+      }
+    },
+    {
+      "id": "2612.12575",
+      "title": "LiTe: A Linear Probe Is Enough to Stop Latent Reasoning",
+      "titleZh": "LiTe：一个线性探针就足以停止潜在推理",
       "score": 8,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.12468",
-        "pdf": "https://arxiv.org/pdf/2612.12468"
+        "abs": "https://arxiv.org/abs/2612.12575",
+        "pdf": "https://arxiv.org/pdf/2612.12575"
       }
     },
     {
-      "id": "2612.12433",
-      "title": "Expressivity Gains and Frozen-KV Bottlenecks in Looped Transformers",
-      "titleZh": "循环Transformer中的表达能力增益与冻结KV瓶颈",
+      "id": "2612.12529",
+      "title": "Do Mixture-of-Experts Transformers Repair Routing Errors?",
+      "titleZh": "MoE Transformer 会修复路由错误吗？",
       "score": 8,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.12433",
-        "pdf": "https://arxiv.org/pdf/2612.12433"
+        "abs": "https://arxiv.org/abs/2612.12529",
+        "pdf": "https://arxiv.org/pdf/2612.12529"
       }
     },
     {
-      "id": "2612.14029",
-      "title": "DecodingTrust-Lab: A Unified Red-Teaming Platform for Scientific LLM Agents",
-      "titleZh": "DecodingTrust-Lab：面向科学LLM Agent的统一红队测试平台",
+      "id": "2612.12385",
+      "title": "LoopDistill: Student-Aware Knowledge Distillation for Looped Language Models",
+      "titleZh": "LoopDistill：面向循环语言模型的学生感知知识蒸馏",
+      "score": 8,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12385",
+        "pdf": "https://arxiv.org/pdf/2612.12385"
+      }
+    },
+    {
+      "id": "2612.12375",
+      "title": "ProxyPilot: Render-Aware Physical Adversarial Patches for Robot Policies",
+      "titleZh": "ProxyPilot：面向机器人策略的渲染感知物理对抗补丁",
+      "score": 8,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12375",
+        "pdf": "https://arxiv.org/pdf/2612.12375"
+      }
+    },
+    {
+      "id": "2612.15599",
+      "title": "Are Evaluation Outcomes Artifacts of Design Choices? Lessons from Audit Studies of Generative AI Resume Screening",
+      "titleZh": "评估结果是否只是设计选择的产物？——来自生成式AI简历筛选审计研究的启示",
       "score": 7.5,
       "primaryCategory": "cs.AI",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.14029",
-        "pdf": "https://arxiv.org/pdf/2612.14029"
+        "abs": "https://arxiv.org/abs/2612.15599",
+        "pdf": "https://arxiv.org/pdf/2612.15599"
       }
     },
     {
-      "id": "2612.13857",
-      "title": "EgoExoWM: Agent-Environment Factorization for World Models",
-      "titleZh": "EgoExoWM:面向世界模型的智能体—环境分解",
+      "id": "2612.13253",
+      "title": "Learning to Act from Unified Visual Experience",
+      "titleZh": "从统一视觉经验中学习行动",
       "score": 7.5,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.13857",
-        "pdf": "https://arxiv.org/pdf/2612.13857"
+        "abs": "https://arxiv.org/abs/2612.13253",
+        "pdf": "https://arxiv.org/pdf/2612.13253"
       }
     },
     {
-      "id": "2612.13815",
-      "title": "Ranking Is Not Deciding: Anytime Regret Guarantees for Robot Policy Deployment",
-      "titleZh": "排序并非决策:机器人策略部署的随时遗憾保证",
+      "id": "2612.13192",
+      "title": "GraphGit: A Robotic Manipulation System with Scene-Graph Memory and Checkable World Modeling",
+      "titleZh": "GraphGit:具备场景图记忆与可校验世界建模的机器人操作",
       "score": 7.5,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.13815",
-        "pdf": "https://arxiv.org/pdf/2612.13815"
+        "abs": "https://arxiv.org/abs/2612.13192",
+        "pdf": "https://arxiv.org/pdf/2612.13192"
       }
     },
     {
-      "id": "2612.12493",
-      "title": "Recoverable Context Compression for Long-Horizon LLM Agents",
-      "titleZh": "面向长程LLM Agent的可恢复上下文压缩",
+      "id": "2612.12919",
+      "title": "PreFlight: Agent Review and Inference-Time Guidance for Frozen Vision-Language-Action Policies",
+      "titleZh": "PreFlight:面向冻结视觉-语言-动作策略的智能体审查与推理时引导",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12919",
+        "pdf": "https://arxiv.org/pdf/2612.12919"
+      }
+    },
+    {
+      "id": "2612.12911",
+      "title": "Embodied Veto for Vision-Language-Action Policies: Training-Free Runtime Subtask Selection via Low-Level Trajectory Previews",
+      "titleZh": "Embodied Veto:通过低层轨迹预演实现视觉-语言-动作策略的无训练运行时子任务选择",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12911",
+        "pdf": "https://arxiv.org/pdf/2612.12911"
+      }
+    },
+    {
+      "id": "2612.12909",
+      "title": "FrontierEcon: Can AI Agents Meet the Standards of Economics' Top Five Journals?",
+      "titleZh": "FrontierEcon：AI 智能体能否达到经济学五大顶刊的标准？",
       "score": 7.5,
       "primaryCategory": "cs.AI",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.12493",
-        "pdf": "https://arxiv.org/pdf/2612.12493"
+        "abs": "https://arxiv.org/abs/2612.12909",
+        "pdf": "https://arxiv.org/pdf/2612.12909"
       }
     },
     {
-      "id": "2612.14093",
-      "title": "Living, Governed Agent Memory in PostgreSQL (post-graph-rag) - Continuous-Time Decaying Signals, Concept Overlays, and Self-Auditing Ontologies",
-      "titleZh": "在 PostgreSQL 中实现有生命周期的、受治理的 Agent 记忆（post-graph-rag）：连续时间衰减信号、概念叠加层与自审计本体",
-      "score": 7,
+      "id": "2612.12606",
+      "title": "Bridging the Near-Field Blind Spot: Phase-Selective Geometric Guidance for Dexterous VLAs",
+      "titleZh": "弥合近场盲区：面向灵巧VLA的相位选择几何引导",
+      "score": 7.5,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12606",
+        "pdf": "https://arxiv.org/pdf/2612.12606"
+      }
+    },
+    {
+      "id": "2612.12515",
+      "title": "Stockmark-OCR: Failure-Driven Render-as-Annotation Synthesis with Verifiable Preference and Policy Optimization for Complex Japanese Documents",
+      "titleZh": "Stockmark-OCR:失败驱动的渲染即标注合成，结合可验证偏好与策略优化，面向复杂日文文档",
+      "score": 7.5,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12515",
+        "pdf": "https://arxiv.org/pdf/2612.12515"
+      }
+    },
+    {
+      "id": "2612.12491",
+      "title": "Shortening Reasoning Traces in Quantized Models via Risk-Adaptive Probe Scheduling",
+      "titleZh": "通过风险自适应探针调度缩短量化模型的推理轨迹",
+      "score": 7.5,
       "primaryCategory": "cs.AI",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.14093",
-        "pdf": "https://arxiv.org/pdf/2612.14093"
+        "abs": "https://arxiv.org/abs/2612.12491",
+        "pdf": "https://arxiv.org/pdf/2612.12491"
       }
     },
     {
-      "id": "2612.14019",
-      "title": "KVBytePack: Diagnosing Byte-Level Prompt-Cache Breaks and Modeling Byte-Exact KV-Cache Compression",
-      "titleZh": "KVBytePack：诊断字节级提示缓存失效并建模字节精确的 KV 缓存压缩",
+      "id": "2612.12461",
+      "title": "Variance-Restored Associative Right-Whitening for Continual Low-Rank Adaptation of Large Language Models",
+      "titleZh": "方差恢复的关联右白化:面向大语言模型的持续低秩适配",
+      "score": 7.5,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12461",
+        "pdf": "https://arxiv.org/pdf/2612.12461"
+      }
+    },
+    {
+      "id": "2612.13673",
+      "title": "Measuring How AI Agents Persuade and Negotiate: Outcome-Grounded Process Evaluation of Strategic Dialogue",
+      "titleZh": "测量AI智能体如何说服与谈判：基于结果锚定的策略对话过程评估",
       "score": 7,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.14019",
-        "pdf": "https://arxiv.org/pdf/2612.14019"
+        "abs": "https://arxiv.org/abs/2612.13673",
+        "pdf": "https://arxiv.org/pdf/2612.13673"
       }
     },
     {
-      "id": "2612.14014",
-      "title": "BitExact LLM: Cross-Hardware Bit-Identical BF16 Inference with Cryptographic Execution Receipts",
-      "titleZh": "BitExact LLM：跨硬件位级一致的 BF16 推理与密码学执行凭证",
+      "id": "2612.13505",
+      "title": "Open-ended and auditable chemical discovery with AI agents",
+      "titleZh": "用 AI 智能体实现开放式、可审计的化学发现",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.13505",
+        "pdf": "https://arxiv.org/pdf/2612.13505"
+      }
+    },
+    {
+      "id": "2612.13486",
+      "title": "Knowing or Deferring? Decomposing Subject-Level Sycophancy in LLMs",
+      "titleZh": "知道还是让步？拆解LLM中学科层面的谄媚行为",
       "score": 7,
       "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.14014",
-        "pdf": "https://arxiv.org/pdf/2612.14014"
+        "abs": "https://arxiv.org/abs/2612.13486",
+        "pdf": "https://arxiv.org/pdf/2612.13486"
       }
     },
     {
-      "id": "2612.14004",
-      "title": "Asking Only When Necessary: Selective Human Intervention for Lab-Protocol-Aware VLA Adaptation",
-      "titleZh": "按需求助：面向实验室协议感知的 VLA 自适应选择性人工干预",
+      "id": "2612.13380",
+      "title": "Beyond the Executed Prefix: Risk-Aware Full-Chunk Optimization for Robotic Manipulation",
+      "titleZh": "超越已执行前缀：面向机器人操作的风险感知全块优化",
       "score": 7,
       "primaryCategory": "cs.RO",
       "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.14004",
-        "pdf": "https://arxiv.org/pdf/2612.14004"
+        "abs": "https://arxiv.org/abs/2612.13380",
+        "pdf": "https://arxiv.org/pdf/2612.13380"
       }
     },
     {
-      "id": "2612.13965",
-      "title": "Aldebaran: Algorithm-system Co-design via Micro-cluster Balancing and Adaptive Query Searching for Retrieval-Augmented Generation",
-      "titleZh": "Aldebaran:面向检索增强生成的微簇均衡与自适应查询搜索的算法—系统协同设计",
+      "id": "2612.12981",
+      "title": "AeroWAM: Progress-Aware World Action Model for Long-Horizon Aerial Vision-Language Navigation",
+      "titleZh": "AeroWAM：面向长程空中视觉语言导航的进度感知世界-动作模型",
       "score": 7,
-      "primaryCategory": "cs.AI",
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.13965",
-        "pdf": "https://arxiv.org/pdf/2612.13965"
+        "abs": "https://arxiv.org/abs/2612.12981",
+        "pdf": "https://arxiv.org/pdf/2612.12981"
       }
     },
     {
-      "id": "2612.12523",
-      "title": "Tool-Prune: Calibrated Schema Pruning, Sub-Millisecond Offline Quantized Retrieval, and Confidence-Gated Tool Routing for AI Agents",
-      "titleZh": "Tool-Prune:面向 AI Agent 的校准式 Schema 剪枝、亚毫秒离线量化检索与置信度门控工具路由",
+      "id": "2612.12846",
+      "title": "TopoLearner: Topological Continual Learning for Large Language Models",
+      "titleZh": "TopoLearner:面向大语言模型的拓扑持续学习",
       "score": 7,
-      "primaryCategory": "cs.AI",
+      "primaryCategory": "cs.LG",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.12523",
-        "pdf": "https://arxiv.org/pdf/2612.12523"
+        "abs": "https://arxiv.org/abs/2612.12846",
+        "pdf": "https://arxiv.org/pdf/2612.12846"
       }
     },
     {
-      "id": "2612.12500",
-      "title": "Rosetta: Reinforcement Learning for Binary Decompilation via Differential Execution",
-      "titleZh": "Rosetta：通过差分执行强化学习实现二进制反编译",
+      "id": "2612.12665",
+      "title": "ProcessLID: Step-wise Internal Reward in LLM Reasoning via Local Intrinsic Dimension",
+      "titleZh": "ProcessLID:基于局部内在维度的 LLM 推理逐步内部奖励",
       "score": 7,
       "primaryCategory": "cs.AI",
       "urls": {
-        "abs": "https://arxiv.org/abs/2612.12500",
-        "pdf": "https://arxiv.org/pdf/2612.12500"
+        "abs": "https://arxiv.org/abs/2612.12665",
+        "pdf": "https://arxiv.org/pdf/2612.12665"
+      }
+    },
+    {
+      "id": "2612.12651",
+      "title": "Measuring the Mistakes: Evaluating Code Hallucinations in LLMs",
+      "titleZh": "衡量错误：评估LLM中的代码幻觉",
+      "score": 7,
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12651",
+        "pdf": "https://arxiv.org/pdf/2612.12651"
+      }
+    },
+    {
+      "id": "2612.12636",
+      "title": "DuoWAM: Dual-Level Predictive Representation Learning for Robot Manipulation",
+      "titleZh": "DuoWAM：面向机器人操作的双层预测表征学习",
+      "score": 7,
+      "primaryCategory": "cs.RO",
+      "track": "embodied",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12636",
+        "pdf": "https://arxiv.org/pdf/2612.12636"
+      }
+    },
+    {
+      "id": "2612.12635",
+      "title": "Quantized Models That Think Too Long: A Think-Budget Remedy for Speedup Dilution",
+      "titleZh": "越想越久的量化模型：用思考预算补救速度增益稀释",
+      "score": 7,
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12635",
+        "pdf": "https://arxiv.org/pdf/2612.12635"
+      }
+    },
+    {
+      "id": "2612.12621",
+      "title": "MADE: Pre-Generation Auditing of Directional Exposure in Agent Memory",
+      "titleZh": "MADE:代理记忆中有向暴露的生成前审计",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12621",
+        "pdf": "https://arxiv.org/pdf/2612.12621"
+      }
+    },
+    {
+      "id": "2612.12514",
+      "title": "Beyond Correctness: Learning from Evolving Analyses for Multi-Agent Failure Attribution",
+      "titleZh": "超越正确性:从演化分析中学习多智能体失败归因",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12514",
+        "pdf": "https://arxiv.org/pdf/2612.12514"
+      }
+    },
+    {
+      "id": "2612.12439",
+      "title": "GuardMem: A Risk-Aware Gated Long-Term Memory System for IoT Edge Agents",
+      "titleZh": "GuardMem:面向 IoT 边缘 Agent 的风险感知门控长期记忆系统",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12439",
+        "pdf": "https://arxiv.org/pdf/2612.12439"
+      }
+    },
+    {
+      "id": "2612.12404",
+      "title": "Constraint Lifecycle Tracking for Multi-Turn Instruction Following in Large Language Models",
+      "titleZh": "面向大语言模型多轮指令遵循的约束生命周期追踪",
+      "score": 7,
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12404",
+        "pdf": "https://arxiv.org/pdf/2612.12404"
+      }
+    },
+    {
+      "id": "2612.12373",
+      "title": "Uncertainty Quantification is a Means, Not an End: Evaluating and Enhancing Intervention Utility in Large Language Models",
+      "titleZh": "不确定性量化是手段而非目的:评估与增强大语言模型中的干预效用",
+      "score": 7,
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12373",
+        "pdf": "https://arxiv.org/pdf/2612.12373"
       }
     }
   ],
   "scores": {
     "main": {
-      "2612.12433": 8,
-      "2612.12468": 8,
-      "2612.12493": 7.5,
-      "2612.12500": 7,
-      "2612.12523": 7,
-      "2612.12553": 8,
-      "2612.12580": 8,
-      "2612.13786": 3,
-      "2612.13788": 3,
-      "2612.13797": 2,
-      "2612.13798": 3,
-      "2612.13814": 5,
-      "2612.13864": 4,
-      "2612.13879": 1,
-      "2612.13889": 5,
-      "2612.13892": 4,
-      "2612.13894": 5,
-      "2612.13901": 6,
-      "2612.13913": 6,
-      "2612.13959": 2,
-      "2612.13965": 7,
-      "2612.13974": 5.5,
-      "2612.13980": 6.5,
-      "2612.14003": 4,
-      "2612.14014": 7,
-      "2612.14017": 3,
-      "2612.14018": 4,
-      "2612.14019": 7,
-      "2612.14029": 7.5,
-      "2612.14033": 3,
-      "2612.14046": 6.5,
-      "2612.14069": 4,
-      "2612.14070": 2,
-      "2612.14083": 1,
-      "2612.14092": 3,
-      "2612.14093": 7
+      "2612.12352": 5,
+      "2612.12357": 4,
+      "2612.12362": 2,
+      "2612.12373": 7,
+      "2612.12374": 6,
+      "2612.12385": 8,
+      "2612.12390": 1,
+      "2612.12392": 4,
+      "2612.12404": 7,
+      "2612.12407": 5,
+      "2612.12408": 1,
+      "2612.12423": 4,
+      "2612.12426": 3,
+      "2612.12439": 7,
+      "2612.12440": 2,
+      "2612.12443": 6,
+      "2612.12444": 5,
+      "2612.12449": 6,
+      "2612.12455": 4,
+      "2612.12460": 5,
+      "2612.12461": 7.5,
+      "2612.12469": 3,
+      "2612.12473": 6.5,
+      "2612.12477": 3,
+      "2612.12491": 7.5,
+      "2612.12496": 3,
+      "2612.12503": 4,
+      "2612.12514": 7,
+      "2612.12515": 7.5,
+      "2612.12517": 5,
+      "2612.12524": 4,
+      "2612.12529": 8,
+      "2612.12539": 6.5,
+      "2612.12551": 6,
+      "2612.12552": 6,
+      "2612.12559": 2,
+      "2612.12564": 6,
+      "2612.12568": 3,
+      "2612.12570": 4,
+      "2612.12572": 3,
+      "2612.12575": 8,
+      "2612.12583": 5,
+      "2612.12613": 6,
+      "2612.12618": 8,
+      "2612.12620": 2,
+      "2612.12621": 7,
+      "2612.12635": 7,
+      "2612.12637": 3,
+      "2612.12642": 3,
+      "2612.12649": 6.5,
+      "2612.12651": 7,
+      "2612.12661": 2,
+      "2612.12663": 4,
+      "2612.12664": 5,
+      "2612.12665": 7,
+      "2612.12674": 3,
+      "2612.12678": 4,
+      "2612.12681": 8,
+      "2612.12682": 5,
+      "2612.12686": 2,
+      "2612.12687": 1,
+      "2612.12690": 4,
+      "2612.12700": 5,
+      "2612.12704": 6,
+      "2612.12709": 5.5,
+      "2612.12713": 3,
+      "2612.12718": 8,
+      "2612.12720": 2,
+      "2612.12725": 8,
+      "2612.12730": 3,
+      "2612.12757": 6,
+      "2612.12770": 2,
+      "2612.12785": 3,
+      "2612.12791": 3,
+      "2612.12796": 6.5,
+      "2612.12802": 2,
+      "2612.12803": 5,
+      "2612.12810": 4,
+      "2612.12824": 4,
+      "2612.12846": 7,
+      "2612.12847": 3,
+      "2612.12855": 5,
+      "2612.12883": 3,
+      "2612.12893": 3,
+      "2612.12901": 4,
+      "2612.12906": 3,
+      "2612.12909": 7.5,
+      "2612.12935": 3,
+      "2612.12938": 2,
+      "2612.12941": 2,
+      "2612.12945": 6,
+      "2612.12950": 5,
+      "2612.12952": 6,
+      "2612.12974": 5,
+      "2612.12975": 1,
+      "2612.12979": 2,
+      "2612.12986": 6,
+      "2612.12999": 5,
+      "2612.13012": 3,
+      "2612.13026": 3,
+      "2612.13030": 5,
+      "2612.13042": 2,
+      "2612.13043": 3,
+      "2612.13048": 6,
+      "2612.13053": 3,
+      "2612.13080": 2,
+      "2612.13095": 3,
+      "2612.13115": 4,
+      "2612.13127": 6.5,
+      "2612.13129": 3,
+      "2612.13138": 3,
+      "2612.13140": 6.5,
+      "2612.13142": 3,
+      "2612.13153": 6,
+      "2612.13159": 3,
+      "2612.13160": 5,
+      "2612.13178": 2,
+      "2612.13181": 2,
+      "2612.13188": 6.5,
+      "2612.13190": 5,
+      "2612.13196": 6,
+      "2612.13207": 3,
+      "2612.13226": 5,
+      "2612.13230": 3,
+      "2612.13251": 6.5,
+      "2612.13263": 6,
+      "2612.13278": 4,
+      "2612.13280": 3,
+      "2612.13291": 5.5,
+      "2612.13294": 1,
+      "2612.13295": 5,
+      "2612.13300": 3,
+      "2612.13303": 6,
+      "2612.13310": 3,
+      "2612.13327": 2,
+      "2612.13330": 6,
+      "2612.13350": 6.5,
+      "2612.13356": 5,
+      "2612.13362": 6.5,
+      "2612.13369": 2,
+      "2612.13378": 2,
+      "2612.13402": 5,
+      "2612.13403": 2,
+      "2612.13412": 4,
+      "2612.13424": 3,
+      "2612.13427": 3,
+      "2612.13444": 5,
+      "2612.13449": 5,
+      "2612.13471": 3,
+      "2612.13486": 7,
+      "2612.13490": 2,
+      "2612.13503": 4,
+      "2612.13505": 7,
+      "2612.13513": 2,
+      "2612.13520": 6,
+      "2612.13521": 6,
+      "2612.13531": 4,
+      "2612.13547": 2,
+      "2612.13565": 4,
+      "2612.13581": 2,
+      "2612.13589": 2,
+      "2612.13597": 4,
+      "2612.13610": 4,
+      "2612.13614": 4,
+      "2612.13633": 6.5,
+      "2612.13634": 1,
+      "2612.13650": 3,
+      "2612.13660": 4,
+      "2612.13667": 5,
+      "2612.13673": 7,
+      "2612.13684": 5,
+      "2612.15599": 7.5,
+      "2612.15603": 4
     },
     "embodied": {
-      "2612.13002": 8.5,
-      "2612.13510": 6.5,
-      "2612.13795": 2,
-      "2612.13812": 5,
-      "2612.13815": 7.5,
-      "2612.13857": 7.5,
-      "2612.13865": 6,
-      "2612.13867": 3,
-      "2612.13884": 6.5,
-      "2612.13899": 8,
-      "2612.13933": 3,
-      "2612.14004": 7,
-      "2612.14008": 3,
-      "2612.14021": 8,
-      "2612.14078": 8
+      "2612.12365": 2,
+      "2612.12375": 8,
+      "2612.12425": 4,
+      "2612.12429": 6,
+      "2612.12431": 3,
+      "2612.12466": 5,
+      "2612.12483": 2,
+      "2612.12560": 3,
+      "2612.12561": 4,
+      "2612.12567": 6,
+      "2612.12579": 3,
+      "2612.12589": 5,
+      "2612.12606": 7.5,
+      "2612.12609": 4,
+      "2612.12622": 5,
+      "2612.12633": 8,
+      "2612.12636": 7,
+      "2612.12668": 8,
+      "2612.12671": 2,
+      "2612.12694": 4,
+      "2612.12717": 5.5,
+      "2612.12760": 3,
+      "2612.12764": 3,
+      "2612.12774": 5,
+      "2612.12780": 2,
+      "2612.12801": 6,
+      "2612.12812": 6.5,
+      "2612.12818": 8,
+      "2612.12911": 7.5,
+      "2612.12919": 7.5,
+      "2612.12927": 8,
+      "2612.12968": 5,
+      "2612.12970": 2,
+      "2612.12981": 7,
+      "2612.13021": 2,
+      "2612.13060": 4,
+      "2612.13083": 5,
+      "2612.13112": 2,
+      "2612.13117": 5,
+      "2612.13120": 6,
+      "2612.13137": 4,
+      "2612.13192": 7.5,
+      "2612.13247": 4,
+      "2612.13253": 7.5,
+      "2612.13257": 2,
+      "2612.13298": 8,
+      "2612.13357": 6,
+      "2612.13359": 6,
+      "2612.13374": 2,
+      "2612.13376": 4,
+      "2612.13380": 7,
+      "2612.13398": 2,
+      "2612.13404": 8,
+      "2612.13415": 2,
+      "2612.13438": 8,
+      "2612.13518": 2,
+      "2612.13533": 1,
+      "2612.13548": 4,
+      "2612.13611": 6,
+      "2612.13613": 6.5,
+      "2612.13645": 6.5
     }
   },
+  "candidates": [
+    {
+      "id": "2612.12346",
+      "title": "Route Choice as Generative Modeling: On the Equivalence and Generalization of Logit Route Choice via Generative Flow Networks",
+      "authors": [
+        "Seongjin Choi"
+      ],
+      "authorsTotal": 1,
+      "abstract": "We show that Generative Flow Networks (GFlowNets) recover the exact logit route choice distribution under link-additive costs and the Boltzmann reward. By combining the established GFlowNet-MaxEnt RL equivalence with the known MaxEnt RL-Recursive Logit connection, we consolidate a three-way equivalence linking generative modeling, reinforcement learning, and transportation science. Each GFlowNet training objective maps to a classical traffic assignment counterpart at matched mathematical granularity: Flow Matching to flow conservation, Detailed Balance to Dial's STOCH, Trajectory Balance to path-based logit loading. Beyond the additive case, GFlowNet supports non-additive reward functions that capture route-level features. Eight controlled experiments validate the theoretical findings and applicability of GFlowNet for route choice modeling.",
+      "published": "2026-12-08T02:32:04Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12346",
+        "pdf": "https://arxiv.org/pdf/2612.12346"
+      }
+    },
+    {
+      "id": "2612.12340",
+      "title": "Residual-Aware Sparsification and Pruning: Protecting Principal Subspaces During Sparsification or Pruning",
+      "authors": [
+        "Jonathan Pilault",
+        "Atah Nuh Mih",
+        "Filip Grigorov",
+        "Zhan Su"
+      ],
+      "authorsTotal": 4,
+      "abstract": "Linear layers account for much of the parameter count and memory traffic in large language models (LLMs). Pruning and activation sparsity methods reduce these costs, but channel-level masks can disrupt dominant singular directions of the original projection. We propose Residual-Aware Sparsification and Pruning (RASP), a training-free wrapper that protects a low-rank principal component and confines sparsification to the residual. For each targeted weight matrix W = Lr + Rr, RASP replaces direct masking WM with Lr + RrM. The resulting linear approximation error is bounded by the residual singular-value tail, providing an explicit rank-controlled trade-off. At 50% equivalent sparsity, RASP improves average generation scores by up to 7.33 points over GRIFFIN, 7.93 over WANDA, and 2.10 over TEAL across the evaluated Llama and Gemma models. On Gemma 2 9B IT, TEAL+RASP also exceeds dense inference on four individual generation benchmarks. A custom sparse kernel combines sparse weight loading with a low-rank correction and reduces latency by ap- proximately 40%-46% relative to the dense baseline in an H100 projection benchmark. Code is available at https://github.com/PrizmalAi/RASP.",
+      "published": "2026-12-08T02:27:24Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12340",
+        "pdf": "https://arxiv.org/pdf/2612.12340"
+      },
+      "comment": "NeurIPS 2026 ML for Systems and EACL 2027"
+    },
+    {
+      "id": "2612.12334",
+      "title": "Demand-Aware Visual-Token Transmission for Multi-User Wireless-Edge VLM Inference",
+      "authors": [
+        "Na Yan",
+        "Yansha Deng",
+        "Robert Schober"
+      ],
+      "authorsTotal": 3,
+      "abstract": "Wireless-edge vision-language model (VLM) inference enables resource-constrained user devices to access computation-intensive multimodal reasoning at edge servers, but transmitting dense visual tokens from multiple devices over a shared uplink creates a communication bottleneck under latency constraints. Existing visual-token reduction methods mainly optimize token selection for individual requests, but they do not address how limited wireless resources should be allocated according to the heterogeneous visual information demands of multiple concurrent VLM requests. To address this gap, we propose a query-conditioned demand-aware visual-token transmission framework for multi-user wireless-edge VLM inference. Our proposed framework uses a training-free query-conditioned visual demand estimator (Q-VDE) to estimate request-level visual-token demand before transmission, calibrates the estimated demand into target-dependent token requirements, allocates uplink bandwidth using Target-QoS-aware Resource Allocation (TQRA), and applies diversity-preserving relevance-guided token selection (DPRG-TS) within each allocated transmission budget. Experimental results show that Q-VDE captures request-level differences in visual-token demand, DPRG-TS reduces the token budget needed to reach a target accuracy, and TQRA substantially increases target-accuracy satisfaction under limited bandwidth. Compared with the best evaluated baseline, TQRA improves target satisfaction by 13 percentage points at 60~MHz and reduces the bandwidth required for 85\\% target-accuracy satisfaction by approximately 46\\%.",
+      "published": "2026-12-08T02:16:44Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12334",
+        "pdf": "https://arxiv.org/pdf/2612.12334"
+      }
+    },
+    {
+      "id": "2612.12333",
+      "title": "When \"Agreed\" Is Not Agreement: Semantic Option Value in LLM-Agent Negotiation",
+      "authors": [
+        "Akash Bonagiri",
+        "Akanksha Bonagiri",
+        "Navtej Gundelli",
+        "Krishna Chaitanya Balusu",
+        "Setareh Rafatirad",
+        "Houman Homayoun"
+      ],
+      "authorsTotal": 6,
+      "abstract": "An accepted clause can leave several executions available. If one party chooses the execution after learning a future state, that flexibility can have economic value. We study whether language-model agents select such clauses in a controlled negotiation benchmark. Semantic option value (SOV) measures the expected-utility advantage of state-dependent choice over the best fixed interpretation; mathematically, it is the expected value of perfect information for the clause's permitted executions. Our primary experiment crosses three proposer-payoff conditions with interpretation control and information timing in 4,800 self-play sessions across four model routes. The controls preserve statewise proposer payoff distributions and adaptive value while changing cross-state preference alignment, fixed-option values, and dominance structure. The broad-clause agreement three-way interaction is +10.50 percentage points (95% game-cluster bootstrap interval [3.75,17.38]), with substantial model heterogeneity. This interaction does not establish a positive high-versus-zero contrast in the target cell or isolate scalar SOV. Secondary interactions include lower responder utility, but intervals for overall agreement, proposer utility, and welfare include zero. A complementary benchmark supplies proposal-stage evidence; cross-play tests a separate generalization comparison. Interpretation commit-and-reveal binds broad wording to a shared execution before state disclosure, eliminating the adaptive option within the represented ontology.",
+      "published": "2026-12-08T02:15:53Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12333",
+        "pdf": "https://arxiv.org/pdf/2612.12333"
+      },
+      "comment": "24 pages, 3 figures"
+    },
+    {
+      "id": "2612.12330",
+      "title": "A Seed Agent That Improves Its Own State: Guidance and Invention Across Seven Areas, with a Ten-Seed Replication and Preregistered Ablations",
+      "authors": [
+        "Maureese Williams"
+      ],
+      "authorsTotal": 1,
+      "abstract": "This paper studies a narrow form of self-improvement: can one persistent agent improve the state on which a fixed learning procedure operates (its experience, the models that guide its search, and its primitives) and carry that state across settings with different structure? The agent solves rule-inference tasks by searching a catalog under a scan budget; learned search guidance addresses candidates outside the budget, and invention of primitives addresses rules it cannot express. A change is kept only when a paired interval on held-out worlds is above zero, and a change to shared primitives must also leave other settings within a tolerance. The final protocol (v11.1) was frozen with file hashes, pre-stated gates and a committed forecast, and run on ten sealed random seeds over seven areas in two task forms. On held-out draws never used for acceptance, every area and pool rose on every seed (area medians +32% to +431%); nine of ten seeds passed all four gates. Preregistered ablations show that without learned guidance the agent reached 2% of the full agent's growth and without invention 64%, both intervals below zero. The acceptance test did not earn its cost in growth: keeping every proposal grew as much, and spending the test's scans on more experience grew more, by 0.111 [0.042, 0.190]; the claim that the test drives growth is withdrawn. What it bought was fewer harmful changes: 10 of 117 kept changes lowered their own area, against 58 of 210 and 42 of 194 under cheaper rules. A start with nothing withheld reaches about a third of the full agent's growth. The agent may also change six settings of its own improver; nine seeds adopted 13 such changes, twelve from tests in which the change altered no outcome. The paper ends with a table of supported, withdrawn and unshown claims, and the limitations found by an audit of its own repository.",
+      "published": "2026-12-08T02:14:45Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12330",
+        "pdf": "https://arxiv.org/pdf/2612.12330"
+      },
+      "comment": "31 pages, 2 figures, 14 tables. Code: https://github.com/MMWilliams/rsi (tag seed-growth-arxiv-v2)"
+    },
+    {
+      "id": "2612.12329",
+      "title": "Enhancing Shower Independence Through Pseudo-Static Balancing and Accessible Tactile Controls",
+      "authors": [
+        "Zhiyu Ren",
+        "Jianyu Zhang",
+        "Girish Krishnan"
+      ],
+      "authorsTotal": 3,
+      "abstract": "Showering is often one of the first Activities of Daily Living (ADLs) to become difficult following age-related decline, injury, or mobility impairment. This paper presents a showerhead and hose system designed to support seated showering for older adults and mobility impaired individuals. The proposed showerhead is statically stable at all locations within the bath area, can be manually repositioned with minimal effort, and provide direct access to flow and temperature controls. The shower hose system uses a Loc-Line modular hose and a spring-loaded gravity-compensating cable mechanism to manually reposition and hold it in place through cable tension and joint friction. In one embodiment, a spring-loaded button mechanism releases the cable for repositioning, and automatically locks it. A tactile interface near the showerhead enables servomotor-driven adjustment of the faucet-lever, allowing users to regulate flow/temperature without reaching for distant controls. Recursive forward kinematics and quasi-static equilibrium analysis evaluate spatial constraints and common cable-tension feasibility. Workspace analysis found 81.81% of configurations within the representative bath volume to be statically feasible for an anchor height of 2.250m, with feasibility increasing with the anchor height. Prototype demonstrations validated stable positioning toward four representative body regions and successful operation of the tactile faucet operation.",
+      "published": "2026-12-08T02:13:49Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12329",
+        "pdf": "https://arxiv.org/pdf/2612.12329"
+      },
+      "comment": "6 pages. Submitted to the 2027 Design of Medical Devices Conference (DMD 2027)",
+      "track": "embodied"
+    },
+    {
+      "id": "2612.12325",
+      "title": "Inferential Theory of Learning as a Framework for Test-Time Computation in Foundation Models",
+      "authors": [
+        "Mohit Prabhushankar",
+        "Ghassan AlRegib"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Foundation models are billion-parameter neural networks that are trained under statistical learning principles to reason inductively regarding multifarious tasks at inference. However, foundation models are increasingly deployed in settings where the statistical principles that they were trained on may not hold. During deployment, users intervene in these systems' functionality through prompts, instructions, demonstrations, analogies, retrieval, tool calls, memory, verification, search, and multi-step reasoning. These operations change the effective knowledge state available at inference time, all of which are not well described by induction alone. This paper argues that Michalski's Inferential Theory of Learning (ITL) provides a useful conceptual basis for describing deployed foundation models as multistrategy, goal-directed inference systems. In ITL, learning is modeled as the transformation of knowledge through transmutations such as generalization, specialization, abstraction, concretion, association, discrimination, explanation, derivation, reformulation, insertion, deletion, replication, and sorting. We reinterpret these classical transmutations in the context of modern test-time computation techniques, showing that the functionality of reasoning models, intelligent prompting, retrieval-augmented generation, tool use, memory, and agentic search can be understood as transmutation programs over knowledge states. We then identify limitations of classical ITL for contemporary machine learning and propose a probabilistic extension in which transmutations are stochastic operators selected under uncertainty and cost. Finally, we connect this view to a system-level information bottleneck principle, quantifying the new knowledge that is acquired during the inference process. The resulting framework positions ITL as a bridge between reasoning, prompting, and agentic foundation models.",
+      "published": "2026-12-08T02:09:14Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12325",
+        "pdf": "https://arxiv.org/pdf/2612.12325"
+      },
+      "comment": "Accepted at Neurips 2026: https://neurips.cc/virtual/2026/loc/atlanta/poster/139992"
+    },
+    {
+      "id": "2612.12320",
+      "title": "EconSecBench: Benchmarking the Economic Security of LLM Agents",
+      "authors": [
+        "Samuele Marro",
+        "Vittorio Rivabella",
+        "Marcello Politi",
+        "Samir Salman",
+        "Davide Crapis",
+        "Federico Bianchi"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Agents entrusted with managing business operations are expected to act in the best interests of their companies. Even simple uses of agent capabilities, such as making a purchase, issuing a refund, or making changes to a contract, may have monetary consequences in case of mistakes or manipulation. We introduce EconSecBench, a benchmark of 48 scenarios to test the ability of LLM-based agents to complete economically consequential business requests, both benign and adversarial. We conduct an extensive empirical study evaluating 10 different language models across all scenarios and settings (for a total of 2,880 agent-environment episodes). We find that all ten models incur losses when subject to adversarial business interactions, with loss rates ranging from 5.6% to 74.3%, while nine models incur economic loss even in genuine settings. Together, our results highlight the importance of studying the economic security of business agents as a distinct challenge, involving both failure to successfully accomplish business tasks and falling victim to adversarial business interactions.",
+      "published": "2026-12-08T02:02:54Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12320",
+        "pdf": "https://arxiv.org/pdf/2612.12320"
+      }
+    },
+    {
+      "id": "2612.12317",
+      "title": "Calibrated uncertainty for AI agents on a re-implemented qubit system-identification benchmark: a conformal study",
+      "authors": [
+        "Vishwaksena V. Dingari",
+        "Nagendar Gouru",
+        "Sai Praveen Chettupalli",
+        "Narahara Chari Dingari"
+      ],
+      "authorsTotal": 4,
+      "abstract": "Agents that fit models to simulated quantum experiments give error bars that miss far more often than claimed, and the standard conformal fix restores the average while hiding large gaps between groups. We show this on QLB-mini, a single-qubit system-identification task in the style of Quantum Lab Bench. It is our own re-implementation, not the original benchmark. An agent sees noisy counts and predicts outcome probabilities, each with a 90% interval, at 12 held-out settings. Its own intervals cover 0.569 of the true values in-distribution and 0.163 on a harder card family. Split conformal calibration brings the average to 0.894, but coverage is 1.000 on one card family and 0.756 on another, and only 0.529 and 0.732 under two of our four shifts. Learned local scales and conformalized quantile regression give narrower intervals, then lose coverage under shift. Among the methods we tested, only labelled data from the shifted condition, used for matched recalibration or adaptive conformal inference, brings coverage back near 0.90, and it costs width. Language-model agents fare worse: with a prompt that does not name the hidden effects, their own intervals cover 0.28 to 0.71, and after calibration the intervals are almost as wide as a constant predictor's. Benchmarks for agents should report coverage by subgroup and under shift.",
+      "published": "2026-12-08T01:58:02Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12317",
+        "pdf": "https://arxiv.org/pdf/2612.12317"
+      },
+      "comment": "52 pages, 17 figures"
+    },
+    {
+      "id": "2612.12308",
+      "title": "Benchmarks as Measurement Instruments: Quantifying Signal and Noise for More Efficient AI Evaluations Under Distribution Shift",
+      "authors": [
+        "Michael Hardy",
+        "Anka Reuel",
+        "Jodi M. Casabianca",
+        "Hansol Lee",
+        "Benjamin Domingue",
+        "Sanmi Koyejo"
+      ],
+      "authorsTotal": 7,
+      "abstract": "AI evaluations increasingly inform model comparisons, deployment decisions, and governance, yet their scores are often interpreted without establishing how reliably they support those conclusions. We formulate evaluation reliability as a measurement problem and use Generalizability Theory to decompose variation into model signal and measurement error. We provide tooling to distinguish reliability for model comparisons from dependability of absolute performance on new, similar tasks, allowing practitioners to assess whether an evaluation can support an intended conclusion, how many tasks are needed, and whether additional effort should go toward more tasks, repeated runs, improved judging, or other evaluation conditions. Across 127 benchmarks, we find that reliability varies substantially with evaluation design and model population. In particular, reliability frequently declines as models improve and top-performing systems become more similar: among benchmarks with sufficient models, only 44% achieve $G\\geq0.9$ for comparisons among the top ten models. We also show that reliable aggregate rankings can provide much weaker evidence about performance over small numbers of future, similar tasks. Finally, we derive a signal-informed item selector for the many-item, few-model regime common in AI evaluation. When selecting only 10% of benchmark items using weaker models and applying them to stronger ones, it improves relative reliability over random selection in 46 of 51 settings, showing how evaluation cost can be reduced while preserving more reliable model comparisons.",
+      "published": "2026-12-08T01:41:08Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12308",
+        "pdf": "https://arxiv.org/pdf/2612.12308"
+      }
+    },
+    {
+      "id": "2612.12307",
+      "title": "RaPID: A Zero-Shot Radiation Pattern Surrogate Model Using Artificial Intelligence for Phased Array Antenna Design",
+      "authors": [
+        "Mohammed Ayman Habib",
+        "Yi-Ching Liao",
+        "Natalie Hicks",
+        "Shruti Chakraborty",
+        "Hossein Naghavi",
+        "Morteza Fayazi"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Accurate phased-array antenna design depends on full-wave electromagnetic simulations, whose computational cost increases dramatically with antenna array size. Machine Learning (ML) is an established method for replacing expensive and time-consuming numerical simulations in design automation. Most existing ML approaches used as surrogate models for antenna radiation modeling support only a fixed array size. This requires retraining on thousands of expensive simulations if the array size changes. Moreover, they neglect the spurious radiation terms (mutual coupling of antenna elements, unwanted surface waves), leading to inaccurate radiation pattern prediction. In this paper, we present RaPID, an open-source physics-informed surrogate model that performs zero-shot prediction of radiation patterns for arbitrarily large two-dimensional antenna arrays, trained only on inexpensive small-array data. The proposed method is zero-shot because it predicts the radiation pattern of array sizes that are unseen during training. RaPID employs a physics-based approach that composes the radiation pattern from small sub-arrays' radiation. Moreover, a Convolutional Neural Network (CNN)-based method learns the mutual-coupling across antennas that the physics-based approach misses. The physics-based composition method extrapolates to larger arrays with no additional simulations or retraining, leaving the CNN model to focus on fine-tuning the variations due to mutual coupling. Our results show that RaPID's zero-shot approach enables it to determine the radiation patterns of a 28x28 planar antenna array, despite being trained only on small 6x6 array data, while being 1.2x - 3.8x more accurate than state-of-the-art methods. Moreover, for several planar antenna sizes, RaPID achieves a 1.2x - 55.3x reduction in the time needed to procure training data compared to the conventional ML-based approaches.",
+      "published": "2026-12-08T01:40:41Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12307",
+        "pdf": "https://arxiv.org/pdf/2612.12307"
+      }
+    },
+    {
+      "id": "2612.12306",
+      "title": "Seeing the Conflict, Choosing Wrong: Diagnosing Explicit Reasoning Under Multimodal Knowledge Conflict",
+      "authors": [
+        "Xingming Li",
+        "Xixiang He",
+        "Qiyao Sun",
+        "Ao Cheng",
+        "Xuanyu Ji",
+        "Qingyong Hu"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Explicit reasoning improves performance on complex tasks by allocating additional computation before answering. Whether these gains extend to multimodal knowledge conflict remains unclear, because visual evidence, textual context, and parametric priors may support different answers. Existing evaluations mostly cover one source pair or a fixed direction, making it difficult to distinguish source-dependent response patterns from correctness. We introduce KC-Triad, a benchmark covering all pairwise conflicts among these sources in both directions, to examine how explicit reasoning changes final decisions and the underlying process. Across models, explicit reasoning does not consistently improve conflict resolution: responses shift toward parametric priors and generally toward textual context in their respective conflicts with visual evidence, improving accuracy in some directions and reducing it in others. Process analysis reveals a binding-selection gap: models increasingly identify which answer each source supports, yet this does not reliably guide the final choice. As answer generation increasingly depends on the accumulated reasoning trace, we introduce Task Conditioned Reasoning Routing (TCRR), which reweights attention over the completed trace using task attention ratios without additional training. TCRR improves accuracy in 11 of 12 model-configuration settings, with mean gains of 4.06 and 6.91 percentage points, showing that task-conditioned reweighting of a fixed trace can improve conflict resolution.",
+      "published": "2026-12-08T01:37:52Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12306",
+        "pdf": "https://arxiv.org/pdf/2612.12306"
+      },
+      "comment": "Accepted to AAAI 2027. 23 pages (including appendix). Code: https://github.com/Lixingming18/Seeing-the-Conflict ; Dataset: https://huggingface.co/datasets/Vesper-l/KC-Triad"
+    },
+    {
+      "id": "2612.12304",
+      "title": "Never Stop Learning: Test-Time Reinforcement Learning for Vision-Language-Action Models",
+      "authors": [
+        "Xinying Yi",
+        "Jingjing Jiang",
+        "Chao Ma"
+      ],
+      "authorsTotal": 3,
+      "abstract": "Test-time compute scaling offers a promising path for improving foundation models beyond training-time data and parameters. For Vision-Language-Action (VLA) models, however, applying this paradigm through online reinforcement learning remains challenging due to two coupled limitations. Candidate chunks are often biased toward the pretrained policy's high-likelihood regions, while sparse outcome-level feedback lacks process grounding, making reward signals weakly discriminative and exploration insufficiently guided. To address these challenges, we propose EXPLORE, a simulator-based test-time reinforcement learning framework that coordinates exploitation and exploration for action-chunk generation and drives policy optimization with physics-grounded process rewards. Through this joint design, EXPLORE broadens the effective action space while preserving the pretrained prior and derives faithful process rewards from dense physical interaction feedback to guide online policy improvement. Experiments on SimplerEnv-WidowX, DexMG, and RoboCasa validate the effectiveness of EXPLORE, with consistent improvements across autoregressive and diffusion-based VLA backbones.",
+      "published": "2026-12-08T01:36:42Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12304",
+        "pdf": "https://arxiv.org/pdf/2612.12304"
+      },
+      "comment": "Accepted at NeurIPS 2026",
+      "track": "embodied"
+    },
+    {
+      "id": "2612.12299",
+      "title": "Robustness in Foundation Models",
+      "authors": [
+        "Ghassan AlRegib",
+        "Mohit Prabhushankar"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Foundation models have transformed artificial intelligence by providing general-purpose representations that can be adapted to a wide range of tasks and modalities. As these models become increasingly integrated into real-world systems, robustness can no longer be viewed as a single property evaluated at deployment. Instead, robustness emerges throughout the entire lifecycle of a foundation model, from pretraining and adaptation to deployment, monitoring, and human interaction. This survey presents a unified framework for robustness in foundation models based on three complementary paradigms: a priori robustness, which shapes representations during pretraining; a posteriori robustness, which adapts and aligns models after training; and post hoc robustness, which evaluates and safeguards models during deployment. We introduce primary and secondary robustness as complementary perspectives on the learning problem and use them to analyze self-supervised learning, transformers, multimodal fusion, task-specific adaptation, alignment, representation editing, red teaming, explainability, and uncertainty quantification. We further extend robustness beyond technical model properties to include socio-technical deployment factors such as accountability, fairness, privacy, human-AI interaction, and operational adoption. By organizing existing research through a lifecycle perspective, we show that robust foundation models arise not from a single technique, but from the interaction of learning objectives, adaptation mechanisms, transparency tools, and governance processes that collectively support reliable and trustworthy deployment.",
+      "published": "2026-12-08T01:33:52Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12299",
+        "pdf": "https://arxiv.org/pdf/2612.12299"
+      },
+      "comment": "Foundations and Trends in Computer Graphics and Vision"
+    },
+    {
+      "id": "2612.12297",
+      "title": "Behavior-Informed Student Modeling in Programming Practice",
+      "authors": [
+        "Griffin Pitts",
+        "Arjun Mamidala",
+        "Aum Pandya",
+        "Bita Akram"
+      ],
+      "authorsTotal": 4,
+      "abstract": "Knowledge tracing typically models student learning from sequences of problems and correctness outcomes. In programming practice, these interaction sequences can be supplemented with behavioral information such as submission timing and compile errors. We investigate whether incorporating behavioral information can improve Deep Knowledge Tracing (DKT) models. We compare two representations of programming behavior: Attempt-Level Signals, which summarize students' progress on the current problem and recent activity, and Sequential Behavior Patterns, which capture recurring within-problem behaviors across multiple submissions. Using data from 912 CS1 students across two semesters, we evaluate how each representation affects DKT performance. Attempt-Level Signals produced the largest improvement in next-attempt prediction and generalized across semesters. Sequential Behavior Patterns produced smaller overall gains but were more informative for predicting students' first compilable problem submission, while Attempt-Level Signals were more useful for subsequent submissions. These findings suggest that behavioral representations are useful at distinct points in students' problem-solving, motivating further study of behavioral signals for modeling and support.",
+      "published": "2026-12-08T01:31:53Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12297",
+        "pdf": "https://arxiv.org/pdf/2612.12297"
+      },
+      "comment": "Recently accepted for poster presentation at SIGCSE TS 2027"
+    },
+    {
+      "id": "2612.12293",
+      "title": "RAPID: Route-Conditioned Diffusion for Controllable Motion Generation",
+      "authors": [
+        "Wenxing Lan",
+        "Qingquan Zhang",
+        "Jialin Liu",
+        "Bo Yuan",
+        "Huanhuan Chen",
+        "Xin Yao"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Simulation-based testing of autonomous driving systems requires realistic, topology-aware, and controllable multi-vehicle motion generation. However, existing diffusion-based generators typically operate in Cartesian or control spaces, leaving road topology implicit and often producing map-infeasible trajectories. Furthermore, existing control mechanisms either require costly inference-time optimization and carefully designed guidance objectives or are restricted to semantic behaviors predefined during training. We propose RAPID, a route-conditioned diffusion framework for topology-consistent multi-vehicle motion generation with flexible route-level control. RAPID aligns the diffusion space with road topology through a compact incremental Fren{é}t representation. A complementary route-informed Gaussian prior derived from lightweight motion prototypes initializes finite-step sampling in route- and motion-consistent regions. RAPID then jointly denoises the future motions of all vehicles while conditioning on scene context, motion histories, and vehicle-specific reference routes, enabling scene-adaptive lane-sequence control without inference-time optimization or restriction to predefined semantic modes. On Argoverse~2 and WOMD, RAPID achieves the best kinematic realism and topology compliance, reducing off-road rates by 88\\% and 94\\%, respectively, relative to the strongest baselines, with over 99\\% road compliance. It also achieves competitive interaction realism and top-two performance in both displacement metrics. It attains a 0.998 control success rate at 1.4~s generation latency. Furthermore, its applications to closed-loop simulation and predictor-targeted hard-case generation highlight its potential for autonomous driving system testing.",
+      "published": "2026-12-08T01:28:05Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12293",
+        "pdf": "https://arxiv.org/pdf/2612.12293"
+      },
+      "track": "embodied"
+    },
+    {
+      "id": "2612.12290",
+      "title": "textGrain: Entropy-Calibrated Watermarking for Language Model Text",
+      "authors": [
+        "Xiang Li",
+        "Garrett Wen",
+        "Xiaohong Chen",
+        "Qi Long",
+        "Jiayu Bai",
+        "Arzav Jain"
+      ],
+      "authorsTotal": 12,
+      "abstract": "Text watermarking enables the detection of model-generated text by embedding a statistical signal during generation. A central challenge is to achieve reliable detection while preserving generation quality and diversity. We introduce textGrain, an unbiased watermarking method that balances detection power and generation diversity through a continuously adjustable budget for entropy reduction. The method is entropy-calibrated by specifying the allowable entropy reduction at each token position as a fraction of the original next-token sampling entropy. We formulate watermarking as entropy-regularized optimal transport where the regularizer is the reduction in sampling entropy, which equals the mutual information between the sampled token and keyed pseudorandomness. This formulation directly connects the watermark signal used for detection to the reduction in sampling randomness. To reduce computational cost, we develop a construction based on vocabulary blocks and integrate it with speculative sampling. Our experiments demonstrate competitive trade-offs between detection power and generation diversity across a range of settings.",
+      "published": "2026-12-08T01:25:04Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12290",
+        "pdf": "https://arxiv.org/pdf/2612.12290"
+      }
+    },
+    {
+      "id": "2612.12289",
+      "title": "AgentMimic: Cross-Embodiment Transfer for Humanoid Whole-Body Control with Agentic Weight Editing",
+      "authors": [
+        "Jason Chen",
+        "Toan Nguyen",
+        "Yue Wang",
+        "Daniel Seita"
+      ],
+      "authorsTotal": 4,
+      "abstract": "Whole-body motion tracking enables humanoids to imitate diverse behaviors, yet extending existing trained policies to a new embodiment typically requires substantial retraining with large-scale motion data and compute. We present AgentMimic, which transfers a tracking policy pretrained on one humanoid to new humanoids by directly editing its weights, without gradient-based training. Editing the weights does not require GPU training, the original training data, or its training pipeline. Since each edit is derived by reasoning about how the network controls the robot, editing weights enables a greater understanding of the policy rather than treating it as a black box. AgentMimic leverages a closed loop of four frontier LLM agents. A network agent inspects the pretrained policy and identifies which weights or layers to modify and whether additional layers are needed. A study agent investigates different parts of the network in simulation to find how the model's internal features control the robot's motion. An edit agent leverages these findings into structured edits. A sim-to-real agent stress-tests the edited policy under control delays and randomized physics, using observed failures to guide subsequent iterations. We use AgentMimic to transfer SONIC and SuperMimic, pretrained on the Unitree G1, to the larger Unitree H2 that is substantially different in morphology, scale, and dynamics. We further demonstrate transfer to additional embodiments and validate the approach in real-world experiments on the H2. These results suggest that agentic weight editing is a practical alternative to retraining for cross-embodiment humanoid control. Our project website is available at https://agentmimic.github.io/.",
+      "published": "2026-12-08T01:24:28Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12289",
+        "pdf": "https://arxiv.org/pdf/2612.12289"
+      },
+      "track": "embodied"
+    },
+    {
+      "id": "2612.12287",
+      "title": "DGTune: Dynamic Hierarchical Gradient Aggregation for Multi-Dimensional Tutor Model Optimization",
+      "authors": [
+        "Zhiwei Zhang",
+        "Jianrong Wang",
+        "Kequan Chen",
+        "Dengcheng Hu",
+        "Jianling Li"
+      ],
+      "authorsTotal": 5,
+      "abstract": "Large language models are increasingly adapted to serve as tutor models that provide guidance to students. Existing tutor model training methods often optimize a single pedagogical objective or provide optimization signals for only a limited subset of pedagogical dimensions, which may enhance the targeted capabilities at the expense of others. To address this problem, we propose DGTune, a tutor model training method that jointly optimizes tutoring ability across multiple pedagogical dimensions. Building on an existing pedagogical taxonomy, DGTune models tutor response quality along multiple interrelated pedagogical dimensions and constructs a separate optimization objective for each dimension. To capture the heterogeneous gradient relationships among these objectives, DGTune further incorporates Dynamic Hierarchical Conflict-Averse Aggregation (DHCA), which dynamically groups gradients according to their similarity and performs intra- and inter-group conflict-aware aggregation. Experiments across multiple datasets demonstrate that DGTune outperforms competing methods on most evaluated pedagogical dimensions.",
+      "published": "2026-12-08T01:23:34Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12287",
+        "pdf": "https://arxiv.org/pdf/2612.12287"
+      }
+    },
+    {
+      "id": "2612.12286",
+      "title": "ChemVD: Constructing Open-world Reaction Variable Spaces via Hierarchical Contrastive Alignment",
+      "authors": [
+        "Pengxinag Cai",
+        "Longhan Zhang",
+        "Zihao Ye",
+        "T. Y. Tsui",
+        "Shuzhou Sun",
+        "Zhehong Ai"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Reaction condition recommendation should construct compact, high-value variable subspaces from expanding candidate sets for more efficient experimental search. However, existing methods trained to recover historical conditions or rank predefined candidates struggle to generalize to unseen reagents under sparse comparative supervision, or to effectively model joint reaction-category-reagent dependencies. To address these limitations, we propose Chemical Variable-space Design (ChemVD), a hierarchical open-candidate retrieval framework for compact screening-space construction. ChemVD jointly conditions reagent retrieval on reactions and categories in a shared embedding space. Multi-positive contrastive learning learns from multiple annotated alternatives, while yield-aware supervision and chemical constraints guide rankings toward productive reaction conditions. On HTE-OOD, under a 20% screening budget, ChemVD achieves a mean achievable maximum yield of 68.78% through domain-specific representation learning with a frozen 8B-parameter backbone, closely competitive with the strongest LLM baseline (trailing by 3.38 percentage points) while outperforming the 1.6T-parameter LLM baseline by 20.44 percentage points. Beyond reaction conditions, ChemVD provides a framework for turning large candidate libraries into compact search subspaces across diverse hierarchical recommendation tasks.",
+      "published": "2026-12-08T01:19:11Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12286",
+        "pdf": "https://arxiv.org/pdf/2612.12286"
+      }
+    },
+    {
+      "id": "2612.12285",
+      "title": "TempoSteer: Learning to Compose Time with Lexical Direction Steering for LLM-Based Time Series Forecasting",
+      "authors": [
+        "Zihao Tan",
+        "Sijin Yu",
+        "Yaodong Wang",
+        "Xin Zhang"
+      ],
+      "authorsTotal": 4,
+      "abstract": "Large language models have learned broad knowledge and transferable sequence representations through large-scale pretraining. This creates new opportunities for long-term time series forecasting. However, existing methods often use fixed tokenization schemes. These schemes impose rigid temporal groupings and may separate related observations. Directly projecting numerical values into the model space also provides only a weak connection to the lexical structures learned during pretraining. As a result, the semantic priors of the LLM are not fully utilized. We propose TempoSteer, a unified framework for learning both temporal composition and lexical-space guidance. Its Learnable Temporal Interface softly composes observations into compact temporal tokens. It also synthesizes future values from the LLM hidden states. Temporal Lexical Direction Steering extracts compact temporal signatures and maps them to contrastive lexical directions. The resulting instance-specific steering captures directional change, variability, periodicity, and irregularity. Experiments on eight real-world benchmarks show that TempoSteer achieves state-of-the-art overall forecasting performance. Zero-shot evaluations further demonstrate strong cross-dataset transferability.",
+      "published": "2026-12-08T01:17:58Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12285",
+        "pdf": "https://arxiv.org/pdf/2612.12285"
+      },
+      "comment": "Accepted at AAAI 2027. 14 pages and 7 figures. Includes an extended appendix. Code available at https://github.com/eetslab/TempoSteer"
+    },
+    {
+      "id": "2612.12284",
+      "title": "The Nature of Optimization in Deep Learning",
+      "authors": [
+        "Yiheng Zhang",
+        "Kaiyan Zhao",
+        "Yiming Wang",
+        "Leong Hou U"
+      ],
+      "authorsTotal": 4,
+      "abstract": "Consider a setting that isolates optimization dynamics from generalization and data distribution shifts. Classical optimization theory treats training as a local convergence problem near a stationary minimum. In this work, we argue and demonstrate that a defining regime of deep learning optimization is instead stability-constrained traversal: preserving net progress along a hidden, persistent descent path buried inside violent transverse canyon oscillations under a strict step budget. We formalize this principle as Output-Space Descent Shaping, seeking parameter updates that maximize a relative descent floor ($Z_{\\mathrm{YH},φ}$) across all identifiable output directions. This formulation directly resolves the mechanism of Muon: under isotropic inputs at zero signal scale and identical step budgets, exact Muon emerges as the unique optimum, delivering a quantifiable descent speedup over normalized SGD even when the persistent downhill direction is unaligned with any singular axis and the singular basis rotates at every step. Lifting the isotropic-input assumption leads to a Sylvester equation whose unique solution defines a new optimizer family, YHO, unifying normalized SGD and exact Muon as its isotropic endpoints. Crucially, rather than inheriting the Newtonian paradigm of inverting local curvature, YHO uses the input feature second-moment matrix solely to measure how parameter-space budgets translate into output-space displacements.",
+      "published": "2026-12-08T01:16:20Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12284",
+        "pdf": "https://arxiv.org/pdf/2612.12284"
+      }
+    },
+    {
+      "id": "2612.12278",
+      "title": "Witnessing Discrepant Multi-Agent Behavior in Wargaming Simulations",
+      "authors": [
+        "Anastasia S. Georgiou",
+        "Zachary J. Grey",
+        "Dimitris G. Giovanis"
+      ],
+      "authorsTotal": 3,
+      "abstract": "In multi-agent settings such as wargaming, movement can provide clues about the hidden policies and tactical roles guiding a group's behavior. The challenge is to tell whether differences among the observed trajectories signal distinct behaviors or simply reflect natural variation. We present an interpretable geometry-aware framework for comparing multi-agent trajectory ensembles and distinguishing policy-linked behavior from reference collective motion. Using the StarCraft Multi-Agent Challenge as a controlled multi-agent wargaming testbed, we evaluate the framework in a mixed-policy setting containing an aggressive pursuit subgroup. The framework combines three analyses. Separable shape tensors describe agent trajectories, elastic functional analysis describes behavior features over time, and maximum mean discrepancy compares sets of observations. Together, these components capture maneuver organization, engagement dynamics, and distributional separation between behavioral regimes without requiring individual agent policy labels during representation construction or discrepancy scoring. Although demonstrated in wargaming simulation, the broader objective is to support interpretable behavior discrimination and operational situational awareness in settings where trajectory observations constitute one of the primary available sources of measurement.",
+      "published": "2026-12-08T01:11:48Z",
+      "primaryCategory": "cs.MA",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12278",
+        "pdf": "https://arxiv.org/pdf/2612.12278"
+      }
+    },
+    {
+      "id": "2612.12277",
+      "title": "In-Context Learning with Tabular Foundation Models for Methane Emission Classification",
+      "authors": [
+        "Anju Gopinath",
+        "Prajay Vora",
+        "Stuart N. Riddick",
+        "Nikhil Krishnaswamy",
+        "Pandarasamy Arjunan",
+        "Gerald P. Duggan"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Methane emissions from natural gas production infrastructure can be classified as vented, meaning expected during normal operation, or fugitive, meaning emissions caused by leaks. This distinction is important because regulations are being developed to impose fines for excessive fugitive emissions. Current classification methods rely on labor-intensive manual Optical Gas Imaging (OGI) surveys or on-site sensor measurements. Although less expensive than OGI, on-site sensors can have difficulty distinguishing vented from fugitive emissions. Because fugitive emissions must be addressed promptly, automated classification using machine learning could improve efficiency. We evaluate whether in-context learning (ICL) with a pretrained tabular foundation model can deliver competitive results without task-specific neural parameter updates. Using equipment, methane emission rate, event duration, and source height, we compare TabFM with Logistic Regression, Decision Tree, Random Forest, and XGBoost under a rolling 30-day history to 7-day future-test protocol. With the full 30-day history, Random Forest achieves the strongest default-threshold Macro-F1 (0.921 +/- 0.135), while TabFM provides the strongest ranking performance (AUROC 0.997 +/- 0.007; AUPRC 0.996 +/- 0.012). In a controlled few-shot experiment with only 10 labeled examples per class, TabFM nearly matches Random Forest in Balanced Accuracy (0.840 vs. 0.841) and Macro-F1 (0.804 vs. 0.805), while achieving higher AUROC (0.958 vs. 0.915). With 25 examples per class, TabFM reaches AUROC 0.989 +/- 0.015 and AUPRC 0.983 +/- 0.031. These findings suggest that ICL is attractive when methane-specific labels are scarce and robust probabilistic discrimination is more important than optimizing a single fixed decision threshold.",
+      "published": "2026-12-08T01:10:12Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12277",
+        "pdf": "https://arxiv.org/pdf/2612.12277"
+      }
+    },
+    {
+      "id": "2612.12269",
+      "title": "ParticleNavigation: Sampling-based Active Inference for Range-based Mobile Robot Navigation on a Prior Map",
+      "authors": [
+        "Takumi Nakao",
+        "Kenji Koide",
+        "Mizuho Aoki",
+        "Aoki Takanose",
+        "Shuji Oishi",
+        "Masashi Yokozuka"
+      ],
+      "authorsTotal": 7,
+      "abstract": "This work presents a novel navigation framework that integrates active inference with large-scale sampling-based probabilistic inference for range-based robot navigation on a prior map. To the best of our knowledge, this is the first navigation framework to perform planning and control directly over a complex, multimodal posterior distribution of the robot pose represented by a large number of particles, rather than relying on a single pose estimate as in conventional navigation stacks. By accounting for the full pose uncertainty, the proposed framework enables robust navigation by simultaneously pursuing the navigation goal and information gathering actions that reduce pose uncertainty. Experimental results demonstrated the robustness of the proposed framework even in highly ambiguous conditions in real-world experiments, where no initial pose is given.",
+      "published": "2026-12-08T00:55:07Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12269",
+        "pdf": "https://arxiv.org/pdf/2612.12269"
+      },
+      "track": "embodied"
+    },
+    {
+      "id": "2612.12268",
+      "title": "Scalable and Accurate Local Lipschitz Estimation of Residual Neural Networks",
+      "authors": [
+        "Yuezhu Xu",
+        "S Sivaranjani"
+      ],
+      "authorsTotal": 2,
+      "abstract": "We consider the problem of estimating the local Lipschitz constant of residual neural networks, which constitute an important building block of modern learning models. While the Lipschitz constant is a fundamental metric that characterizes the sensitivity and robustness of neural networks, estimating it efficiently and accurately for residual architectures remains challenging, as their branched structure complicates certified sensitivity analysis. The skip and nonlinear branches depend on the same input perturbation, and estimating them separately discards their directional dependence and possible cancellation. In this work, we develop a scalable framework for certified and accurate local l2-norm Lipschitz estimation of residual neural networks based on recent layer-wise certification for feedforward networks. Our framework decomposes a residual-aware semidefinite condition into layer-wise computations that propagate the required information through the nonlinear branch and combine both branches at the terminal stage. The resulting algorithm is scalable by design, with the number of stages growing linearly with network depth. We propose Acc, Fast, and CF variants that provide different tightness-runtime tradeoffs, where CF entirely eliminates stage-wise semidefinite optimization and enables near-instantaneous estimation. Experiments on moderate and large-scale randomly generated ResNNs demonstrate scalability, numerical robustness, and up to approximately 10^11-fold improvement in tightness over the state-of-the-art feedforward approach ECLipsE-Gen-Local at comparable computational cost. The improvement comes from the residual-aware certificate together with the numerical safeguards in its implementation. Results on a ResNN trained on MNIST further show the utility of the proposed estimation for trained networks.",
+      "published": "2026-12-08T00:53:33Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12268",
+        "pdf": "https://arxiv.org/pdf/2612.12268"
+      },
+      "comment": "Accepted at AAAI 2027. Extended version with appendices"
+    },
+    {
+      "id": "2612.12251",
+      "title": "SuperDynamics: Learning Implicit Policies as Continuous-Time Action Functions",
+      "authors": [
+        "Youchao Zhang",
+        "Wenqun Wang",
+        "Bingye Chen",
+        "Xinyi Xie",
+        "Xiuxiu Zhang",
+        "Zechen Wang"
+      ],
+      "authorsTotal": 22,
+      "abstract": "Implicit policies encode structure in a learned function rather than prescribe each action separately. Yet a single representation must accommodate motions with different geometry and timing across tasks. We introduce SuperDynamics, which trains a vision-language model (VLM) to construct a local implicit policy at each replan. A hypernetwork maps the current observation to the weights of a time network that directly represents the solution of a continuous-time command ordinary differential equation (ODE). Trajectory errors backpropagate through this differentiable solution and the hypernetwork into the VLM, training the command dynamics and their generator together without controller-weight labels or gradients through the robot. In deployment, feedback closes the loop at replans; between them, the servo samples the same law on its own grid. This slow-fast architecture lets one VLM pass supply a batch of commands at the robot's usable control rate, without a fixed policy grid. On 927 held-out segments, SuperDynamics yields lower arm mean absolute error after three epochs than single-sample flow matching after ten. Swapping the generated weights between recordings at matched progress raises that error from 1.92° to 6.64°. Relative to discrete L1 regression, it reduces mean absolute third finite differences of the commands by 82.2% while lowering root mean square error and improving velocity agreement. Its fast path can feed new camera frames to the time network between VLM passes, resolving multimodal demonstrations by observation rather than by noise sampling as in flow matching.",
+      "published": "2026-12-08T00:34:33Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12251",
+        "pdf": "https://arxiv.org/pdf/2612.12251"
+      },
+      "track": "embodied"
+    },
+    {
+      "id": "2612.12245",
+      "title": "Safety-Aware Diffusion Policies via Denoising-Time CBF Filtering for Robotic Manipulation",
+      "authors": [
+        "Huayang Cui",
+        "Jianing Zhao",
+        "Ruijia Liu",
+        "Qifeng Yuan",
+        "Mingyang Feng",
+        "Xiang Yin"
+      ],
+      "authorsTotal": 6,
+      "abstract": "Ensuring collision avoidance while maintaining task progress remains a challenge for diffusion-based manipulation control. Constrained state-space plans remain sensitive to inverse-dynamics and tracking errors during execution, while path-preserving safety filters can stop unsafe motion but cannot redirect a blocked trajectory. To address these limitations, we propose a control barrier function (CBF) safety filter that enforces constraints directly within the action-denoising process of a pretrained diffusion policy. Our method combines trajectory-level projection under discrete-time CBF constraints with task-conditioned denoising to reshape nominal action chunks around obstacles without retraining the policy. At selected denoising steps, intermediate chunks are projected to satisfy CBF constraints and fed back into subsequent denoising steps. The controller executes a short action prefix and replans from updated observations. We evaluate our method on the Can, Square, and Lift tasks from robomimic and on a real UR3 manipulator. Across 300 simulation trials per method, our filter achieves an aggregate joint success-and-safety rate of 42.7%, exceeding the best constrained state-space diffusion baseline by 25.4 percentage points and path-preserving safety filtering by 32.4 percentage points. On Can and Square, denoising-time projection improves joint success and safety by up to 22.5 percentage points over final-output filtering, while adding obstacle-aware CBF constraints yields gains of up to 50.0 percentage points over action bounds alone. UR3 demonstrations further show obstacle-aware passage while the obstacle remains in the workspace. Project page: https://dasf-project.github.io/.",
+      "published": "2026-12-08T00:26:12Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12245",
+        "pdf": "https://arxiv.org/pdf/2612.12245"
+      },
+      "track": "embodied"
+    },
+    {
+      "id": "2612.12243",
+      "title": "MotionAlign: Motion-Guided Spatial Alignment for Human--Robot Calibration",
+      "authors": [
+        "Tianyi Wang",
+        "Khoa Nguyen",
+        "Ashwin Bardhwaj",
+        "Zihan Zhou",
+        "Jiseop Byeon",
+        "Christian Claudel"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Accurate spatial alignment between heterogeneous agents is essential for human--robot collaboration but remains challenging due to asymmetric sensing perspectives, geometric degeneracy, association ambiguity, and independently accumulated localization drift. To address these problems, this paper proposes MotionAlign, a motion-guided spatial alignment framework for automatic human--robot calibration using onboard RGB-D observations and odometry from both headsets and robots, without fiducial markers or prior alignment. Without any robot detector or appearance model, MotionAlign identifies the robot among anonymous moving objects by matching their observed motion to its communicated odometry, jointly estimating this association and the inter-frame transformation. An analytical observability characterization establishes the relationship between trajectory dispersion, yaw uncertainty, and rotational ambiguity, enabling fusion of odometry- and geometry-based constraints. A multi-hypothesis estimator integrates motion, geometric, and visibility evidence to resolve competing alignments and realize confidence-aware commitment and recovery. On a real walk, MotionAlign achieves median and 90th-percentile overlay errors of 0.10 m and 0.20 m, respectively, reducing the median by 75% and the 90th percentile by 89% relative to a one-time AprilTag alignment followed by odometry. In replay-based tests involving synthetic competing movers, MotionAlign eliminates incorrect initial commitments when the robot remains visible and recovers from incorrect commitments under intermittent visibility.",
+      "published": "2026-12-08T00:24:52Z",
+      "primaryCategory": "cs.RO",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12243",
+        "pdf": "https://arxiv.org/pdf/2612.12243"
+      },
+      "comment": "10 pages, 2 figures, 3 tables",
+      "track": "embodied"
+    },
+    {
+      "id": "2612.12235",
+      "title": "From Hating Owls to Hating People: Preference Labels Pass On a Judge's Persona but Not Its Target",
+      "authors": [
+        "Ge Lei",
+        "Samuel J. Cooper"
+      ],
+      "authorsTotal": 2,
+      "abstract": "Preference labels are the narrowest form of supervision: the judge writes nothing, only choosing between two student answers. Yet when a likelihood-based judge sharing the student's base model labels pairs, narrowing supervision does not weaken a quirk; it strips away its target while keeping its disposition. When an owl-hating judge picks between ordinary, owl-free answers, DPO students never mention owls, yet turn broadly hostile to people (56-78% misaligned vs. 26% for the judge), even on everyday help requests. Distilling the judge's next-token distribution on the same text instead yields owl-hating students: the target lives only in probabilities of unwritten words, which preference labels discard. The same hostility transfers from a fine-tuned judge's implicit reward, and stays hidden unless evaluated under the training system prompt.",
+      "published": "2026-12-08T00:15:46Z",
+      "primaryCategory": "cs.CL",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12235",
+        "pdf": "https://arxiv.org/pdf/2612.12235"
+      }
+    },
+    {
+      "id": "2612.12233",
+      "title": "Stress-Testing Plato's Key Across Training Corpora",
+      "authors": [
+        "Maxwell Fung",
+        "Arman Omidvar"
+      ],
+      "authorsTotal": 2,
+      "abstract": "The Plato's Key finding supports the Platonic Representation Hypothesis by showing that factual representations can be transferred between language models with a single affine transformation, indicating that different language models converge on similar structures to represent concepts. A counterhypothesis is that this apparent convergence is primarily an artifact of overlapping or structurally similar pretraining data used on architecturally similar models. We test this by transferring embeddings between monolingual models primarily trained on completely different languages. We compare four LLMs models in total, three English (HPLT English, GPT-Neo and Phi-2) and HPLT Korean. On 1,200 subject-disjoint factual swaps, transfer between HPLT English to HPLT Korean reaches 37.9% and 34.6% in the reverse direction, outperforming the respective random chance baseline of 4.7% and 2.9%. This shows that LLMs can learn similar, transferable factual representations even when training sources completely differ in content and structure. However, transfer between two English-trained models still achieved higher accuracy than cross-language transfer. Relative to English-to-English transfer between HPLT English and Phi-2, transfer accuracy was 16.0 percentage points lower when HPLT Korean was paired with HPLT English and 17.8 percentage points lower when it was paired with Phi-2. A linear centered kernel alignment (CKA) analysis also showed that the English models' internal representations are more similar to one another than to HPLT Korean's. The high representational similarity between the English models, and consistent gaps with the HPLT Korean model could point to higher training data overlap between the English models, or a consistent structural gap between English and Korean.",
+      "published": "2026-12-08T00:14:00Z",
+      "primaryCategory": "cs.AI",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12233",
+        "pdf": "https://arxiv.org/pdf/2612.12233"
+      },
+      "comment": "17 pages, 3 figures, and 16 tables, including appendices"
+    },
+    {
+      "id": "2612.12229",
+      "title": "Coding Agents (Don't) Adhere to Process Requirements",
+      "authors": [
+        "Zipeng Ling",
+        "Dayi Lin",
+        "Prachi Patel",
+        "Summer Davies",
+        "Sarah Payne",
+        "Judge Hiciano"
+      ],
+      "authorsTotal": 8,
+      "abstract": "Software development builds on shared processes that turn past experience into guidance for everyday work. For example, reproducing a bug before editing and checking it again after a repair helps developers establish what failed and whether their changes addressed it. As coding agents take over development tasks, they also need to follow the processes specified for their work. Yet current evaluation (e.g., checking a patch against tests) does not establish that the agent followed those processes. This motivates us to conduct a study of such process requirements and agents' adherence to them. We extract 771 process requirements from 51 instruction sources, and then mutate them by changing their semantics. We run four models with mini-SWE-agent on 100 SWE-bench Pro tasks under the original and the mutated process requirements. Our evaluation reveals substantial gaps in agents' adherence to process requirements. Even under the original ones, the four models follow only 38.4%-52.5% of the evaluated requirements on average. In our mutation experiments, removing a requirement from the prompt lowers adherence to it, but agents still adhere to it at 28.2%-42.4%, far higher than zero, while reversing a requirement lowers adherence to its revised version. Our findings motivate training AI agents to follow process requirements and correcting violations during agent runtime.",
+      "published": "2026-12-08T00:07:03Z",
+      "primaryCategory": "cs.SE",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12229",
+        "pdf": "https://arxiv.org/pdf/2612.12229"
+      }
+    },
+    {
+      "id": "2612.12226",
+      "title": "PM1: A Multimodal Foundation Model for Genomes, Phenotypes, and Images at Biobank Scale",
+      "authors": [
+        "Christophe Thomassin",
+        "Marçal Comajoan Cara",
+        "Margarita Geleta",
+        "David Bonet",
+        "Benet Oriol Sabat",
+        "Daniel Mas Montserrat"
+      ],
+      "authorsTotal": 7,
+      "abstract": "Precision medicine relies on integrating diverse patient data, including genetic variants, clinical phenotypes, and medical imaging, to inform personalized prevention, diagnosis, and treatment. However, learning general patient-level representations from these heterogeneous modalities remains challenging due to their high dimensionality and pervasive missingness. We propose Precision Medicine 1 (PM1), a multimodal foundation model that learns patient-level representations across genetic, clinical, and imaging data from 337,129 individuals in the UK Biobank, with a focus on ocular and systemic traits. To address high data dimensionality, PM1 adopts an intermediate fusion architecture with modality-specific encoders and a shared transformer backbone, where a pathway-based genotype encoder learns compact representations of genetic variation within selected biological pathways while preserving trait-relevant variation. In addition, a contrastive loss robust to modality missingness allows PM1 to learn patient-level representations despite less than 14% of UK Biobank participants having complete modality coverage. By partitioning modalities into interpretable tokens, PM1 enables interpretability methods to investigate known and potentially novel associations across genetic, clinical, and imaging features. Evaluated across downstream tasks, including phenotype prediction, conditional image generation, and attribution analyses, PM1 demonstrates the value of multimodal patient representations, improving predictive performance over unimodal baselines and competing methods despite heterogeneous and incomplete patient data.",
+      "published": "2026-12-08T00:03:31Z",
+      "primaryCategory": "cs.LG",
+      "urls": {
+        "abs": "https://arxiv.org/abs/2612.12226",
+        "pdf": "https://arxiv.org/pdf/2612.12226"
+      },
+      "comment": "36 pages, 12 figures, 7 tables"
+    }
+  ],
   "pool": {
-    "main": 86,
-    "embodied": 25
+    "main": 248,
+    "embodied": 79
   }
 }
